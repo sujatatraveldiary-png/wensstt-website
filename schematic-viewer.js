@@ -866,13 +866,15 @@ scene.add(model);
     1
   );
 
-  controls.target.set(0, 0, 0);
+const surfaceY = data.height / 2;
 
-  camera.position.set(
-    maxDimension * 1.55,
-    maxDimension * 1.15,
-    maxDimension * 1.55
-  );
+controls.target.set(0, surfaceY, 0);
+
+camera.position.set(
+  maxDimension * 1.55,
+  surfaceY + maxDimension * 1.15,
+  maxDimension * 1.55
+);
 
   camera.near = Math.max(
     0.05,
@@ -949,13 +951,15 @@ function resetView() {
     1
   );
 
-  camera.position.set(
-    maxDimension * 1.55,
-    maxDimension * 1.15,
-    maxDimension * 1.55
-  );
+ const surfaceY = currentData.height / 2;
 
-  controls.target.set(0, 0, 0);
+camera.position.set(
+  maxDimension * 1.55,
+  surfaceY + maxDimension * 1.15,
+  maxDimension * 1.55
+);
+
+controls.target.set(0, surfaceY, 0);
   controls.enabled = true;
   controls.update();
 
