@@ -378,3 +378,905 @@
     margin-top: 8px;
   }
 }
+
+/* ==========================================
+   WENSSTT THEME SYSTEM
+   Default: Minecraft Overworld
+   Night: Midnight experience
+   Christmas: Original design preserved
+========================================== */
+
+/* Theme selector */
+.theme-picker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 9px "DM Mono", monospace;
+  letter-spacing: .06em;
+}
+
+.theme-picker > span {
+  opacity: .65;
+}
+
+.theme-picker select {
+  padding: 10px 11px;
+  border: 1px solid #9aab94;
+  border-radius: 7px;
+  background: #fff;
+  color: #24452e;
+  font: 600 11px Nunito, sans-serif;
+  cursor: pointer;
+  max-width: 145px;
+}
+
+.theme-picker select:focus-visible {
+  outline: 3px solid #58b9d8;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   DEFAULT — MINECRAFT OVERWORLD
+========================================== */
+
+html[data-theme="default"] {
+  --mc-green: #438b43;
+  --mc-dark: #245a35;
+  --mc-light: #e8f2df;
+  --mc-blue: #42b9dc;
+  --mc-wood: #916039;
+  --mc-stone: #e8ebed;
+  --mc-ink: #263b30;
+  --mc-muted: #687b70;
+  --mc-panel: #ffffff;
+  --mc-border: #cbd9c8;
+}
+
+html[data-theme="default"] body {
+  background: #edf2e9;
+  color: var(--mc-ink);
+}
+
+html[data-theme="default"] .topline {
+  background: #285d39;
+  color: #eaffdf;
+}
+
+html[data-theme="default"] .topline > span:first-child {
+  color: #a8e66d;
+}
+
+html[data-theme="default"] .header {
+  background: #f7faf3;
+  border-bottom: 2px solid #c8d9c3;
+  box-shadow: 0 4px 14px #24452e12;
+}
+
+html[data-theme="default"] .logo-icon {
+  background: #438b43;
+  box-shadow: 0 4px 0 #245a35;
+  border-radius: 7px;
+}
+
+html[data-theme="default"] .logo small,
+html[data-theme="default"] .header nav {
+  color: #587461;
+}
+
+html[data-theme="default"] .header nav a:hover {
+  color: #249cbd;
+}
+
+html[data-theme="default"] .discord {
+  background: #285d39;
+  border: 2px solid #438b43;
+  border-radius: 7px;
+}
+
+html[data-theme="default"] .theme-picker select {
+  background: #edf5e9;
+  border: 2px solid #a8c6a0;
+  color: #285d39;
+}
+
+html[data-theme="default"] .hero {
+  background:
+    radial-gradient(circle at 80% 20%, #c9e8f2 0, transparent 34%),
+    linear-gradient(135deg, #edf5e9, #e1edf5);
+}
+
+html[data-theme="default"] .hero h1 {
+  color: #285d39;
+}
+
+html[data-theme="default"] .hero h1 span {
+  color: #438b43;
+}
+
+html[data-theme="default"] .hero-copy {
+  color: #61796a;
+}
+
+html[data-theme="default"] .hero-image-wrap {
+  border-color: #f5f9ef;
+  border-radius: 18px;
+  box-shadow: 0 14px 35px #245a3528;
+}
+
+html[data-theme="default"] .mascot-note {
+  background: #f8fbf3;
+  border: 2px solid #c9d9c1;
+  border-radius: 8px;
+}
+
+html[data-theme="default"] .note-star {
+  color: #42b9dc;
+}
+
+html[data-theme="default"] .sticker {
+  background: #438b43;
+  border-color: #a9e5f2;
+  border-radius: 12px;
+}
+
+html[data-theme="default"] .snow {
+  color: #42b9dc;
+}
+
+html[data-theme="default"] .ribbon {
+  background: #285d39;
+  color: #f1ffe9;
+  border-top: 3px solid #438b43;
+  border-bottom: 3px solid #438b43;
+}
+
+html[data-theme="default"] .ribbon span {
+  color: #72d5ed;
+}
+
+html[data-theme="default"] .section-top h2,
+html[data-theme="default"] .about h2 {
+  color: #285d39;
+}
+
+html[data-theme="default"] .section-top h2 em,
+html[data-theme="default"] .about h2 em {
+  color: #438b43;
+}
+
+html[data-theme="default"] .eyebrow.green {
+  color: #438b43;
+}
+
+html[data-theme="default"] .eyebrow i {
+  background: #42b9dc;
+}
+
+html[data-theme="default"] .build-card,
+html[data-theme="default"] .notes-card,
+html[data-theme="default"] .faq-card {
+  background: #fafff7;
+  border: 2px solid #cadcc5;
+  border-radius: 9px;
+  box-shadow: 0 4px 0 #d4e1ce;
+}
+
+html[data-theme="default"] .build-card:hover {
+  border-color: #42b9dc;
+  box-shadow: 0 7px 0 #b5dce3, 0 12px 25px #245a3518;
+}
+
+html[data-theme="default"] .build-art {
+  background: #dcebd2;
+}
+
+html[data-theme="default"] .build-card:nth-child(3n+2) .build-art {
+  background: #ead9c2;
+}
+
+html[data-theme="default"] .build-card:nth-child(3n) .build-art {
+  background: #d6e9e9;
+}
+
+html[data-theme="default"] .farm-art {
+  background: #e2ebdc;
+}
+
+html[data-theme="default"] .farm-art img {
+  mix-blend-mode: multiply;
+}
+
+html[data-theme="default"] .build-info h3,
+html[data-theme="default"] .notes-card h3,
+html[data-theme="default"] .faq-card h3 {
+  color: #285d39;
+}
+
+html[data-theme="default"] .build-info p,
+html[data-theme="default"] .section-top > p {
+  color: #647a69;
+}
+
+html[data-theme="default"] .filters button {
+  border-color: #b7cbb2;
+  color: #45694e;
+  border-radius: 6px;
+}
+
+html[data-theme="default"] .filters button.active,
+html[data-theme="default"] .filters button:hover {
+  background: #438b43;
+  border-color: #438b43;
+  color: white;
+}
+
+html[data-theme="default"] .build-controls input {
+  background: #fafff7;
+  border: 2px solid #c5d8bf;
+  border-radius: 7px;
+}
+
+html[data-theme="default"] .build-bottom b {
+  color: #249cbd;
+}
+
+html[data-theme="default"] .tools {
+  background: #285d39;
+  color: #f5ffef;
+}
+
+html[data-theme="default"] .tools .section-top h2 {
+  color: #f5ffef;
+}
+
+html[data-theme="default"] .tools .section-top h2 em {
+  color: #79d7ed;
+}
+
+html[data-theme="default"] .tool {
+  background: #f8fbf3;
+  color: #285d39;
+  border: 2px solid #a9c6a0;
+  border-radius: 10px;
+}
+
+html[data-theme="default"] .tool-red {
+  background: #edf5e9;
+}
+
+html[data-theme="default"] .tool input {
+  background: white;
+  border: 2px solid #cadbc5;
+  color: #285d39;
+}
+
+html[data-theme="default"] .result {
+  background: #e1efdb;
+  border-color: #438b43;
+}
+
+html[data-theme="default"] .tool-red .result {
+  background: #e1f2f5;
+  border-color: #42b9dc;
+}
+
+html[data-theme="default"] .about-visual {
+  background: #438b43;
+  border-color: #f7faf3;
+  border-radius: 12px;
+}
+
+html[data-theme="default"] .community {
+  background: #397b45;
+}
+
+html[data-theme="default"] .community h2 span {
+  color: #8ce1f2;
+}
+
+html[data-theme="default"] footer {
+  background: #204b31;
+}
+
+html[data-theme="default"] .farm-dialog-layout {
+  background: #fafff7;
+}
+
+html[data-theme="default"] #farmDialog {
+  background: #fafff7;
+  color: #285d39;
+  border: 2px solid #a8c6a0;
+  border-radius: 12px;
+}
+
+html[data-theme="default"] .farm-dialog-image {
+  background: #e2ebdc;
+}
+
+html[data-theme="default"] .farm-stat,
+html[data-theme="default"] .scenario-grid > div,
+html[data-theme="default"] .schematic-row {
+  background: #eaf2e5;
+}
+
+html[data-theme="default"] .download-link,
+html[data-theme="default"] .green-btn {
+  background: #438b43;
+  border-radius: 6px;
+}
+
+html[data-theme="default"] .farm-note {
+  background: #e6f4f6;
+  border-color: #42b9dc;
+}
+
+html[data-theme="default"] .farm-profit-section {
+  background: #edf5e9;
+  border-color: #c5d8bf;
+}
+
+html[data-theme="default"] .profit-result-card {
+  background: #fff;
+  border-color: #cadbc5;
+}
+
+html[data-theme="default"] .profit-add-button {
+  background: #e1efdb;
+  border-color: #438b43;
+  color: #285d39;
+}
+
+html[data-theme="default"] .profit-row input,
+html[data-theme="default"] .profit-row select {
+  border-color: #cadbc5;
+}
+
+html[data-theme="default"] .schematic-viewer-dialog {
+  background: #edf2e9;
+  color: #285d39;
+  border: 2px solid #a8c6a0;
+}
+
+html[data-theme="default"] .rust-viewer-controls {
+  background: #f7faf3;
+  border-color: #b9d0b4;
+}
+
+html[data-theme="default"] .rust-viewer-controls button {
+  background: #fff;
+  color: #285d39;
+  border-color: #b9d0b4;
+}
+
+html[data-theme="default"] .rust-viewer-controls button:hover,
+html[data-theme="default"] .rust-viewer-controls button.active {
+  background: #438b43;
+  color: white;
+}
+
+html[data-theme="default"] .faq-card summary {
+  color: #285d39;
+}
+
+html[data-theme="default"] .faq-card summary:after {
+  color: #249cbd;
+}
+
+/* ==========================================
+   NIGHT — MIDNIGHT WORKSHOP
+========================================== */
+
+html[data-theme="night"] body {
+  background: #090d18;
+  color: #e7ebfa;
+}
+
+html[data-theme="night"] .topline {
+  background: #11182b;
+  color: #c8c4f5;
+}
+
+html[data-theme="night"] .topline > span:first-child {
+  color: #a78bfa;
+}
+
+html[data-theme="night"] .header {
+  background: #101625;
+  border-bottom: 1px solid #28334e;
+  box-shadow: 0 5px 25px #0008;
+}
+
+html[data-theme="night"] .logo-icon {
+  background: #7652d5;
+  box-shadow: 0 4px 0 #49328d;
+  border-radius: 8px;
+}
+
+html[data-theme="night"] .logo small,
+html[data-theme="night"] .header nav {
+  color: #a6b0ca;
+}
+
+html[data-theme="night"] .header nav a:hover {
+  color: #b9a2ff;
+}
+
+html[data-theme="night"] .discord {
+  background: #7652d5;
+  color: white;
+  border: 1px solid #a78bfa;
+  border-radius: 7px;
+}
+
+html[data-theme="night"] .theme-picker select {
+  background: #171f35;
+  color: #e5ddff;
+  border: 1px solid #51447d;
+}
+
+html[data-theme="night"] .hero {
+  background:
+    radial-gradient(circle at 80% 20%, #29204c 0, transparent 34%),
+    linear-gradient(135deg, #10182b, #090d18);
+}
+
+html[data-theme="night"] .hero h1 {
+  color: #f1f2ff;
+}
+
+html[data-theme="night"] .hero h1 span {
+  color: #a78bfa;
+}
+
+html[data-theme="night"] .hero-copy {
+  color: #a5b1c8;
+}
+
+html[data-theme="night"] .hero-image-wrap {
+  border-color: #292442;
+  background: #171b32;
+  box-shadow: 0 15px 45px #0009;
+}
+
+html[data-theme="night"] .mascot-note {
+  background: #171f35;
+  color: #f1edff;
+  border: 1px solid #51447d;
+  border-radius: 8px;
+}
+
+html[data-theme="night"] .note-star,
+html[data-theme="night"] .snow {
+  color: #b9a2ff;
+}
+
+html[data-theme="night"] .sticker {
+  background: #7652d5;
+  color: white;
+  border-color: #b9a2ff;
+  border-radius: 12px;
+}
+
+html[data-theme="night"] .ribbon {
+  background: #171f35;
+  color: #e6e2ff;
+  border-top: 1px solid #51447d;
+  border-bottom: 1px solid #51447d;
+}
+
+html[data-theme="night"] .ribbon span {
+  color: #a78bfa;
+}
+
+html[data-theme="night"] .section-top h2,
+html[data-theme="night"] .about h2 {
+  color: #f1f2ff;
+}
+
+html[data-theme="night"] .section-top h2 em,
+html[data-theme="night"] .about h2 em {
+  color: #b9a2ff;
+}
+
+html[data-theme="night"] .eyebrow.green {
+  color: #a78bfa;
+}
+
+html[data-theme="night"] .eyebrow i {
+  background: #a78bfa;
+}
+
+html[data-theme="night"] .section-top > p,
+html[data-theme="night"] .hero-signoff {
+  color: #9ca9c4;
+}
+
+html[data-theme="night"] .build-card,
+html[data-theme="night"] .notes-card,
+html[data-theme="night"] .faq-card {
+  background: #121a2c;
+  color: #e7ebfa;
+  border: 1px solid #303c5b;
+  border-radius: 9px;
+  box-shadow: 0 5px 20px #0004;
+}
+
+html[data-theme="night"] .build-card:hover {
+  border-color: #a78bfa;
+  box-shadow: 0 10px 28px #7652d533;
+}
+
+html[data-theme="night"] .build-art,
+html[data-theme="night"] .farm-art {
+  background: #202b40;
+  color: #c4b5fd;
+}
+
+html[data-theme="night"] .build-card:nth-child(3n+2) .build-art {
+  background: #30253b;
+}
+
+html[data-theme="night"] .build-card:nth-child(3n) .build-art {
+  background: #1c3038;
+}
+
+html[data-theme="night"] .farm-art img {
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 10px 14px #0008);
+}
+
+html[data-theme="night"] .build-info h3,
+html[data-theme="night"] .notes-card h3,
+html[data-theme="night"] .faq-card h3 {
+  color: #e9e5ff;
+}
+
+html[data-theme="night"] .build-info p,
+html[data-theme="night"] .notes-card p,
+html[data-theme="night"] .faq-card p {
+  color: #a5b1c8;
+}
+
+html[data-theme="night"] .build-meta,
+html[data-theme="night"] .build-bottom,
+html[data-theme="night"] .shelf-foot {
+  color: #929fbb;
+}
+
+html[data-theme="night"] .build-bottom {
+  border-color: #303c5b;
+}
+
+html[data-theme="night"] .build-bottom b {
+  color: #b9a2ff;
+}
+
+html[data-theme="night"] .build-controls input {
+  background: #121a2c;
+  border: 1px solid #394664;
+  color: #f1f2ff;
+}
+
+html[data-theme="night"] .filters button {
+  background: #121a2c;
+  color: #b5bfd5;
+  border-color: #394664;
+}
+
+html[data-theme="night"] .filters button.active,
+html[data-theme="night"] .filters button:hover {
+  background: #7652d5;
+  color: white;
+  border-color: #a78bfa;
+}
+
+html[data-theme="night"] .tools {
+  background: #11182b;
+  color: #e7ebfa;
+}
+
+html[data-theme="night"] .tools .section-top h2 {
+  color: #f1f2ff;
+}
+
+html[data-theme="night"] .tools .section-top h2 em {
+  color: #b9a2ff;
+}
+
+html[data-theme="night"] .tools .section-top > p {
+  color: #a5b1c8;
+}
+
+html[data-theme="night"] .tool {
+  background: #171f35;
+  color: #e7ebfa;
+  border: 1px solid #394664;
+  border-radius: 10px;
+}
+
+html[data-theme="night"] .tool-red {
+  background: #211d36;
+}
+
+html[data-theme="night"] .tool h3 {
+  color: #f1edff;
+}
+
+html[data-theme="night"] .tool > p,
+html[data-theme="night"] .tool label {
+  color: #a5b1c8;
+}
+
+html[data-theme="night"] .tool input {
+  background: #0d1425;
+  color: #f1f2ff;
+  border: 1px solid #394664;
+}
+
+html[data-theme="night"] .result {
+  background: #1e342b;
+  border-color: #63bd8a;
+}
+
+html[data-theme="night"] .tool-red .result {
+  background: #302443;
+  border-color: #a78bfa;
+}
+
+html[data-theme="night"] .result strong,
+html[data-theme="night"] .result span,
+html[data-theme="night"] .result small {
+  color: #e7ebfa;
+}
+
+html[data-theme="night"] .about-visual {
+  background: #171f35;
+  border-color: #303c5b;
+  border-radius: 12px;
+}
+
+html[data-theme="night"] .about-copy p {
+  color: #a5b1c8;
+}
+
+html[data-theme="night"] .community {
+  background: #292044;
+  color: #f1edff;
+}
+
+html[data-theme="night"] .community h2 span {
+  color: #c4b5fd;
+}
+
+html[data-theme="night"] .community p {
+  color: #c0b8dc;
+}
+
+html[data-theme="night"] .cream {
+  background: #a78bfa;
+  color: #101425;
+}
+
+html[data-theme="night"] footer {
+  background: #080c16;
+  border-top: 1px solid #303c5b;
+}
+
+html[data-theme="night"] footer .logo small {
+  color: #929fbb;
+}
+
+html[data-theme="night"] #farmDialog {
+  background: #121a2c;
+  color: #e7ebfa;
+  border: 1px solid #394664;
+}
+
+html[data-theme="night"] #farmDialog .close {
+  background: #7652d5;
+  color: white;
+}
+
+html[data-theme="night"] .farm-dialog-image {
+  background: #202b40;
+}
+
+html[data-theme="night"] .farm-dialog-content h2,
+html[data-theme="night"] .farm-detail-section h3 {
+  color: #f1edff;
+}
+
+html[data-theme="night"] .farm-lede,
+html[data-theme="night"] .farm-dialog-content p {
+  color: #a5b1c8;
+}
+
+html[data-theme="night"] .farm-detail-section {
+  border-color: #303c5b;
+}
+
+html[data-theme="night"] .farm-stat,
+html[data-theme="night"] .scenario-grid > div,
+html[data-theme="night"] .schematic-row {
+  background: #1b263d;
+  color: #e7ebfa;
+}
+
+html[data-theme="night"] .farm-stat strong,
+html[data-theme="night"] .schematic-copy b {
+  color: #f1edff;
+}
+
+html[data-theme="night"] .farm-stat small,
+html[data-theme="night"] .scenario-grid small,
+html[data-theme="night"] .schematic-copy small {
+  color: #a5b1c8;
+}
+
+html[data-theme="night"] .download-link,
+html[data-theme="night"] .green-btn {
+  background: #7652d5;
+  color: white;
+}
+
+html[data-theme="night"] .farm-note {
+  background: #302443;
+  color: #e7ddff;
+  border-color: #a78bfa;
+}
+
+html[data-theme="night"] .farm-profit-section {
+  background: #121a2c;
+  border-color: #394664;
+  color: #e7ebfa;
+}
+
+html[data-theme="night"] .profit-result-card {
+  background: #1b263d;
+  border-color: #394664;
+}
+
+html[data-theme="night"] .profit-result-card strong {
+  color: #f1edff;
+}
+
+html[data-theme="night"] .profit-result-card small,
+html[data-theme="night"] .profit-result-card span {
+  color: #a5b1c8;
+}
+
+html[data-theme="night"] .profit-row input,
+html[data-theme="night"] .profit-row select {
+  background: #0d1425;
+  color: #f1f2ff;
+  border-color: #394664;
+}
+
+html[data-theme="night"] .profit-add-button {
+  background: #292044;
+  border-color: #a78bfa;
+  color: #e7ddff;
+}
+
+html[data-theme="night"] .profit-table-head {
+  color: #a5b1c8;
+}
+
+html[data-theme="night"] .profit-row {
+  border-color: #303c5b;
+}
+
+html[data-theme="night"] .profit-footnote {
+  color: #a5b1c8;
+}
+
+html[data-theme="night"] .profit-net-card.is-profit {
+  background: #18372c;
+  border-color: #63bd8a;
+}
+
+html[data-theme="night"] .profit-net-card.is-loss {
+  background: #3a2029;
+  border-color: #d77b88;
+}
+
+html[data-theme="night"] .schematic-viewer-dialog {
+  background: #10182b;
+  color: #e7ebfa;
+  border: 1px solid #394664;
+}
+
+html[data-theme="night"] .schematic-viewer-dialog .viewer-header p {
+  color: #a5b1c8;
+}
+
+html[data-theme="night"] .rust-viewer-controls {
+  background: #171f35;
+  border-color: #394664;
+}
+
+html[data-theme="night"] .rust-viewer-controls button {
+  background: #0d1425;
+  color: #e7ebfa;
+  border-color: #394664;
+}
+
+html[data-theme="night"] .rust-viewer-controls button:hover,
+html[data-theme="night"] .rust-viewer-controls button.active {
+  background: #7652d5;
+  color: white;
+  border-color: #a78bfa;
+}
+
+html[data-theme="night"] .rust-viewer-controls label {
+  color: #d5d0ef;
+}
+
+html[data-theme="night"] .faq-card summary {
+  color: #e7ddff;
+}
+
+html[data-theme="night"] .faq-card summary:after {
+  color: #b9a2ff;
+}
+
+html[data-theme="night"] .rate-table > div,
+html[data-theme="night"] .rate-highlight {
+  border-color: #303c5b;
+}
+
+html[data-theme="night"] .rate-table span,
+html[data-theme="night"] .rate-table b,
+html[data-theme="night"] .rate-highlight span {
+  color: #c1c9dc;
+}
+
+html[data-theme="night"] .rate-highlight strong {
+  color: #b9a2ff;
+}
+
+/* Theme-aware mobile navigation */
+@media (max-width: 620px) {
+  .theme-picker {
+    margin-left: auto;
+    margin-right: 10px;
+  }
+
+  .theme-picker > span {
+    display: none;
+  }
+
+  .theme-picker select {
+    max-width: 125px;
+    padding: 8px 5px;
+    font-size: 10px;
+  }
+
+  html[data-theme="default"] .header nav {
+    background: #f7faf3;
+    border-color: #c8d9c3;
+  }
+
+  html[data-theme="night"] .header nav {
+    background: #101625;
+    border-color: #28334e;
+  }
+
+  html[data-theme="default"] .menu {
+    color: #285d39;
+  }
+
+  html[data-theme="night"] .menu {
+    color: #c4b5fd;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="default"] *,
+  html[data-theme="night"] * {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
