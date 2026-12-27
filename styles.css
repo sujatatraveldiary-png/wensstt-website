@@ -1281,3 +1281,24 @@ html[data-theme="night"] .rate-highlight strong {
     animation-duration: .01ms !important;
   }
 }
+/* NIGHT THEME — RESTORE SCHEMATIC IMAGE VISIBILITY */
+
+html[data-theme="night"] .farm-art {
+  background: #dce5ef !important;
+}
+
+html[data-theme="night"] .farm-art img {
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="night"] .farm-dialog-image {
+  background: #dce5ef !important;
+}
+
+html[data-theme="night"] .farm-dialog-image img {
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
