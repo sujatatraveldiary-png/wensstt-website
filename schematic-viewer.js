@@ -530,6 +530,7 @@ function animate() {
 // CREATIVE FREE POV
 // --------------------------------------------------
 
+
 function togglePovMode() {
   if (!camera || !renderer || !controls || !povControls) {
     return;
@@ -551,7 +552,6 @@ function togglePovMode() {
 
   autoRotate = false;
 
-  // Start inside the schematic near its bottom centre.
   const height = currentData?.height || 1;
 
   camera.position.set(
@@ -566,13 +566,13 @@ function togglePovMode() {
 
   updatePovButton();
 
-  showStatus(
-    'Free POV: click inside the 3D scene if the mouse is not captured.'
-  );
+  // Do not show the dark status overlay in POV mode.
+  clearStatus();
 
-  // Pointer lock must start from a user click.
+  // Capture mouse for first-person camera movement.
   povControls.lock();
 }
+
 
 function updatePovMovement(delta) {
   if (!povControls?.isLocked || !camera || !currentData) {
