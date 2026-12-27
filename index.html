@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183a2b">
+<title>Wensstt — The DonutSMP Workshop</title>
+<meta name="description" content="Wensstt — farms, builds, tools and a community of DonutSMP players.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="topline"><span>✦</span> WENSSTT WINTER WORKSHOP <span class="topline-mid">DONUTSMP COMMUNITY</span><a href="#community">COME SAY HI ↗</a></div>
+<header class="header">
+ <a class="logo" href="#home"><span class="logo-icon">W</span><span>WENSSTT<small>THE BUILDER WORKSHOP</small></span></a>
+ <button class="menu" aria-label="Toggle menu">☰</button>
+ <nav><a href="#builds">Builds</a><a href="#farm-notes">Farm notes</a><a href="#tools">Tools</a><a href="#about">About</a><a href="#community">Community</a></nav>
+ <a class="discord" href="https://discord.gg/wensstt" target="_blank" rel="noreferrer">DISCORD <b>↗</b></a>
+</header>
+<main id="home">
+<section class="hero">
+ <div class="hero-left">
+  <div class="eyebrow"><i></i> YOUR DONUTSMP BUILDING CREW</div>
+  <h1>Big builds.<br><span>Good vibes.</span></h1>
+  <p class="hero-copy">Welcome to Wensstt — a workshop for farm makers, redstone nerds, ambitious builders and everyone who loves making things work.</p>
+  <div class="hero-buttons"><a class="btn red" href="#builds">EXPLORE BUILDS <b>↘</b></a><a class="underlink" href="#about">GET TO KNOW US →</a></div>
+  <div class="hero-signoff"><span>✳</span> BUILT BY THE COMMUNITY, FOR THE COMMUNITY</div>
+ </div>
+ <div class="hero-right">
+  <div class="hero-image-wrap"><img src="assets/wensstt-goomba-santa.webp" alt="Wensstt's Santa-costumed mascot surrounded by presents"></div>
+  <div class="mascot-note"><span class="note-star">✦</span><div><b>THE WENSSTT CREW</b><small>HERE TO BUILD SOMETHING COOL.</small></div></div>
+  <div class="sticker">HO<br>HO<br>BUILD!</div>
+ </div>
+ <div class="snow snow-one">✳</div><div class="snow snow-two">✦</div><div class="snow snow-three">✳</div>
+</section>
+<div class="ribbon"><div>FARMS <span>✦</span> REDSTONE <span>✦</span> SCHEMATICS <span>✦</span> MARKET TOOLS <span>✦</span> COMMUNITY BUILDS <span>✦</span> FARMS <span>✦</span> REDSTONE <span>✦</span> SCHEMATICS <span>✦</span></div></div>
+
+<section class="builds section" id="builds">
+ <div class="section-top"><div><div class="eyebrow green">01 — THE BUILD SHELF</div><h2>Stuff we've<br><em>been cooking.</em></h2></div><p>Real Wensstt farm designs, production figures and downloadable Litematica files. Pick a build, compare its versions and grab the schematic.</p></div>
+ <div class="build-controls"><input id="farmSearch" placeholder="Search farms, versions or production..." aria-label="Search builds"><div class="filters"><button class="active" data-filter="All">ALL BUILDS</button><button data-filter="Resource Farms">RESOURCE FARMS</button><button data-filter="Crafting">CRAFTING</button><button data-filter="Utility">UTILITY</button></div></div>
+ <div class="build-grid" id="farmGrid"></div>
+ <div class="shelf-foot"><span id="resultCount">COMMUNITY BUILD SHELF</span><span>10 BUILD ENTRIES · COMMUNITY-MADE SCHEMATICS ↗</span></div>
+</section>
+
+
+<section class="farm-notes section" id="farm-notes">
+ <div class="section-top"><div><div class="eyebrow green">02 — THE FIELD NOTES</div><h2>Rates, recipes<br><em>& setup tips.</em></h2></div><p>Extra Wensstt farm statistics and operating notes, collected from the build team. Treat market values as supplied snapshots, not live server prices.</p></div>
+ <div class="notes-grid">
+  <article class="notes-card">
+   <div class="notes-kicker">MARKET RATES / MODULAR BUILDS</div><h3>Mossy Cobble & Moss</h3>
+   <div class="rate-table">
+    <div><span>Mossy Cobble · 20 Mod</span><b>$900m</b></div>
+    <div><span>Mossy Cobble · 40 Mod</span><b>$1.8b</b></div>
+    <div><span>Mossy Cobble · 60 Mod</span><b>$2.7b</b></div>
+    <div><span>Wensstt Berry · per Mod</span><b>$120m</b></div>
+    <div><span>Wensstt Moss · 20 Mod</span><b>$600m</b></div>
+    <div><span>Wensstt Moss · 40 Mod</span><b>$1.2b</b></div>
+    <div><span>Wensstt Moss · 60 Mod</span><b>$1.8b</b></div>
+   </div><small class="disclaimer">Values shown exactly as supplied. Confirm whether these are purchase costs, revenue or another rate before making a transaction.</small>
+  </article>
+  <article class="notes-card">
+   <div class="notes-kicker">BONEMEAL FARM RATES</div><h3>Bonemeal factories</h3>
+   <div class="rate-table">
+    <div><span>Per Mod · hourly</span><b>$133k</b></div>
+    <div><span>Per Mod · daily</span><b>$3.2m</b></div>
+    <div><span>4 Mod factory · daily</span><b>$13m</b></div>
+    <div><span>4 Mod output</span><b>3+ bonemeal shulkers/hour</b></div>
+    <div><span>20 Mod factory · daily</span><b>$63.3m</b></div>
+    <div><span>20 Mod output</span><b>4.55k bone blocks/hour</b></div>
+    <div><span>20 Mod storage/output note</span><b>2.5+ bone-block shulkers/hour</b></div>
+   </div><small class="disclaimer">Bonemeal price basis supplied: $65 per bonemeal.</small>
+  </article>
+  <article class="notes-card">
+   <div class="notes-kicker">BONELESS KELP FARM RATES</div><h3>5 Mod tower</h3>
+   <div class="rate-highlight"><strong>$20m</strong><span>daily revenue</span></div>
+   <div class="rate-highlight"><strong>$18m</strong><span>daily profit</span></div>
+   <div class="rate-highlight"><strong>~$2m</strong><span>blaze rods per day</span></div>
+  </article>
+  <article class="notes-card">
+   <div class="notes-kicker">BERRY FARM RATES</div><h3>Per Mod estimates</h3>
+   <div class="rate-table">
+    <div><span>Output</span><b>833k berries/hour</b></div>
+    <div><span>Revenue</span><b>$19.6m/hour</b></div>
+    <div><span>Profit at $325 BB</span><b>$10m/hour</b></div>
+   </div>
+   <small class="disclaimer">Per-Mod rates supplied separately from the 6 Mod full-base figures. Check current market prices and operating conditions.</small>
+  </article>
+ </div>
+ <div class="faq-heading"><div class="eyebrow green">FIELD GUIDE</div><h2>Farm FAQs &<br><em>setup reminders.</em></h2></div>
+ <div class="faq-columns">
+  <article class="faq-card"><h3>Wensstt BBC · all versions</h3>
+   <details><summary>How should the crafters be configured?</summary><p>Leave the crafters facing into the water empty and set the other crafters to one slot.</p></details>
+   <details><summary>How do I load the recipe?</summary><p>Fill the shulker-crafter with the recipe, then fill the chests with the required materials.</p></details>
+   <details><summary>Can I change loader blocks?</summary><p>Only change blocks on the loaders if you know what you are doing.</p></details>
+   <details><summary>What if it crafts dye or bonemeal?</summary><p>The supplied guide says the crafters were not configured correctly. It states dye crafting is impossible when the setup is correct.</p></details>
+  </article>
+  <article class="faq-card"><h3>Mossy Cobble V2</h3>
+   <details><summary>How should the lava be placed?</summary><p>Every lava on the cobble generators needs to be a source block.</p></details>
+   <details><summary>How do I set the filters?</summary><p>The first slot is for moss blocks. Put single filter items in the other slots; use items that will not pass through the farm.</p></details>
+   <details><summary>How should the crafters be set?</summary><p>Leave two slots directly above one another empty, then place one stack of moss and one stack of cobblestone into those slots.</p></details>
+   <details><summary>Any auto-sell or placement tips?</summary><p>Do not enter and exit auto-sell too quickly. Place a wall next to the farm on DonutSMP or you may lose cobblestone.</p></details>
+   <details><summary>What about water dispensers?</summary><p>Place one water bucket into each dispenser on top of the stone layer.</p></details>
+  </article>
+  <article class="faq-card"><h3>Mossy Cobble V1</h3>
+   <details><summary>What should I do before starting?</summary><p>Fill the towers completely with bonemeal before running the farm. Fill them from the top of the hopper line on the towers.</p></details>
+   <details><summary>How do I turn it on?</summary><p>Use the pressure plate, usually in the middle of the farm. Do not get on and off it too quickly.</p></details>
+   <details><summary>What about lava and filters?</summary><p>Every generator lava must be a source. The first filter slot is for moss blocks; use single filter items in the other slots that will not pass through the farm.</p></details>
+   <details><summary>How do I configure crafters and clocks?</summary><p>Leave two slots directly above one another empty, then put one stack of moss and one stack of cobblestone into those slots. Turn on every comparator clock while building so none are missed.</p></details>
+   <details><summary>What about water dispensers?</summary><p>Place one water bucket into each dispenser on top of the stone layer.</p></details>
+  </article>
+  <article class="faq-card"><h3>Bonemeal factories</h3>
+   <details><summary>How do I prepare the towers?</summary><p>Fill the towers completely with bonemeal before running. Refill from the top of the hopper line on the towers.</p></details>
+   <details><summary>How do I start the farm?</summary><p>Turn it on with the pressure plate, usually in the middle. Avoid stepping on and off it too quickly.</p></details>
+   <details><summary>What about the dispensers?</summary><p>Place one water bucket into each dispenser on top of the stone layer.</p></details>
+  </article>
+  <article class="faq-card"><h3>Wensstt Berry</h3>
+   <details><summary>How many foxes go in each chamber?</summary><p>Fill every chamber on top of the farm with four foxes.</p></details>
+   <details><summary>Is storage included?</summary><p>No. Storage is not included in the module; storage is for full bases.</p></details>
+  </article>
+ </div>
+</section>
+
+<section class="tools" id="tools"><div class="section tools-inner">
+ <div class="section-top"><div><div class="eyebrow">02 — THE TOOLBOX</div><h2>Less guessing.<br><em>More grinding.</em></h2></div><p>Quick calculators for planning your next move. Use your own numbers — server prices and farm output can change.</p></div>
+ <div class="tool-grid">
+  <article class="tool"><div class="tool-head"><span>TOOL 01 / SPAWNER MATH</span><span>✳</span></div><h3>What could it make?</h3><p>Estimate your daily revenue from spawners.</p><div class="fields"><label>SPAWNERS<input id="spawnerCount" type="number" value="8" min="0"></label><label>DROPS / HOUR EACH<input id="dropsPerHour" type="number" value="320" min="0"></label><label>PRICE PER DROP<input id="itemPrice" type="number" value="12" min="0" step=".01"></label><label>ACTIVE HOURS<input id="activeHours" type="number" value="8" min="0" max="24"></label></div><div class="result"><small>ESTIMATED DAILY REVENUE</small><strong id="dailyRevenue">$245,760</strong><span id="hourlyRevenue">$30,720 / hour</span></div><small class="disclaimer">Example calculation only — not live server data.</small></article>
+  <article class="tool tool-red"><div class="tool-head"><span>TOOL 02 / BALANCE CHECK</span><span>✦</span></div><h3>Can I afford it?</h3><p>Check the leftover balance after your next big purchase.</p><label class="wide">CURRENT BALANCE<input id="balance" type="number" value="250000000" min="0"></label><label class="wide">BUILD / PURCHASE COST<input id="buildCost" type="number" value="85000000" min="0"></label><div class="result"><small>WHAT YOU'LL HAVE LEFT</small><strong id="remainingBalance">$165,000,000</strong><span id="budgetNote">You keep 66% of your balance.</span></div><small class="disclaimer">A planning helper, not an investment prediction.</small></article>
+ </div>
+</div></section>
+
+<section class="about section" id="about"><div class="about-visual"><img src="assets/wensstt-elf-cutout.png" alt="Wensstt's mischievous Christmas elf mascot"></div><div class="about-copy"><div class="eyebrow green">03 — WHO WE ARE</div><h2>Not just farms.<br><em>It's the people.</em></h2><p>Wensstt is a player-made corner of DonutSMP for sharing builds, figuring out redstone, learning from each other and making the grind more fun.</p><p>Whether you're designing your own farm, starting your first project or just looking for a crew, there's room at the workshop table.</p><a class="btn green-btn" href="https://discord.gg/wensstt" target="_blank" rel="noreferrer">MEET THE COMMUNITY ↗</a></div></section>
+
+<section class="community" id="community"><div class="community-inner"><div class="eyebrow">04 — PULL UP A CHAIR</div><h2>Got a project?<br><span>Let's make it happen.</span></h2><p>Share a build, ask for help, talk shop or find your next project with the Wensstt crew.</p><a class="btn cream" href="https://discord.gg/wensstt" target="_blank" rel="noreferrer">JOIN WENSSTT DISCORD ↗</a><div class="community-mascot">✦ W ✦</div></div></section>
+</main>
+<footer><a class="logo footer-logo" href="#home"><span class="logo-icon">W</span><span>WENSSTT<small>THE BUILDER WORKSHOP</small></span></a><span>UNOFFICIAL DONUTSMP COMMUNITY PROJECT</span><a href="#home">BACK TO TOP ↑</a></footer>
+<dialog id="schematicViewer" class="schematic-viewer-dialog">
+ <button class="close" id="closeViewer" aria-label="Close schematic viewer">×</button>
+ <div class="viewer-header"><div><div class="eyebrow green">WENSSTT SCHEMATIC LAB · TEXTURED 3D</div><h2 id="viewerTitle">3D Schematic Viewer</h2><p id="viewerMeta">Loading Minecraft block models and textures…</p></div></div>
+ <div class="viewer-stage"><div id="schematicCanvas" aria-label="Interactive Minecraft schematic preview"></div><div id="viewerStatus" class="viewer-status">Preparing textured 3D preview…</div></div>
+</dialog>
+<dialog id="farmDialog"><button class="close" id="closeDialog">×</button><div id="dialogContent"></div></dialog>
+<script type="module" src="schematic-viewer.js"></script>
+<script src="app.js"></script>
+</body></html>
