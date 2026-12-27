@@ -101,7 +101,7 @@ async function openSchematic(file, name) {
   controls();
   setBusy('Loading Litematica schematic…');
   try {
-    const response = await fetch(`assets/schematics/${encodeURIComponent(file)}`);const response = await fetch(`Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/schematics/${encodeURIComponent(file)}`);
+    const response = await fetch(`Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/schematics/${encodeURIComponent(file)}`);
     if (!response.ok) throw new Error(`Could not read schematic file (${response.status}).`);
     current.bytes = new Uint8Array(await response.arrayBuffer());
     if (!current.bytes.length) throw new Error('The schematic file is empty.');
