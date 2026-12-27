@@ -850,8 +850,9 @@ function addQuadBucket(quads, kind, data) {
 function buildTexturedModel(data) {
   currentData = data;
 
-  model = new THREE.Group();
-  scene.add(model);
+model = new THREE.Group();
+model.position.y = data.height / 2;
+scene.add(model);
 
   makeTextures(data.textures);
 
