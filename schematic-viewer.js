@@ -117,6 +117,59 @@ window.addEventListener('wensstt:open-schematic', event => {
   const { file, title: schematicTitle } = event.detail || {};
   if (file) openSchematic(file, schematicTitle);
 });
+// Drag to rotate the schematic
+let dragStartX = null;
+let dragDistance = 0;
+let zoom = 1;
+
+mount.addEventListener('pointerdown', event => {
+  if (!mount.querySelector('img')) return;
+  dragStartX = event.clientX;
+  dragDistance = 0;
+  mount.setPointerCapture(event.pointerId);
+  mount.classList.add('is-dragging');
+});
+
+mount.addEventListener('pointermove', event => {
+  if (dragStartX === null) return;
+
+  const delta = event.clientX - dragStartX;
+  dragDistance += delta;
+  dragStartX = event.clientX;
+
+  if (Math.abs(dragDistance) >= 65) {
+    current.rotation = (
+      current.rotation + (dragDistance < 0 ? 90 : -90) + 360
+    ) % 360;
+
+    dragDistance = 0;
+    renderCurrent();
+  }
+});
+
+function stopDragging() {
+  dragStartX = null;
+  dragDistance = 0;
+  mount.classList.remove('is-dragging');
+}
+
+mount.addEventListener('pointerup', stopDragging);
+mount.addEventListener('pointercancel', stopDragging);
+
+// Scroll to zoom
+mount.addEventListener('wheel', event => {
+  const img = mount.querySelector('img');
+  if (!img) return;
+
+  event.preventDefault();
+
+  zoom = Math.max(
+    0.5,
+    Math.min(3, zoom + (event.deltaY < 0 ? 0.1 : -0.1))
+  );
+
+  img.style.transform = `scale(${zoom})`;
+}, { passive: false });
 closeButton.addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 dialog.addEventListener('close', () => {
