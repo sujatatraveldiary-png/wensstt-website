@@ -18,7 +18,7 @@ use mesh::Mesher;
 /// Render a `.litematic` using the official Minecraft client JAR supplied by the browser.
 /// Returns a PNG byte array. Player-head skins are omitted in the browser build.
 #[wasm_bindgen]
-pub fn render_litematic(schematic_bytes: &[u8], client_jar_bytes: &[u8], rotation: i32, image_size: u32) -> Result<Vec<u8>, JsValue> {
+pub fn render_litematic(schematic_bytes: &[u8], client_jar_bytes: &[u8], rotation: i32, image_size: u32) -> Result<Vec<u8>, JsValue> {console_error_panic_hook::set_once();
     if !matches!(rotation, 0 | 90 | 180 | 270) { return Err(JsValue::from_str("Rotation must be 0, 90, 180 or 270.")); }
     if image_size < 128 || image_size > 2048 { return Err(JsValue::from_str("Image size must be between 128 and 2048.")); }
     let schematic = schematic::Schematic::read(Cursor::new(schematic_bytes), 16_000_000)
