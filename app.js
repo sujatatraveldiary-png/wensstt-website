@@ -1,7 +1,7 @@
 
 const farms = [
   {
-    id:'nametag', name:'Wensstt Nametag Crafter', category:'Crafting', type:'CRAFTING FARM', image:'assets/farm-nametag.webp',
+    id:'nametag', name:'Wensstt Nametag Crafter', category:'Crafting', type:'CRAFTING FARM', image:'Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/farm-nametag.webp',
     description:'A high-throughput nametag crafting setup with a full and a mini schematic option.',
     stats:[['Output','650,000 nametags / hour'],['Storage','4 hours'],['Input','650,000 sugarcane + 72,000 iron / hour'],['Unit price','$100 / nametag'],['Calculated revenue','$65 million / hour']],
     versions:[
@@ -10,7 +10,7 @@ const farms = [
     ], note:'The stated “over $100m+ an hour” claim was also supplied. The $65m/hour figure is the direct calculation from 650,000 × $100; verify server pricing or any additional revenue before publishing a higher estimate.'
   },
   {
-    id:'mossy-v2',name:'Mossy Cobblestone Factory V2',category:'Resource Farms',type:'RESOURCE FACTORY',image:'assets/farm-mossy-v2.webp',
+    id:'mossy-v2',name:'Mossy Cobblestone Factory V2',category:'Resource Farms',type:'RESOURCE FACTORY',image:'Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/farm-mossy-v2.webp',
     description:'A multi-module mossy cobblestone production factory with several mod-count schematic sizes.',
     stats:[['100 Mod output','5.76 million bone blocks / hour'],['100 Mod stated revenue','$77.28 million / hour'],['Daily stated revenue','$1.85 billion / day'],['Running cost','$430 per bone block']],
     versions:[
@@ -21,14 +21,14 @@ const farms = [
     ], faqs:[['Lava sources','Every lava on the cobble generators needs to be a source.'],['Filters','Set the first filter slot to moss blocks. Put single filter items in the other slots; use items that will not pass through the farm.'],['Crafter setup','Leave two slots directly above one another empty, then put one stack of moss and one stack of cobblestone into those slots.'],['Auto-sell','Do not enter and exit auto-sell too quickly.'],['Wall placement','On DonutSMP, place a wall next to the farm or cobblestone may be lost.'],['Water dispensers','Place one water bucket in each dispenser on top of the stone layer.']], note:'The supplied output, revenue and per-block running-cost figures do not reconcile arithmetically. They are displayed as user-provided figures and should be checked against current server rates before relying on them.'
   },
   {
-    id:'sugarcane',name:'Wensstt Sugarcane Bases',category:'Resource Farms',type:'RESOURCE FARM',image:'assets/farm-sugarcane.webp',
+    id:'sugarcane',name:'Wensstt Sugarcane Bases',category:'Resource Farms',type:'RESOURCE FARM',image:'Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/farm-sugarcane.webp',
     description:'A large multi-level sugarcane base. The supplied performance figure is for the 40 Mod full-base schematic.',
     stats:[['Pure profit','$19.8 million / hour'],['Daily pure profit','$475.2 million / day'],['Version','40 Mod full base']],
     versions:[{name:'40 Mod full base',file:'Wenssttcane_40_mod_fullbase_v1.litematic',dimensions:'66 × 24 × 91',blocks:'108,500',author:'wensstt108'}],
     faqs:[['Before starting','Fill the towers completely with bonemeal before running. Refill from the top of the hopper line on the towers.'],['Starting the farm','Turn it on with the pressure plate, usually in the middle. Avoid stepping on and off too quickly.'],['Water dispensers','Place one water bucket in each dispenser on top of the stone layer.']], note:'Profit values are user-supplied. Actual results depend on server prices, uptime and operating conditions.'
   },
   {
-    id:'moss',name:'Wensstt Moss Farm',category:'Resource Farms',type:'RESOURCE FARM',image:'assets/farm-moss.webp',
+    id:'moss',name:'Wensstt Moss Farm',category:'Resource Farms',type:'RESOURCE FARM',image:'Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/farm-moss.webp',
     description:'A modular moss farm with 40, 60 and 100 Mod schematic versions.',
     stats:[['100 Mod output','3.2 million moss / hour'],['Sale price','$15 / moss'],['Calculated revenue','$48 million / hour'],['Calculated daily revenue','$1.152 billion / day'],['20 Mod rate','$600 million'],['40 Mod rate','$1.2 billion'],['60 Mod rate','$1.8 billion']],
     versions:[
@@ -38,7 +38,7 @@ const farms = [
     ], note:'The $48m/hour and $1.152b/day figures are calculated from the supplied 3.2m/hour output and $15 sale price, assuming continuous operation.'
   },
   {
-    id:'berry',name:'Wensstt Berry Farm',category:'Resource Farms',type:'RESOURCE FARM',image:'assets/farm-berry.webp',
+    id:'berry',name:'Wensstt Berry Farm',category:'Resource Farms',type:'RESOURCE FARM',image:'Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/farm-berry.webp',
     description:'A 6 Mod sweet-berry farm with high-volume storage and several supplied BB-price profit scenarios.',
     stats:[['Output','5 million sweet berries / hour'],['Revenue','$120 million / hour'],['Per-mod output','833,000 berries / hour'],['Per-mod revenue','$19.6 million / hour'],['Per-mod profit','About $10 million / hour at $325 BB'],['Storage','2.5 million bone blocks'],['Stated storage duration','13.5 hours']],
     versions:[{name:'6 Mod full base',file:'Wensstt_Berry_6_mod_fullbase_v1.litematic',dimensions:'42 × 22 × 13',blocks:'5,309',author:'wensstt108'}],
@@ -46,28 +46,28 @@ const farms = [
     faqs:[['Fox chambers','Each chamber on top of the farm must be filled with four foxes.'],['Storage','Storage is not included in the module; storage is for full bases.']], note:'The BB price notation and profit scenarios are preserved exactly as supplied. The storage duration is also the user-stated value.'
   },
   {
-    id:'snow',name:'Lossless Snow Loader',category:'Utility',type:'UTILITY / LOADER',image:'assets/farm-snow.webp',
+    id:'snow',name:'Lossless Snow Loader',category:'Utility',type:'UTILITY / LOADER',image:'Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/farm-snow.webp',
     description:'A compact snow-loader mechanism designed to minimise shulker loss.',
     stats:[['Reported loss','About 1 shulker in 300'],['Approx. success rate','99.67%']],
     versions:[{name:'Standard',file:'Martins_Snow_Loader.litematic',dimensions:'3 × 4 × 4',blocks:'41',author:'_75m'},{name:'Explained version',file:'Martins_Snow_Loader_explained_.litematic',dimensions:'3 × 4 × 4',blocks:'44',author:'_75m'}],
     note:'“Lossless” is the design name; the reported performance is approximately one lost shulker per 300, not a zero-loss guarantee.'
   },
   {
-    id:'bbc-ultimate',name:'Wensstt BBC — Ultimate',category:'Crafting',type:'BONE BLOCK CRAFTER',image:'assets/farm-bbc-ultimate.webp',
+    id:'bbc-ultimate',name:'Wensstt BBC — Ultimate',category:'Crafting',type:'BONE BLOCK CRAFTER',image:'Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/farm-bbc-ultimate.webp',
     description:'The large Bone Block Crafter array, designed around a substantial bone supply and storage buffer.',
     stats:[['Crafters','2,100'],['Bone input','1.5+ pages / second'],['Storage','14 million bone blocks'],['Equivalent bone storage','42 million bones'],['Daily bone requirement','600 million bones'],['Stated profit','$6 billion / day']],
     versions:[{name:'Ultimate fixed',file:'Wensstt_BBC_Ultimate_v1_fixed.litematic',dimensions:'Not yet verified',blocks:'Not yet verified',author:'Not yet verified'}],
     faqs:[['Crafter facing and slots','Leave the crafters facing into the water empty. Set the other crafters to one slot.'],['Recipe and materials','Fill the shulker-crafter with the recipe, then fill the chests with the required materials.'],['Loaders','Only change blocks on the loaders if you know what you are doing.'],['Dye or bonemeal output','If it crafts dye or bonemeal, the crafters were not set correctly. The supplied instructions state that dye crafting is impossible when everything is configured correctly.']], note:'The schematic file is included. Dimensions, block count and author are not shown until verified from the file metadata.'
   },
   {
-    id:'bbc-mini',name:'Wensstt BBC — Mini',category:'Crafting',type:'BONE BLOCK CRAFTER',image:'assets/farm-bbc-mini.webp',
+    id:'bbc-mini',name:'Wensstt BBC — Mini',category:'Crafting',type:'BONE BLOCK CRAFTER',image:'Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/farm-bbc-mini.webp',
     description:'A smaller Bone Block Crafter design with 400 crafters.',
     stats:[['Crafters','400'],['Output','1.7 million bone blocks / hour']],
     versions:[{name:'Mini v1.1',file:'Wensstt_BBC_mini_v1.1.litematic',dimensions:'16 × 19 × 24',blocks:'4,033',author:'_75m'}],
     note:'Production figure is user-supplied.'
   },
   {
-    id:'mossy-crafter',name:'Wensstt Mossy Cobblestone Crafter',category:'Crafting',type:'CRAFTING FARM',image:'assets/farm-mossy-crafter.webp',
+    id:'mossy-crafter',name:'Wensstt Mossy Cobblestone Crafter',category:'Crafting',type:'CRAFTING FARM',image:'Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/farm-mossy-crafter.webp',
     description:'A 20, 40, 60 and 100 Mod set of mossy cobblestone crafting builds.',
     stats:[['100 Mod output','55.2 million mossy cobblestone / hour'],['Daily output','1.324 billion / day'],['20 Mod rate','$900 million'],['40 Mod rate','$1.8 billion'],['60 Mod rate','$2.7 billion']],
     versions:[
@@ -78,7 +78,7 @@ const farms = [
     ], faqs:[['Lava sources','Every lava on the cobble generators needs to be a source.'],['Filters','Set the first filter slot to moss blocks. Put single filter items in the other slots; use items that will not pass through the farm.'],['Crafter setup','Leave two slots directly above one another empty, then put one stack of moss and one stack of cobblestone into those slots.'],['Comparator clocks (V1)','Turn on every comparator clock. The supplied note recommends doing this while building so none are missed.'],['Water dispensers','Place one water bucket in each dispenser on top of the stone layer.']], note:'Production is the user-stated 100 Mod figure. Metadata for these four newly supplied schematics has not yet been verified.'
   },
   {
-    id:'bamboo',name:'Wensstt Bamboo Farm',category:'Resource Farms',type:'RESOURCE FARM',image:'assets/farm-bamboo.webp',
+    id:'bamboo',name:'Wensstt Bamboo Farm',category:'Resource Farms',type:'RESOURCE FARM',image:'Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/farm-bamboo.webp',
     description:'A compact bamboo farm family, with 1, 4 and 8 Mod schematic options.',
     stats:[['Pure profit','About $1 million / hour per 8 Mod'],['Recommended balance','$50 million–$500 million']],
     versions:[
