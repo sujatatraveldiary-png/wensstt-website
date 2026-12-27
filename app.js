@@ -433,7 +433,7 @@ function openFarm(id) {
 
         <a
           class="download-link"
-          href="assets/schematics/${encodeURIComponent(v.file)}"
+href="Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/schematics/${encodeURIComponent(v.file)}"
           download
         >DOWNLOAD ↓</a>
       </div>
