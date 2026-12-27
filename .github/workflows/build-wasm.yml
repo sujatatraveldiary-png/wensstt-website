@@ -28,12 +28,12 @@ jobs:
 
       - name: Build browser WASM
         run: |
-          wasm-pack build Wensstt-Rust-WASM-Upload-Package/render-engine --release --target web --out-dir ../wensstt-website/wasm/pkg --no-pack
+     wasm-pack build Wensstt-Rust-WASM-Upload-Package/render-engine --release --target web --out-dir ../../wasm/pkg --no-pack
 
       - name: Commit generated WASM package
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add Wensstt-Rust-WASM-Upload-Package/wensstt-website/wasm/pkg
+          git add -f wasm/pkg
           git diff --cached --quiet || git commit -m 'Build browser WASM renderer'
           git push
