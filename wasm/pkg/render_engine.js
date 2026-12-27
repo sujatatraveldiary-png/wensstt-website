@@ -1,8 +1,33 @@
 /* @ts-self-types="./render_engine.d.ts" */
 
 /**
- * Render a `.litematic` using the official Minecraft client JAR supplied by the browser.
- * Returns a PNG byte array. Player-head skins are omitted in the browser build.
+ * Export individual blocks and palette information for the 3D browser viewer.
+ * @param {Uint8Array | number[]} schematic_bytes
+ * @returns {string}
+ */
+export function inspect_litematic(schematic_bytes) {
+    let deferred3_0;
+    let deferred3_1;
+    try {
+        const ptr0 = passArray8ToWasm0(schematic_bytes, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.inspect_litematic(ptr0, len0);
+        var ptr2 = ret[0];
+        var len2 = ret[1];
+        if (ret[3]) {
+            ptr2 = 0; len2 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        deferred3_0 = ptr2;
+        deferred3_1 = len2;
+        return getStringFromWasm0(ptr2, len2);
+    } finally {
+        wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
+    }
+}
+
+/**
+ * Existing textured PNG renderer.
  * @param {Uint8Array | number[]} schematic_bytes
  * @param {Uint8Array | number[]} client_jar_bytes
  * @param {number} rotation

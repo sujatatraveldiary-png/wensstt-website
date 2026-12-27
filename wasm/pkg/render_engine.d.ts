@@ -2,8 +2,12 @@
 /* eslint-disable */
 
 /**
- * Render a `.litematic` using the official Minecraft client JAR supplied by the browser.
- * Returns a PNG byte array. Player-head skins are omitted in the browser build.
+ * Export individual blocks and palette information for the 3D browser viewer.
+ */
+export function inspect_litematic(schematic_bytes: Uint8Array | number[]): string;
+
+/**
+ * Existing textured PNG renderer.
  */
 export function render_litematic(schematic_bytes: Uint8Array | number[], client_jar_bytes: Uint8Array | number[], rotation: number, image_size: number): Uint8Array;
 
@@ -11,6 +15,7 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
+    readonly inspect_litematic: (a: number, b: number) => [number, number, number, number];
     readonly render_litematic: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
     readonly __wbindgen_free: (a: number, b: number, c: number) => void;
     readonly __wbindgen_malloc: (a: number, b: number) => number;
