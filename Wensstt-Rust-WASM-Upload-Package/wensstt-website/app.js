@@ -1,0 +1,126 @@
+const farms = [
+  {
+    id:'nametag', name:'Wensstt Nametag Crafter', category:'Crafting', type:'CRAFTING FARM', image:'assets/farm-nametag.webp',
+    description:'A high-throughput nametag crafting setup with a full and a mini schematic option.',
+    stats:[['Output','650,000 nametags / hour'],['Storage','4 hours'],['Input','650,000 sugarcane + 72,000 iron / hour'],['Unit price','$100 / nametag'],['Calculated revenue','$65 million / hour']],
+    versions:[
+      {name:'Full build',file:'Wensstt_Nametag_v1.litematic',dimensions:'24 × 18 × 30',blocks:'5,652',palette:'115 block states',author:'wensstt108'},
+      {name:'Mini build',file:'Wensstt_Nametag_Mini_v1.litematic',dimensions:'12 × 19 × 30',blocks:'3,400',palette:'109 block states',author:'wensstt108'}
+    ], note:'The stated “over $100m+ an hour” claim was also supplied. The $65m/hour figure is the direct calculation from 650,000 × $100; verify server pricing or any additional revenue before publishing a higher estimate.'
+  },
+  {
+    id:'mossy-v2',name:'Mossy Cobblestone Factory V2',category:'Resource Farms',type:'RESOURCE FACTORY',image:'assets/farm-mossy-v2.webp',
+    description:'A multi-module mossy cobblestone production factory with several mod-count schematic sizes.',
+    stats:[['100 Mod output','5.76 million bone blocks / hour'],['100 Mod stated revenue','$77.28 million / hour'],['Daily stated revenue','$1.85 billion / day'],['Running cost','$430 per bone block']],
+    versions:[
+      {name:'100 Mod',file:'Wensstt_100_Mod_Mossy_Cobblestone_v2.1.litematic',dimensions:'60 × 37 × 69',blocks:'57,349',palette:'244 block states',author:'Wensstt'},
+      {name:'60 Mod',file:'Wensstt_60_Mod_Mossy_Cobblestone_v2.1.litematic',dimensions:'52 × 38 × 47',blocks:'32,951',palette:'223 block states',author:'Wensstt'},
+      {name:'40 Mod',file:'Wensstt_40_Mod_Mossy_Cobblestone_v2.1.litematic',dimensions:'30 × 38 × 70',blocks:'23,279',palette:'223 block states',author:'Wensstt'},
+      {name:'20 Mod',file:'Wensstt_20_Mod_Mossy_Cobblestone_v2.1.litematic',dimensions:'28 × 40 × 32',blocks:'12,642',palette:'176 block states',author:'Wensstt'}
+    ], faqs:[['Lava sources','Every lava on the cobble generators needs to be a source.'],['Filters','Set the first filter slot to moss blocks. Put single filter items in the other slots; use items that will not pass through the farm.'],['Crafter setup','Leave two slots directly above one another empty, then put one stack of moss and one stack of cobblestone into those slots.'],['Auto-sell','Do not enter and exit auto-sell too quickly.'],['Wall placement','On DonutSMP, place a wall next to the farm or cobblestone may be lost.'],['Water dispensers','Place one water bucket in each dispenser on top of the stone layer.']], note:'The supplied output, revenue and per-block running-cost figures do not reconcile arithmetically. They are displayed as user-provided figures and should be checked against current server rates before relying on them.'
+  },
+  {
+    id:'sugarcane',name:'Wensstt Sugarcane Bases',category:'Resource Farms',type:'RESOURCE FARM',image:'assets/farm-sugarcane.webp',
+    description:'A large multi-level sugarcane base. The supplied performance figure is for the 40 Mod full-base schematic.',
+    stats:[['Pure profit','$19.8 million / hour'],['Daily pure profit','$475.2 million / day'],['Version','40 Mod full base']],
+    versions:[{name:'40 Mod full base',file:'Wenssttcane_40_mod_fullbase_v1.litematic',dimensions:'66 × 24 × 91',blocks:'108,500',author:'wensstt108'}],
+    faqs:[['Before starting','Fill the towers completely with bonemeal before running. Refill from the top of the hopper line on the towers.'],['Starting the farm','Turn it on with the pressure plate, usually in the middle. Avoid stepping on and off too quickly.'],['Water dispensers','Place one water bucket in each dispenser on top of the stone layer.']], note:'Profit values are user-supplied. Actual results depend on server prices, uptime and operating conditions.'
+  },
+  {
+    id:'moss',name:'Wensstt Moss Farm',category:'Resource Farms',type:'RESOURCE FARM',image:'assets/farm-moss.webp',
+    description:'A modular moss farm with 40, 60 and 100 Mod schematic versions.',
+    stats:[['100 Mod output','3.2 million moss / hour'],['Sale price','$15 / moss'],['Calculated revenue','$48 million / hour'],['Calculated daily revenue','$1.152 billion / day'],['20 Mod rate','$600 million'],['40 Mod rate','$1.2 billion'],['60 Mod rate','$1.8 billion']],
+    versions:[
+      {name:'100 Mod',file:'Wensstt_100_Mod_Moss_v1.litematic',dimensions:'78 × 44 × 29',blocks:'31,898',author:'wensstt108'},
+      {name:'60 Mod',file:'Wensstt_60_Mod_Moss_v1.litematic',dimensions:'50 × 45 × 29',blocks:'21,312',author:'wensstt108'},
+      {name:'40 Mod',file:'Wensstt_40_Mod_Moss_v1.litematic',dimensions:'30 × 40 × 30',blocks:'12,989',author:'wensstt107'}
+    ], note:'The $48m/hour and $1.152b/day figures are calculated from the supplied 3.2m/hour output and $15 sale price, assuming continuous operation.'
+  },
+  {
+    id:'berry',name:'Wensstt Berry Farm',category:'Resource Farms',type:'RESOURCE FARM',image:'assets/farm-berry.webp',
+    description:'A 6 Mod sweet-berry farm with high-volume storage and several supplied BB-price profit scenarios.',
+    stats:[['Output','5 million sweet berries / hour'],['Revenue','$120 million / hour'],['Per-mod output','833,000 berries / hour'],['Per-mod revenue','$19.6 million / hour'],['Per-mod profit','About $10 million / hour at $325 BB'],['Storage','2.5 million bone blocks'],['Stated storage duration','13.5 hours']],
+    versions:[{name:'6 Mod full base',file:'Wensstt_Berry_6_mod_fullbase_v1.litematic',dimensions:'42 × 22 × 13',blocks:'5,309',author:'wensstt108'}],
+    scenarios:[['$550 BB','$18.4 million / hour'],['$500 BB','$27.6 million / hour'],['$450 BB','$36.9 million / hour']],
+    faqs:[['Fox chambers','Each chamber on top of the farm must be filled with four foxes.'],['Storage','Storage is not included in the module; storage is for full bases.']], note:'The BB price notation and profit scenarios are preserved exactly as supplied. The storage duration is also the user-stated value.'
+  },
+  {
+    id:'snow',name:'Lossless Snow Loader',category:'Utility',type:'UTILITY / LOADER',image:'assets/farm-snow.webp',
+    description:'A compact snow-loader mechanism designed to minimise shulker loss.',
+    stats:[['Reported loss','About 1 shulker in 300'],['Approx. success rate','99.67%']],
+    versions:[{name:'Standard',file:'Martins_Snow_Loader.litematic',dimensions:'3 × 4 × 4',blocks:'41',author:'_75m'},{name:'Explained version',file:'Martins_Snow_Loader_explained_.litematic',dimensions:'3 × 4 × 4',blocks:'44',author:'_75m'}],
+    note:'“Lossless” is the design name; the reported performance is approximately one lost shulker per 300, not a zero-loss guarantee.'
+  },
+  {
+    id:'bbc-ultimate',name:'Wensstt BBC — Ultimate',category:'Crafting',type:'BONE BLOCK CRAFTER',image:'assets/farm-bbc-ultimate.webp',
+    description:'The large Bone Block Crafter array, designed around a substantial bone supply and storage buffer.',
+    stats:[['Crafters','2,100'],['Bone input','1.5+ pages / second'],['Storage','14 million bone blocks'],['Equivalent bone storage','42 million bones'],['Daily bone requirement','600 million bones'],['Stated profit','$6 billion / day']],
+    versions:[{name:'Ultimate fixed',file:'Wensstt_BBC_Ultimate_v1_fixed.litematic',dimensions:'Not yet verified',blocks:'Not yet verified',author:'Not yet verified'}],
+    faqs:[['Crafter facing and slots','Leave the crafters facing into the water empty. Set the other crafters to one slot.'],['Recipe and materials','Fill the shulker-crafter with the recipe, then fill the chests with the required materials.'],['Loaders','Only change blocks on the loaders if you know what you are doing.'],['Dye or bonemeal output','If it crafts dye or bonemeal, the crafters were not set correctly. The supplied instructions state that dye crafting is impossible when everything is configured correctly.']], note:'The schematic file is included. Dimensions, block count and author are not shown until verified from the file metadata.'
+  },
+  {
+    id:'bbc-mini',name:'Wensstt BBC — Mini',category:'Crafting',type:'BONE BLOCK CRAFTER',image:'assets/farm-bbc-mini.webp',
+    description:'A smaller Bone Block Crafter design with 400 crafters.',
+    stats:[['Crafters','400'],['Output','1.7 million bone blocks / hour']],
+    versions:[{name:'Mini v1.1',file:'Wensstt_BBC_mini_v1.1.litematic',dimensions:'16 × 19 × 24',blocks:'4,033',author:'_75m'}],
+    note:'Production figure is user-supplied.'
+  },
+  {
+    id:'mossy-crafter',name:'Wensstt Mossy Cobblestone Crafter',category:'Crafting',type:'CRAFTING FARM',image:'assets/farm-mossy-crafter.webp',
+    description:'A 20, 40, 60 and 100 Mod set of mossy cobblestone crafting builds.',
+    stats:[['100 Mod output','55.2 million mossy cobblestone / hour'],['Daily output','1.324 billion / day'],['20 Mod rate','$900 million'],['40 Mod rate','$1.8 billion'],['60 Mod rate','$2.7 billion']],
+    versions:[
+      {name:'100 Mod',file:'Wensstt_100_mod_Mossy_Cobblestone_v1.litematic',dimensions:'Not yet verified',blocks:'Not yet verified'},
+      {name:'60 Mod',file:'Wensstt_60_mod_Mossy_Cobblestone_v1.litematic',dimensions:'Not yet verified',blocks:'Not yet verified'},
+      {name:'40 Mod',file:'Wensstt_40_mod_Mossy_Cobblestone_v1.litematic',dimensions:'Not yet verified',blocks:'Not yet verified'},
+      {name:'20 Mod',file:'Wensstt_20_Mod_Mossy_Cobblestone_v1.1.litematic',dimensions:'Not yet verified',blocks:'Not yet verified'}
+    ], faqs:[['Lava sources','Every lava on the cobble generators needs to be a source.'],['Filters','Set the first filter slot to moss blocks. Put single filter items in the other slots; use items that will not pass through the farm.'],['Crafter setup','Leave two slots directly above one another empty, then put one stack of moss and one stack of cobblestone into those slots.'],['Comparator clocks (V1)','Turn on every comparator clock. The supplied note recommends doing this while building so none are missed.'],['Water dispensers','Place one water bucket in each dispenser on top of the stone layer.']], note:'Production is the user-stated 100 Mod figure. Metadata for these four newly supplied schematics has not yet been verified.'
+  },
+  {
+    id:'bamboo',name:'Wensstt Bamboo Farm',category:'Resource Farms',type:'RESOURCE FARM',image:'assets/farm-bamboo.webp',
+    description:'A compact bamboo farm family, with 1, 4 and 8 Mod schematic options.',
+    stats:[['Pure profit','About $1 million / hour per 8 Mod'],['Recommended balance','$50 million–$500 million']],
+    versions:[
+      {name:'8 Mod',file:'Wensstt_8_mod_bamboo.litematic',dimensions:'62 × 7 × 73',blocks:'19,127',author:'wensstt107'},
+      {name:'4 Mod',file:'Wensstt_4_mod_bamboo.litematic',dimensions:'62 × 7 × 37',blocks:'9,706',author:'wensstt107'},
+      {name:'1 Mod',file:'Wensstt_1_mod_bamboo.litematic',dimensions:'62 × 7 × 10',blocks:'2,641',author:'wensstt107'}
+    ], note:'Profit is approximate and refers to the 8 Mod version. Balance recommendation is user-supplied.'
+  }
+];
+
+const grid=document.getElementById('farmGrid');
+const search=document.getElementById('farmSearch');
+let filter='All';
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const list=farms.filter(f=>(filter==='All'||f.category===filter)&&[f.name,f.description,f.type,f.stats.map(x=>x.join(' ')).join(' ')].join(' ').toLowerCase().includes(q));
+ grid.innerHTML=list.length?list.map((f,i)=>`<article class="build-card farm-card" tabindex="0" role="button" data-id="${f.id}" aria-label="Open ${esc(f.name)} details"><div class="build-art farm-art"><img src="${f.image}" alt="${esc(f.name)} schematic preview" loading="lazy"><span class="farm-index">W / FARM ${String(farms.indexOf(f)+1).padStart(2,'0')}</span><span class="farm-version-count">${f.versions.length} ${f.versions.length===1?'SCHEMATIC':'VERSIONS'}</span></div><div class="build-info"><div class="build-meta"><span>${esc(f.type)}</span><span>${esc(f.category)}</span></div><h3>${esc(f.name)}</h3><p>${esc(f.description)}</p><div class="build-bottom"><span>${f.versions.length} downloadable ${f.versions.length===1?'schematic':'schematics'}</span><b>VIEW FARM ↗</b></div></div></article>`).join(''):'<div class="empty-state">No farms match that search. Try another name or category.</div>';
+ document.getElementById('resultCount').textContent=`SHOWING ${list.length} OF ${farms.length} WENSSTT FARMS & BUILDS`;
+}
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;render()}));
+search.addEventListener('input',render);
+function openFarm(id){
+ const f=farms.find(x=>x.id===id);if(!f)return;
+ const stats=f.stats.map(([k,v])=>`<div class="farm-stat"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('');
+ const versions=f.versions.map(v=>`<article class="schematic-row"><div class="schematic-copy"><b>${esc(v.name)}</b><small>${esc(v.dimensions||'Dimensions not verified')} · ${esc(v.blocks||'Block count not verified')} blocks${v.author?' · by '+esc(v.author):''}</small>${v.palette?`<small>${esc(v.palette)}</small>`:''}</div><div class="schematic-actions"><button class="view-schematic-btn" data-schematic="${esc(v.file)}" data-title="${esc(f.name+' · '+v.name)}">VIEW 3D ↗</button><a class="download-link" href="assets/schematics/${encodeURIComponent(v.file)}" download>DOWNLOAD ↓</a></div></article>`).join('');
+ const scenarios=f.scenarios?`<section class="farm-detail-section"><h3>Profit scenarios</h3><div class="scenario-grid">${f.scenarios.map(([a,b])=>`<div><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join('')}</div></section>`:'';
+ const faqs=f.faqs?`<section class="farm-detail-section"><h3>Build FAQ & setup notes</h3><div class="farm-faq-list">${f.faqs.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`:'';
+ document.getElementById('dialogContent').innerHTML=`<div class="farm-dialog-layout"><div class="farm-dialog-image"><img src="${f.image}" alt="${esc(f.name)}"></div><div class="farm-dialog-content"><div class="eyebrow green">WENSSTT BUILD LIBRARY / ${esc(f.type)}</div><h2>${esc(f.name)}</h2><p class="farm-lede">${esc(f.description)}</p><section class="farm-detail-section"><h3>Performance & specifications</h3><div class="farm-stats">${stats}</div></section>${scenarios}${faqs}<section class="farm-detail-section"><h3>Download schematics</h3><p class="section-hint">Choose the version you want to build. Files are supplied in Litematica format.</p><div class="schematic-list">${versions}</div></section><p class="farm-note"><b>Build notes:</b> ${esc(f.note||'Specs supplied by the Wensstt build team.')}</p><a class="btn green-btn" href="https://discord.gg/wensstt" target="_blank" rel="noreferrer">ASK THE WENSSTT CREW ↗</a></div></div>`;
+ document.getElementById('farmDialog').showModal();
+}
+grid.addEventListener('click',e=>{const c=e.target.closest('.build-card');if(c)openFarm(c.dataset.id)});
+document.getElementById('dialogContent').addEventListener('click',e=>{
+ const b=e.target.closest('.view-schematic-btn');
+ if(b) window.dispatchEvent(new CustomEvent('wensstt:open-schematic',{detail:{file:b.dataset.schematic,title:b.dataset.title}}));
+});
+grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('build-card')){e.preventDefault();openFarm(e.target.dataset.id)}});
+document.getElementById('closeDialog').onclick=()=>document.getElementById('farmDialog').close();
+document.getElementById('farmDialog').addEventListener('click',e=>{if(e.target.id==='farmDialog')e.currentTarget.close()});
+function spawner(){let n=Math.max(0,+document.getElementById('spawnerCount').value||0),d=Math.max(0,+document.getElementById('dropsPerHour').value||0),p=Math.max(0,+document.getElementById('itemPrice').value||0),h=Math.min(24,Math.max(0,+document.getElementById('activeHours').value||0)),hr=n*d*p;document.getElementById('hourlyRevenue').textContent=money(hr)+' / hour';document.getElementById('dailyRevenue').textContent=money(hr*h)}
+['spawnerCount','dropsPerHour','itemPrice','activeHours'].forEach(id=>document.getElementById(id).addEventListener('input',spawner));spawner();
+function budget(){let b=Math.max(0,+document.getElementById('balance').value||0),c=Math.max(0,+document.getElementById('buildCost').value||0),r=b-c;document.getElementById('remainingBalance').textContent=money(r);document.getElementById('budgetNote').textContent=r<0?'You are '+money(-r)+' short for this purchase.':'You keep '+(b?Math.max(0,Math.round(r/b*100)):0)+'% of your balance.'}
+['balance','buildCost'].forEach(id=>document.getElementById(id).addEventListener('input',budget));budget();
+const menu=document.querySelector('.menu'),nav=document.querySelector('.header nav');menu.addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+render();
