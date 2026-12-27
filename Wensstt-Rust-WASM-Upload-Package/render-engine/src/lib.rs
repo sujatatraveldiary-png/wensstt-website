@@ -9,7 +9,7 @@ mod schematic;
 use std::io::Cursor;
 use std::sync::Arc;
 use wasm_bindgen::prelude::*;
-use std::time::Instant;
+use web_time::Instant;
 
 pub fn ms(since: Instant) -> u128 { since.elapsed().as_millis() }
 use minecraft::{assets::Assets, block_entities::BlockEntities, models::BlockModels, skins::Skins, textures::Textures};
