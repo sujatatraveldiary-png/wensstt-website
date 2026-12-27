@@ -22,7 +22,7 @@ mod texture;
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::Instant;
+use web_time::Instant;
 
 #[cfg(not(target_arch = "wasm32"))]
 use rayon::prelude::*;
