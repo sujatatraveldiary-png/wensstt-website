@@ -2,12 +2,18 @@
 /* eslint-disable */
 
 /**
- * Export individual blocks and palette information for the 3D browser viewer.
+ * Export the actual Minecraft model mesh and the exact texture pixels used by the Rust renderer.
+ * The browser viewer turns these baked quads into textured Three.js geometry.
+ */
+export function export_litematic(schematic_bytes: Uint8Array | number[], client_jar_bytes: Uint8Array | number[]): string;
+
+/**
+ * Existing lightweight schematic inspection API. Kept for compatibility.
  */
 export function inspect_litematic(schematic_bytes: Uint8Array | number[]): string;
 
 /**
- * Existing textured PNG renderer.
+ * Existing textured PNG renderer. Kept for compatibility with the current site.
  */
 export function render_litematic(schematic_bytes: Uint8Array | number[], client_jar_bytes: Uint8Array | number[], rotation: number, image_size: number): Uint8Array;
 
@@ -15,6 +21,7 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
+    readonly export_litematic: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly inspect_litematic: (a: number, b: number) => [number, number, number, number];
     readonly render_litematic: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
     readonly __wbindgen_free: (a: number, b: number, c: number) => void;

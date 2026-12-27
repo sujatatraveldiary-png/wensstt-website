@@ -1,7 +1,44 @@
 /* @ts-self-types="./render_engine.d.ts" */
 
 /**
- * Export individual blocks and palette information for the 3D browser viewer.
+ * Export the actual Minecraft model mesh and the exact texture pixels used by the Rust renderer.
+ * The browser viewer turns these baked quads into textured Three.js geometry.
+ * @param {Uint8Array | number[]} schematic_bytes
+ * @param {Uint8Array | number[]} client_jar_bytes
+ * @returns {string}
+ */
+export function export_litematic(schematic_bytes, client_jar_bytes) {
+    let deferred4_0;
+    let deferred4_1;
+    try {
+        let ptr0, len0, ptr1, len1;
+        try {
+            ptr0 = passArray8ToWasm0(schematic_bytes, wasm.__wbindgen_malloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = passArray8ToWasm0(client_jar_bytes, wasm.__wbindgen_malloc);
+            len1 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        const ret = wasm.export_litematic(ptr0, len0, ptr1, len1);
+        var ptr3 = ret[0];
+        var len3 = ret[1];
+        if (ret[3]) {
+            ptr3 = 0; len3 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        deferred4_0 = ptr3;
+        deferred4_1 = len3;
+        return getStringFromWasm0(ptr3, len3);
+    } finally {
+        wasm.__wbindgen_free(deferred4_0, deferred4_1, 1);
+    }
+}
+
+/**
+ * Existing lightweight schematic inspection API. Kept for compatibility.
  * @param {Uint8Array | number[]} schematic_bytes
  * @returns {string}
  */
@@ -27,7 +64,7 @@ export function inspect_litematic(schematic_bytes) {
 }
 
 /**
- * Existing textured PNG renderer.
+ * Existing textured PNG renderer. Kept for compatibility with the current site.
  * @param {Uint8Array | number[]} schematic_bytes
  * @param {Uint8Array | number[]} client_jar_bytes
  * @param {number} rotation
