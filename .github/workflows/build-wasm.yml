@@ -26,10 +26,16 @@ jobs:
         with:
           tool: wasm-pack
 
+
+
+
+      
+
+
+      
       - name: Build browser WASM
         run: |
-     wasm-pack build Wensstt-Rust-WASM-Upload-Package/render-engine --release --target web --out-dir ../../wasm/pkg --no-pack
-
+              wasm-pack build Wensstt-Rust-WASM-Upload-Package/render-engine --release --target web --out-dir ../../wasm/pkg --no-pack
       - name: Commit generated WASM package
         run: |
           git config user.name 'github-actions[bot]'
