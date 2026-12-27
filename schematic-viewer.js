@@ -9,6 +9,11 @@ const title = document.getElementById('viewerTitle');
 const meta = document.getElementById('viewerMeta');
 const closeButton = document.getElementById('closeViewer');
 
+const IDB_NAME = 'wensstt-minecraft-assets';
+const IDB_VERSION = 1;
+const IDB_STORE = 'client-jars';
+const CACHE_FORMAT = 'client-jar-v1';
+
 let wasmPromise = null;
 let activeRequest = 0;
 let renderer = null;
@@ -33,6 +38,82 @@ function clearStatus() {
   status.hidden = true;
 }
 
+function openAssetDatabase() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) {
+      reject(new Error('This browser does not support IndexedDB caching.'));
+      return;
+    }
+
+    const request = indexedDB.open(IDB_NAME, IDB_VERSION);
+
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) {
+        db.createObjectStore(IDB_STORE, { keyPath: 'key' });
+      }
+    };
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(
+      request.error || new Error('Could not open browser asset storage.')
+    );
+  });
+}
+
+async function readCachedJar(key) {
+  let db;
+
+  try {
+    db = await openAssetDatabase();
+
+    return await new Promise((resolve, reject) => {
+      const transaction = db.transaction(IDB_STORE, 'readonly');
+      const request = transaction.objectStore(IDB_STORE).get(key);
+
+      request.onsuccess = () => resolve(request.result?.bytes || null);
+      request.onerror = () => reject(request.error);
+    });
+  } catch (error) {
+    console.warn('Wensstt: browser cache read failed; will download assets.', error);
+    return null;
+  } finally {
+    db?.close();
+  }
+}
+
+async function writeCachedJar(key, bytes) {
+  let db;
+
+  try {
+    db = await openAssetDatabase();
+
+    await new Promise((resolve, reject) => {
+      const transaction = db.transaction(IDB_STORE, 'readwrite');
+
+      transaction.objectStore(IDB_STORE).put({
+        key,
+        bytes,
+        savedAt: Date.now(),
+        format: CACHE_FORMAT
+      });
+
+      transaction.oncomplete = resolve;
+      transaction.onerror = () => reject(transaction.error);
+      transaction.onabort = () => reject(
+        transaction.error || new Error('Cache write was aborted.')
+      );
+    });
+
+    return true;
+  } catch (error) {
+    console.warn('Wensstt: could not save Minecraft assets in browser storage.', error);
+    return false;
+  } finally {
+    db?.close();
+  }
+}
+
 async function loadWasm() {
   if (!wasmPromise) {
     wasmPromise = (async () => {
@@ -40,7 +121,9 @@ async function loadWasm() {
       await module.default();
 
       if (typeof module.export_litematic !== 'function') {
-        throw new Error('The new export_litematic WASM function is missing. Wait for the GitHub Actions WASM build to finish, then reload the page.');
+        throw new Error(
+          'The export_litematic WASM function is missing. Check that the latest WASM build completed successfully.'
+        );
       }
 
       return module;
@@ -53,43 +136,120 @@ async function loadWasm() {
   return wasmPromise;
 }
 
-async function fetchLatestClientJar() {
-  const manifestResponse = await fetch(
-    'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json'
-  );
+async function fetchWithProgress(url, label, requestId) {
+  const response = await fetch(url);
 
-  if (!manifestResponse.ok) {
-    throw new Error('Could not download the Minecraft version manifest.');
+  if (!response.ok) {
+    throw new Error(`${label} download failed (${response.status}).`);
   }
 
-  const manifest = await manifestResponse.json();
+  const total = Number(response.headers.get('content-length')) || 0;
+
+  if (!response.body || !response.body.getReader) {
+    return new Uint8Array(await response.arrayBuffer());
+  }
+
+  const reader = response.body.getReader();
+  const chunks = [];
+  let received = 0;
+
+  while (true) {
+    const { done, value } = await reader.read();
+
+    if (done) break;
+
+    if (requestId !== activeRequest) {
+      await reader.cancel();
+      throw new Error('Loading was cancelled because another schematic was opened.');
+    }
+
+    chunks.push(value);
+    received += value.byteLength;
+
+    if (total > 0) {
+      const percent = Math.min(99, Math.round((received / total) * 100));
+      showStatus(`${label} · ${percent}%`);
+    } else {
+      const mb = (received / (1024 * 1024)).toFixed(1);
+      showStatus(`${label} · ${mb} MB downloaded`);
+    }
+  }
+
+  const result = new Uint8Array(received);
+  let offset = 0;
+
+  for (const chunk of chunks) {
+    result.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  return result;
+}
+
+async function fetchLatestClientJar(requestId) {
+  showStatus('Checking for cached Minecraft assets…');
+
+  const manifestBytes = await fetchWithProgress(
+    'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json',
+    'Checking Minecraft version',
+    requestId
+  );
+
+  const manifest = JSON.parse(new TextDecoder().decode(manifestBytes));
   const release = manifest.latest.release;
-  const versionEntry = manifest.versions.find(v => v.id === release);
+  const versionEntry = manifest.versions.find(version => version.id === release);
 
   if (!versionEntry) {
     throw new Error('Could not find the latest Minecraft release metadata.');
   }
 
-  const versionResponse = await fetch(versionEntry.url);
+  const cacheKey = `${CACHE_FORMAT}:${release}`;
+  const cached = await readCachedJar(cacheKey);
 
-  if (!versionResponse.ok) {
-    throw new Error('Could not download Minecraft release metadata.');
+  if (requestId !== activeRequest) {
+    throw new Error('Loading was cancelled.');
   }
 
-  const versionData = await versionResponse.json();
+  if (cached) {
+    showStatus(`Using cached Minecraft ${release} assets…`);
+    return new Uint8Array(cached);
+  }
+
+  showStatus(`Downloading Minecraft ${release} metadata…`);
+
+  const versionBytes = await fetchWithProgress(
+    versionEntry.url,
+    'Downloading Minecraft version metadata',
+    requestId
+  );
+
+  const versionData = JSON.parse(new TextDecoder().decode(versionBytes));
   const jarUrl = versionData.downloads?.client?.url;
 
   if (!jarUrl) {
     throw new Error('The Minecraft client JAR URL was not present in release metadata.');
   }
 
-  const jarResponse = await fetch(jarUrl);
+  const jarBytes = await fetchWithProgress(
+    jarUrl,
+    `Downloading Minecraft ${release} client assets`,
+    requestId
+  );
 
-  if (!jarResponse.ok) {
-    throw new Error(`Minecraft client download failed (${jarResponse.status}).`);
+  if (requestId !== activeRequest) {
+    throw new Error('Loading was cancelled.');
   }
 
-  return new Uint8Array(await jarResponse.arrayBuffer());
+  showStatus('Saving Minecraft assets for next time…');
+
+  const storedBytes = jarBytes.buffer.slice(
+    jarBytes.byteOffset,
+    jarBytes.byteOffset + jarBytes.byteLength
+  );
+
+  await writeCachedJar(cacheKey, storedBytes);
+
+  return jarBytes;
 }
 
 function makeControls() {
@@ -103,13 +263,10 @@ function makeControls() {
     <button type="button" id="autoRotate">Pause rotation</button>
     <button type="button" id="explodedView">Exploded layers</button>
     <button type="button" id="resetView">Reset view</button>
-
-    <label class="layer-control">
-      Layer
+    <label class="layer-control">Layer
       <input id="layerSlider" type="range" min="0" max="0" value="0">
       <span id="layerValue">All</span>
-    </label>
-  `;
+    </label>`;
 
   mount.before(bar);
 
@@ -174,9 +331,7 @@ function createScene() {
   controls.autoRotate = false;
   controls.autoRotateSpeed = 1.25;
 
-  scene.add(
-    new THREE.HemisphereLight(0xffffff, 0x69766c, 2.0)
-  );
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x69766c, 2.0));
 
   const key = new THREE.DirectionalLight(0xffffff, 2.0);
   key.position.set(100, 160, 120);
@@ -186,9 +341,7 @@ function createScene() {
   fill.position.set(-100, 60, -80);
   scene.add(fill);
 
-  scene.add(
-    new THREE.GridHelper(200, 40, 0x52675b, 0x34483d)
-  );
+  scene.add(new THREE.GridHelper(200, 40, 0x52675b, 0x34483d));
 
   resizeObserver = new ResizeObserver(resizeScene);
   resizeObserver.observe(mount);
@@ -212,9 +365,7 @@ function resizeScene() {
 function disposeModelResources() {
   if (model) {
     model.traverse(object => {
-      if (object.isMesh) {
-        object.geometry.dispose();
-      }
+      if (object.isMesh) object.geometry.dispose();
     });
 
     scene?.remove(model);
@@ -230,9 +381,7 @@ function disposeModelResources() {
 }
 
 function destroyScene() {
-  if (animationFrame) {
-    cancelAnimationFrame(animationFrame);
-  }
+  if (animationFrame) cancelAnimationFrame(animationFrame);
 
   animationFrame = null;
 
@@ -267,10 +416,8 @@ function animate() {
 
 function makeTextures(layers) {
   textureMaps = layers.map(layer => {
-    const bytes = new Uint8Array(layer.rgba);
-
     const texture = new THREE.DataTexture(
-      bytes,
+      new Uint8Array(layer.rgba),
       64,
       64,
       THREE.RGBAFormat,
@@ -378,27 +525,27 @@ function addQuadBucket(quads, kind, data) {
     const texture = textureMaps[bucket.layer];
     const textureKind = data.textures[bucket.layer]?.kind || 'opaque';
 
+    const isTranslucent =
+      kind === 'translucent' ||
+      textureKind === 'translucent';
+
     const material = new THREE.MeshStandardMaterial({
       map: texture || null,
       vertexColors: true,
       roughness: 0.92,
-      metalness: 0.0,
+      metalness: 0,
       side: THREE.DoubleSide,
-      transparent:
-        kind === 'translucent' ||
-        textureKind === 'translucent',
+      transparent: isTranslucent,
       alphaTest:
         kind === 'opaque' && textureKind === 'cutout'
           ? 0.45
           : 0,
-      depthWrite:
-        !(kind === 'translucent' || textureKind === 'translucent')
+      depthWrite: !isTranslucent
     });
 
     const mesh = new THREE.Mesh(geometry, material);
 
     mesh.userData.yLayer = bucket.yLayer;
-    mesh.userData.baseY = bucket.yLayer;
     mesh.userData.translucent = kind === 'translucent';
 
     model.add(mesh);
@@ -416,8 +563,12 @@ function buildTexturedModel(data) {
   addQuadBucket(data.opaque, 'opaque', data);
   addQuadBucket(data.translucent, 'translucent', data);
 
-  const { width, height, depth } = data;
-  const maxDimension = Math.max(width, height, depth, 1);
+  const maxDimension = Math.max(
+    data.width,
+    data.height,
+    data.depth,
+    1
+  );
 
   controls.target.set(0, 0, 0);
 
@@ -437,7 +588,7 @@ function buildTexturedModel(data) {
 
   const slider = document.getElementById('layerSlider');
 
-  slider.max = height;
+  slider.max = data.height;
   slider.value = 0;
 
   visibleLayer = Infinity;
@@ -507,16 +658,14 @@ async function openSchematic(file, name) {
   title.textContent = name || 'Wensstt schematic';
   meta.textContent = file;
 
-  if (!dialog.open) {
-    dialog.showModal();
-  }
+  if (!dialog.open) dialog.showModal();
 
   makeControls();
   destroyScene();
 
   currentData = null;
 
-  showStatus('Loading schematic and Minecraft textures…');
+  showStatus('Loading schematic…');
 
   try {
     const schematicResponse = await fetch(
@@ -535,18 +684,23 @@ async function openSchematic(file, name) {
 
     if (requestId !== activeRequest) return;
 
-    showStatus(
-      'Loading Minecraft Java Edition assets (first load may take a little while)…'
-    );
+    showStatus('Loading the WASM renderer…');
 
-    const [wasm, clientJarBytes] = await Promise.all([
-      loadWasm(),
-      fetchLatestClientJar()
-    ]);
+    const wasm = await loadWasm();
 
     if (requestId !== activeRequest) return;
 
-    showStatus('Building real Minecraft block models and textures…');
+    const clientJarBytes = await fetchLatestClientJar(requestId);
+
+    if (requestId !== activeRequest) return;
+
+    showStatus('Building Minecraft block models and textures…');
+
+    await new Promise(resolve =>
+      requestAnimationFrame(() => resolve())
+    );
+
+    if (requestId !== activeRequest) return;
 
     const json = wasm.export_litematic(
       schematicBytes,
@@ -554,6 +708,12 @@ async function openSchematic(file, name) {
     );
 
     if (requestId !== activeRequest) return;
+
+    showStatus('Preparing the 3D scene…');
+
+    await new Promise(resolve =>
+      requestAnimationFrame(() => resolve())
+    );
 
     const data = JSON.parse(json);
 
@@ -563,7 +723,7 @@ async function openSchematic(file, name) {
       !Array.isArray(data.textures)
     ) {
       throw new Error(
-        'The WASM export returned incomplete textured mesh data. Rebuild WASM and reload.'
+        'The WASM export returned incomplete textured mesh data. Check the WASM build.'
       );
     }
 
@@ -574,7 +734,10 @@ async function openSchematic(file, name) {
       `${file} · ${Number(data.blockCount).toLocaleString()} blocks · ${data.width} × ${data.height} × ${data.depth} · Minecraft textures`;
 
     clearStatus();
+
   } catch (error) {
+    if (requestId !== activeRequest) return;
+
     console.error('Wensstt textured 3D viewer error:', error);
 
     showStatus(`3D viewer error: ${error.message}`);
@@ -593,9 +756,7 @@ window.addEventListener('wensstt:open-schematic', event => {
 closeButton.addEventListener('click', () => dialog.close());
 
 dialog.addEventListener('click', event => {
-  if (event.target === dialog) {
-    dialog.close();
-  }
+  if (event.target === dialog) dialog.close();
 });
 
 dialog.addEventListener('close', () => {
