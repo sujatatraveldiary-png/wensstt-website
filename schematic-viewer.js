@@ -34,13 +34,20 @@ let textureMaps = [];
 let currentData = null;
 let previousFrameTime = 0;
 
+// --------------------------------------------------
+// STATUS OVERLAY
+// --------------------------------------------------
+
 function showStatus(message) {
   status.textContent = message;
   status.hidden = false;
+  status.style.display = 'grid';
 }
 
 function clearStatus() {
+  status.textContent = '';
   status.hidden = true;
+  status.style.display = 'none';
 }
 
 // --------------------------------------------------
@@ -119,6 +126,10 @@ async function writeCachedJar(key, bytes) {
   }
 }
 
+// --------------------------------------------------
+// WASM
+// --------------------------------------------------
+
 async function loadWasm() {
   if (!wasmPromise) {
     wasmPromise = (async () => {
@@ -138,6 +149,10 @@ async function loadWasm() {
 
   return wasmPromise;
 }
+
+// --------------------------------------------------
+// DOWNLOAD WITH PROGRESS
+// --------------------------------------------------
 
 async function fetchWithProgress(url, label, requestId) {
   const response = await fetch(url);
@@ -187,6 +202,10 @@ async function fetchWithProgress(url, label, requestId) {
   return result;
 }
 
+// --------------------------------------------------
+// MINECRAFT CLIENT JAR
+// --------------------------------------------------
+
 async function fetchLatestClientJar(requestId) {
   showStatus('Checking cached Minecraft assets…');
 
@@ -207,7 +226,9 @@ async function fetchLatestClientJar(requestId) {
   const cacheKey = `${CACHE_FORMAT}:${release}`;
   const cached = await readCachedJar(cacheKey);
 
-  if (requestId !== activeRequest) throw new Error('Loading cancelled.');
+  if (requestId !== activeRequest) {
+    throw new Error('Loading cancelled.');
+  }
 
   if (cached) {
     showStatus(`Using cached Minecraft ${release} assets…`);
@@ -223,7 +244,9 @@ async function fetchLatestClientJar(requestId) {
   const versionData = JSON.parse(new TextDecoder().decode(versionBytes));
   const jarUrl = versionData.downloads?.client?.url;
 
-  if (!jarUrl) throw new Error('Minecraft client URL not found.');
+  if (!jarUrl) {
+    throw new Error('Minecraft client URL not found.');
+  }
 
   const jarBytes = await fetchWithProgress(
     jarUrl,
@@ -231,7 +254,9 @@ async function fetchLatestClientJar(requestId) {
     requestId
   );
 
-  if (requestId !== activeRequest) throw new Error('Loading cancelled.');
+  if (requestId !== activeRequest) {
+    throw new Error('Loading cancelled.');
+  }
 
   showStatus('Saving Minecraft assets…');
 
@@ -301,6 +326,10 @@ function makeControls() {
   });
 }
 
+// --------------------------------------------------
+// POV BUTTON AND EXIT
+// --------------------------------------------------
+
 function updatePovButton() {
   const button = document.getElementById('povMode');
   const hint = document.getElementById('povHint');
@@ -309,20 +338,28 @@ function updatePovButton() {
     button.textContent = povActive ? 'Exit Free POV' : 'Enter Free POV';
   }
 
-  if (hint) hint.hidden = !povActive;
+  if (hint) {
+    hint.hidden = !povActive;
+  }
 }
 
 function exitPov() {
+  // Change state before unlocking so the unlock event
+  // cannot trigger another exit.
+  povActive = false;
+  povKeys.clear();
+
+  if (controls) {
+    controls.enabled = true;
+  }
+
   if (povControls?.isLocked) {
     povControls.unlock();
   }
 
-  povActive = false;
-  povKeys.clear();
+  // Force the status overlay completely off.
+  clearStatus();
 
-  if (controls) controls.enabled = true;
-
-  clearStatus(); // Removes the stuck dark overlay
   updatePovButton();
 }
 
@@ -339,14 +376,22 @@ function createScene() {
   const width = Math.max(1, mount.clientWidth);
   const height = Math.max(1, mount.clientHeight);
 
-  camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 20000);
+  camera = new THREE.PerspectiveCamera(
+    42,
+    width / height,
+    0.1,
+    20000
+  );
 
   renderer = new THREE.WebGLRenderer({
     antialias: true,
     alpha: false
   });
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio || 1, 2)
+  );
+
   renderer.setSize(width, height);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
@@ -359,13 +404,20 @@ function createScene() {
   controls.enablePan = true;
   controls.autoRotateSpeed = 1.25;
 
-  povControls = new PointerLockControls(camera, renderer.domElement);
+  povControls = new PointerLockControls(
+    camera,
+    renderer.domElement
+  );
 
   povControls.addEventListener('unlock', () => {
-    if (povActive) exitPov();
+    if (povActive) {
+      exitPov();
+    }
   });
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x69766c, 2));
+  scene.add(
+    new THREE.HemisphereLight(0xffffff, 0x69766c, 2)
+  );
 
   const key = new THREE.DirectionalLight(0xffffff, 2);
   key.position.set(100, 160, 120);
@@ -375,7 +427,9 @@ function createScene() {
   fill.position.set(-100, 60, -80);
   scene.add(fill);
 
-  scene.add(new THREE.GridHelper(200, 40, 0x52675b, 0x34483d));
+  scene.add(
+    new THREE.GridHelper(200, 40, 0x52675b, 0x34483d)
+  );
 
   resizeObserver = new ResizeObserver(resizeScene);
   resizeObserver.observe(mount);
@@ -400,7 +454,9 @@ function resizeScene() {
 function disposeModelResources() {
   if (model) {
     model.traverse(object => {
-      if (object.isMesh) object.geometry.dispose();
+      if (object.isMesh) {
+        object.geometry.dispose();
+      }
     });
 
     scene?.remove(model);
@@ -408,16 +464,23 @@ function disposeModelResources() {
 
   model = null;
 
-  for (const texture of textureMaps) texture.dispose();
+  for (const texture of textureMaps) {
+    texture.dispose();
+  }
+
   textureMaps = [];
 }
 
 function destroyScene() {
-  if (animationFrame) cancelAnimationFrame(animationFrame);
+  if (animationFrame) {
+    cancelAnimationFrame(animationFrame);
+  }
 
   animationFrame = null;
 
-  if (povControls?.isLocked) povControls.unlock();
+  if (povControls?.isLocked) {
+    povControls.unlock();
+  }
 
   resizeObserver?.disconnect();
   resizeObserver = null;
@@ -444,6 +507,7 @@ function animate() {
   animationFrame = requestAnimationFrame(animate);
 
   const now = performance.now();
+
   const delta = previousFrameTime
     ? Math.min((now - previousFrameTime) / 1000, 0.05)
     : 0;
@@ -467,7 +531,9 @@ function animate() {
 // --------------------------------------------------
 
 function togglePovMode() {
-  if (!camera || !renderer || !controls || !povControls) return;
+  if (!camera || !renderer || !controls || !povControls) {
+    return;
+  }
 
   if (povActive) {
     exitPov();
@@ -477,46 +543,67 @@ function togglePovMode() {
   if (exploded) {
     exploded = false;
     updateModelPositions();
-    document.getElementById('explodedView')?.classList.remove('active');
+
+    document
+      .getElementById('explodedView')
+      ?.classList.remove('active');
   }
 
   autoRotate = false;
 
-  // Start inside the schematic, near its bottom centre.
+  // Start inside the schematic near its bottom centre.
   const height = currentData?.height || 1;
-  camera.position.set(0, -height / 2 + 1.7, 0);
+
+  camera.position.set(
+    0,
+    -height / 2 + 1.7,
+    0
+  );
 
   controls.enabled = false;
   povActive = true;
   povKeys.clear();
 
   updatePovButton();
-  showStatus('Free POV: click inside the 3D scene if the mouse is not captured.');
 
-  // Pointer lock must be initiated by the user's button click.
+  showStatus(
+    'Free POV: click inside the 3D scene if the mouse is not captured.'
+  );
+
+  // Pointer lock must start from a user click.
   povControls.lock();
 }
 
 function updatePovMovement(delta) {
-  if (!povControls?.isLocked || !camera || !currentData) return;
+  if (!povControls?.isLocked || !camera || !currentData) {
+    return;
+  }
 
   const speed = 9;
 
   const forward =
-    Number(povKeys.has('KeyW')) - Number(povKeys.has('KeyS'));
+    Number(povKeys.has('KeyW')) -
+    Number(povKeys.has('KeyS'));
 
   const strafe =
-    Number(povKeys.has('KeyD')) - Number(povKeys.has('KeyA'));
+    Number(povKeys.has('KeyD')) -
+    Number(povKeys.has('KeyA'));
 
   const vertical =
     Number(povKeys.has('Space')) -
-    Number(povKeys.has('ShiftLeft') || povKeys.has('ShiftRight'));
+    Number(
+      povKeys.has('ShiftLeft') ||
+      povKeys.has('ShiftRight')
+    );
 
   const direction = new THREE.Vector3();
+
   camera.getWorldDirection(direction);
   direction.y = 0;
 
-  if (direction.lengthSq() > 0) direction.normalize();
+  if (direction.lengthSq() > 0) {
+    direction.normalize();
+  }
 
   const right = new THREE.Vector3()
     .crossVectors(direction, camera.up)
@@ -526,14 +613,21 @@ function updatePovMovement(delta) {
     .addScaledVector(direction, forward)
     .addScaledVector(right, strafe);
 
-  if (movement.lengthSq() > 1) movement.normalize();
+  if (movement.lengthSq() > 1) {
+    movement.normalize();
+  }
 
-  povControls.moveForward(movement.dot(direction) * speed * delta);
-  povControls.moveRight(movement.dot(right) * speed * delta);
+  povControls.moveForward(
+    movement.dot(direction) * speed * delta
+  );
+
+  povControls.moveRight(
+    movement.dot(right) * speed * delta
+  );
 
   camera.position.y += vertical * speed * delta;
 
-  // Creative flight: no gravity or collision, with a generous travel boundary.
+  // Creative flight: no gravity or collision.
   const limit = Math.max(
     currentData.width,
     currentData.height,
@@ -541,17 +635,38 @@ function updatePovMovement(delta) {
     1
   ) * 1.5;
 
-  camera.position.x = THREE.MathUtils.clamp(camera.position.x, -limit, limit);
-  camera.position.y = THREE.MathUtils.clamp(camera.position.y, -limit, limit);
-  camera.position.z = THREE.MathUtils.clamp(camera.position.z, -limit, limit);
+  camera.position.x = THREE.MathUtils.clamp(
+    camera.position.x,
+    -limit,
+    limit
+  );
+
+  camera.position.y = THREE.MathUtils.clamp(
+    camera.position.y,
+    -limit,
+    limit
+  );
+
+  camera.position.z = THREE.MathUtils.clamp(
+    camera.position.z,
+    -limit,
+    limit
+  );
 }
 
 function onPovKeyDown(event) {
-  if (!povActive || !povControls?.isLocked) return;
+  if (!povActive || !povControls?.isLocked) {
+    return;
+  }
 
   const keys = [
-    'KeyW', 'KeyA', 'KeyS', 'KeyD',
-    'Space', 'ShiftLeft', 'ShiftRight'
+    'KeyW',
+    'KeyA',
+    'KeyS',
+    'KeyD',
+    'Space',
+    'ShiftLeft',
+    'ShiftRight'
   ];
 
   if (keys.includes(event.code)) {
@@ -566,10 +681,13 @@ function onPovKeyUp(event) {
 
 window.addEventListener('keydown', onPovKeyDown);
 window.addEventListener('keyup', onPovKeyUp);
-window.addEventListener('blur', () => povKeys.clear());
+
+window.addEventListener('blur', () => {
+  povKeys.clear();
+});
 
 // --------------------------------------------------
-// TEXTURES AND BLOCK GEOMETRY
+// TEXTURES
 // --------------------------------------------------
 
 function makeTextures(layers) {
@@ -593,6 +711,10 @@ function makeTextures(layers) {
   });
 }
 
+// --------------------------------------------------
+// MESH GENERATION
+// --------------------------------------------------
+
 function addQuadBucket(quads, kind, data) {
   if (!quads.length) return;
 
@@ -602,21 +724,30 @@ function addQuadBucket(quads, kind, data) {
     const layer = Number(q.layer);
 
     const centerY = (
-      q.p[1] + q.p[4] + q.p[7] + q.p[10]
+      q.p[1] +
+      q.p[4] +
+      q.p[7] +
+      q.p[10]
     ) / 4;
 
     const yLayer = Math.max(
       0,
       Math.min(
         data.height - 1,
-        Math.floor(centerY + data.height / 2 + 0.0001)
+        Math.floor(
+          centerY + data.height / 2 + 0.0001
+        )
       )
     );
 
     const key = `${layer}:${yLayer}`;
 
     if (!buckets.has(key)) {
-      buckets.set(key, { layer, yLayer, quads: [] });
+      buckets.set(key, {
+        layer,
+        yLayer,
+        quads: []
+      });
     }
 
     buckets.get(key).quads.push(q);
@@ -638,7 +769,10 @@ function addQuadBucket(quads, kind, data) {
           q.p[i * 3 + 2]
         );
 
-        uvs.push(q.uv[i * 2], q.uv[i * 2 + 1]);
+        uvs.push(
+          q.uv[i * 2],
+          q.uv[i * 2 + 1]
+        );
 
         colors.push(
           q.rgb[i * 3] / 255,
@@ -648,8 +782,12 @@ function addQuadBucket(quads, kind, data) {
       }
 
       indices.push(
-        base, base + 2, base + 1,
-        base, base + 3, base + 2
+        base,
+        base + 2,
+        base + 1,
+        base,
+        base + 3,
+        base + 2
       );
     }
 
@@ -674,10 +812,13 @@ function addQuadBucket(quads, kind, data) {
     geometry.computeVertexNormals();
 
     const texture = textureMaps[bucket.layer];
-    const textureKind = data.textures[bucket.layer]?.kind || 'opaque';
+
+    const textureKind =
+      data.textures[bucket.layer]?.kind || 'opaque';
 
     const isTranslucent =
-      kind === 'translucent' || textureKind === 'translucent';
+      kind === 'translucent' ||
+      textureKind === 'translucent';
 
     const material = new THREE.MeshStandardMaterial({
       map: texture || null,
@@ -687,17 +828,24 @@ function addQuadBucket(quads, kind, data) {
       side: THREE.DoubleSide,
       transparent: isTranslucent,
       alphaTest:
-        kind === 'opaque' && textureKind === 'cutout' ? 0.45 : 0,
+        kind === 'opaque' && textureKind === 'cutout'
+          ? 0.45
+          : 0,
       depthWrite: !isTranslucent
     });
 
     const mesh = new THREE.Mesh(geometry, material);
+
     mesh.userData.yLayer = bucket.yLayer;
     mesh.userData.translucent = kind === 'translucent';
 
     model.add(mesh);
   }
 }
+
+// --------------------------------------------------
+// BUILD TEXTURED MODEL
+// --------------------------------------------------
 
 function buildTexturedModel(data) {
   currentData = data;
@@ -725,15 +873,24 @@ function buildTexturedModel(data) {
     maxDimension * 1.55
   );
 
-  camera.near = Math.max(0.05, maxDimension / 1000);
+  camera.near = Math.max(
+    0.05,
+    maxDimension / 1000
+  );
+
   camera.far = maxDimension * 20 + 100;
   camera.updateProjectionMatrix();
 
-  controls.minDistance = Math.max(1.5, maxDimension * 0.12);
+  controls.minDistance = Math.max(
+    1.5,
+    maxDimension * 0.12
+  );
+
   controls.maxDistance = maxDimension * 8;
   controls.update();
 
   const slider = document.getElementById('layerSlider');
+
   slider.max = data.height;
   slider.value = 0;
 
@@ -742,6 +899,10 @@ function buildTexturedModel(data) {
 
   updateLayerVisibility();
 }
+
+// --------------------------------------------------
+// LAYER VISIBILITY
+// --------------------------------------------------
 
 function updateLayerVisibility() {
   if (!model) return;
@@ -753,6 +914,10 @@ function updateLayerVisibility() {
   }
 }
 
+// --------------------------------------------------
+// EXPLODED VIEW
+// --------------------------------------------------
+
 function updateModelPositions() {
   if (!model) return;
 
@@ -763,10 +928,18 @@ function updateModelPositions() {
   }
 }
 
-function resetView() {
-  if (!model || !camera || !controls || !currentData) return;
+// --------------------------------------------------
+// RESET VIEW
+// --------------------------------------------------
 
-  if (povActive) exitPov();
+function resetView() {
+  if (!model || !camera || !controls || !currentData) {
+    return;
+  }
+
+  if (povActive) {
+    exitPov();
+  }
 
   const maxDimension = Math.max(
     currentData.width,
@@ -792,7 +965,10 @@ function resetView() {
   document.getElementById('layerSlider').value = 0;
   document.getElementById('layerValue').textContent = 'All';
   document.getElementById('autoRotate').textContent = 'Pause rotation';
-  document.getElementById('explodedView').classList.remove('active');
+
+  document
+    .getElementById('explodedView')
+    .classList.remove('active');
 
   updatePovButton();
   updateModelPositions();
@@ -809,7 +985,9 @@ async function openSchematic(file, name) {
   title.textContent = name || 'Wensstt schematic';
   meta.textContent = file;
 
-  if (!dialog.open) dialog.showModal();
+  if (!dialog.open) {
+    dialog.showModal();
+  }
 
   makeControls();
   destroyScene();
@@ -823,10 +1001,14 @@ async function openSchematic(file, name) {
     );
 
     if (!response.ok) {
-      throw new Error(`Schematic download failed (${response.status}).`);
+      throw new Error(
+        `Schematic download failed (${response.status}).`
+      );
     }
 
-    const schematicBytes = new Uint8Array(await response.arrayBuffer());
+    const schematicBytes = new Uint8Array(
+      await response.arrayBuffer()
+    );
 
     if (requestId !== activeRequest) return;
 
@@ -840,9 +1022,13 @@ async function openSchematic(file, name) {
 
     if (requestId !== activeRequest) return;
 
-    showStatus('Building Minecraft block models and textures…');
+    showStatus(
+      'Building Minecraft block models and textures…'
+    );
 
-    await new Promise(resolve => requestAnimationFrame(resolve));
+    await new Promise(resolve =>
+      requestAnimationFrame(resolve)
+    );
 
     if (requestId !== activeRequest) return;
 
@@ -855,7 +1041,9 @@ async function openSchematic(file, name) {
 
     showStatus('Preparing 3D scene…');
 
-    await new Promise(resolve => requestAnimationFrame(resolve));
+    await new Promise(resolve =>
+      requestAnimationFrame(resolve)
+    );
 
     const data = JSON.parse(json);
 
@@ -864,7 +1052,9 @@ async function openSchematic(file, name) {
       !Array.isArray(data.translucent) ||
       !Array.isArray(data.textures)
     ) {
-      throw new Error('Incomplete textured mesh data. Check the WASM build.');
+      throw new Error(
+        'Incomplete textured mesh data. Check the WASM build.'
+      );
     }
 
     createScene();
@@ -879,21 +1069,39 @@ async function openSchematic(file, name) {
     if (requestId !== activeRequest) return;
 
     console.error('Wensstt viewer error:', error);
-    showStatus(`3D viewer error: ${error.message}`);
-    meta.textContent = 'Textured model could not be loaded';
+
+    showStatus(
+      `3D viewer error: ${error.message}`
+    );
+
+    meta.textContent =
+      'Textured model could not be loaded';
   }
 }
 
-window.addEventListener('wensstt:open-schematic', event => {
-  const { file, title: schematicTitle } = event.detail || {};
+// --------------------------------------------------
+// EVENTS
+// --------------------------------------------------
 
-  if (file) openSchematic(file, schematicTitle);
+window.addEventListener('wensstt:open-schematic', event => {
+  const {
+    file,
+    title: schematicTitle
+  } = event.detail || {};
+
+  if (file) {
+    openSchematic(file, schematicTitle);
+  }
 });
 
-closeButton.addEventListener('click', () => dialog.close());
+closeButton.addEventListener('click', () => {
+  dialog.close();
+});
 
 dialog.addEventListener('click', event => {
-  if (event.target === dialog) dialog.close();
+  if (event.target === dialog) {
+    dialog.close();
+  }
 });
 
 dialog.addEventListener('close', () => {
@@ -901,6 +1109,9 @@ dialog.addEventListener('close', () => {
   destroyScene();
   currentData = null;
 
+  status.textContent =
+    'Choose a schematic and select VIEW 3D.';
+
   status.hidden = false;
-  status.textContent = 'Choose a schematic and select VIEW 3D.';
+  status.style.display = 'grid';
 });
