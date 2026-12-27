@@ -690,3 +690,4 @@ nav.querySelectorAll('a').forEach(link => {
 });
 
 render();
+window.WENSSTT_FARMS = farms;
