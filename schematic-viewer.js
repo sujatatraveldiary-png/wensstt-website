@@ -322,6 +322,7 @@ function exitPov() {
 
   if (controls) controls.enabled = true;
 
+  clearStatus(); // Removes the stuck dark overlay
   updatePovButton();
 }
 
