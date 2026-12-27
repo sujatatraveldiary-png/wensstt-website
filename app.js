@@ -1,3 +1,4 @@
+
 const farms = [
   {
     id:'nametag', name:'Wensstt Nametag Crafter', category:'Crafting', type:'CRAFTING FARM', image:'assets/farm-nametag.webp',
@@ -88,39 +89,604 @@ const farms = [
   }
 ];
 
-const grid=document.getElementById('farmGrid');
-const search=document.getElementById('farmSearch');
-let filter='All';
-const money=n=>'$'+Math.round(n).toLocaleString('en-US');
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function render(){
- const q=search.value.trim().toLowerCase();
- const list=farms.filter(f=>(filter==='All'||f.category===filter)&&[f.name,f.description,f.type,f.stats.map(x=>x.join(' ')).join(' ')].join(' ').toLowerCase().includes(q));
- grid.innerHTML=list.length?list.map((f,i)=>`<article class="build-card farm-card" tabindex="0" role="button" data-id="${f.id}" aria-label="Open ${esc(f.name)} details"><div class="build-art farm-art"><img src="${f.image}" alt="${esc(f.name)} schematic preview" loading="lazy"><span class="farm-index">W / FARM ${String(farms.indexOf(f)+1).padStart(2,'0')}</span><span class="farm-version-count">${f.versions.length} ${f.versions.length===1?'SCHEMATIC':'VERSIONS'}</span></div><div class="build-info"><div class="build-meta"><span>${esc(f.type)}</span><span>${esc(f.category)}</span></div><h3>${esc(f.name)}</h3><p>${esc(f.description)}</p><div class="build-bottom"><span>${f.versions.length} downloadable ${f.versions.length===1?'schematic':'schematics'}</span><b>VIEW FARM ↗</b></div></div></article>`).join(''):'<div class="empty-state">No farms match that search. Try another name or category.</div>';
- document.getElementById('resultCount').textContent=`SHOWING ${list.length} OF ${farms.length} WENSSTT FARMS & BUILDS`;
+const grid = document.getElementById('farmGrid');
+const search = document.getElementById('farmSearch');
+let filter = 'All';
+
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
 }
-document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;render()}));
-search.addEventListener('input',render);
-function openFarm(id){
- const f=farms.find(x=>x.id===id);if(!f)return;
- const stats=f.stats.map(([k,v])=>`<div class="farm-stat"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('');
- const versions=f.versions.map(v=>`<article class="schematic-row"><div class="schematic-copy"><b>${esc(v.name)}</b><small>${esc(v.dimensions||'Dimensions not verified')} · ${esc(v.blocks||'Block count not verified')} blocks${v.author?' · by '+esc(v.author):''}</small>${v.palette?`<small>${esc(v.palette)}</small>`:''}</div><div class="schematic-actions"><button class="view-schematic-btn" data-schematic="${esc(v.file)}" data-title="${esc(f.name+' · '+v.name)}">VIEW 3D ↗</button><a class="download-link" href="assets/schematics/${encodeURIComponent(v.file)}" download>DOWNLOAD ↓</a></div></article>`).join('');
- const scenarios=f.scenarios?`<section class="farm-detail-section"><h3>Profit scenarios</h3><div class="scenario-grid">${f.scenarios.map(([a,b])=>`<div><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join('')}</div></section>`:'';
- const faqs=f.faqs?`<section class="farm-detail-section"><h3>Build FAQ & setup notes</h3><div class="farm-faq-list">${f.faqs.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`:'';
- document.getElementById('dialogContent').innerHTML=`<div class="farm-dialog-layout"><div class="farm-dialog-image"><img src="${f.image}" alt="${esc(f.name)}"></div><div class="farm-dialog-content"><div class="eyebrow green">WENSSTT BUILD LIBRARY / ${esc(f.type)}</div><h2>${esc(f.name)}</h2><p class="farm-lede">${esc(f.description)}</p><section class="farm-detail-section"><h3>Performance & specifications</h3><div class="farm-stats">${stats}</div></section>${scenarios}${faqs}<section class="farm-detail-section"><h3>Download schematics</h3><p class="section-hint">Choose the version you want to build. Files are supplied in Litematica format.</p><div class="schematic-list">${versions}</div></section><p class="farm-note"><b>Build notes:</b> ${esc(f.note||'Specs supplied by the Wensstt build team.')}</p><a class="btn green-btn" href="https://discord.gg/wensstt" target="_blank" rel="noreferrer">ASK THE WENSSTT CREW ↗</a></div></div>`;
- document.getElementById('farmDialog').showModal();
+
+// --------------------------------------------------
+// FARM PROFIT CALCULATOR STORAGE
+// --------------------------------------------------
+
+const CALCULATOR_STORAGE_KEY = 'wensstt-farm-profit-v1';
+
+function loadFarmMaterials(farmId) {
+  try {
+    const all = JSON.parse(
+      localStorage.getItem(CALCULATOR_STORAGE_KEY) || '{}'
+    );
+
+    return Array.isArray(all[farmId]) ? all[farmId] : [
+      { id: crypto.randomUUID(), name: '', type: 'input', quantity: 0, price: 0 },
+      { id: crypto.randomUUID(), name: '', type: 'output', quantity: 0, price: 0 }
+    ];
+  } catch {
+    return [];
+  }
 }
-grid.addEventListener('click',e=>{const c=e.target.closest('.build-card');if(c)openFarm(c.dataset.id)});
-document.getElementById('dialogContent').addEventListener('click',e=>{
- const b=e.target.closest('.view-schematic-btn');
- if(b) window.dispatchEvent(new CustomEvent('wensstt:open-schematic',{detail:{file:b.dataset.schematic,title:b.dataset.title}}));
+
+function saveFarmMaterials(farmId, rows) {
+  try {
+    const all = JSON.parse(
+      localStorage.getItem(CALCULATOR_STORAGE_KEY) || '{}'
+    );
+
+    all[farmId] = rows;
+    localStorage.setItem(CALCULATOR_STORAGE_KEY, JSON.stringify(all));
+  } catch (error) {
+    console.warn('Could not save farm calculator:', error);
+  }
+}
+
+function calculatorMarkup(farmId) {
+  const rows = loadFarmMaterials(farmId);
+
+  return `
+    <section class="farm-detail-section farm-profit-section">
+      <div class="profit-heading">
+        <div>
+          <span class="profit-kicker">WENSSTT LIVE TOOL</span>
+          <h3>Farm Profit Calculator</h3>
+          <p class="section-hint">
+            Add every material your farm buys and sells. Quantities and prices are calculated per hour.
+          </p>
+        </div>
+        <span class="profit-live-label">LIVE CALCULATION</span>
+      </div>
+
+      <div class="profit-table-wrap">
+        <div class="profit-table-head">
+          <span>ITEM / MATERIAL</span>
+          <span>TYPE</span>
+          <span>QTY / HOUR</span>
+          <span>PRICE / ITEM</span>
+          <span>TOTAL / HOUR</span>
+          <span></span>
+        </div>
+
+        <div class="profit-rows" data-farm-calculator="${esc(farmId)}">
+          ${rows.map(materialRowMarkup).join('')}
+        </div>
+      </div>
+
+      <button type="button" class="profit-add-button" data-add-material="${esc(farmId)}">
+        + ADD MATERIAL
+      </button>
+
+      <div class="profit-results" id="profitResults-${esc(farmId)}">
+        <div class="profit-result-card">
+          <small>HOURLY REVENUE</small>
+          <strong class="profit-revenue">$0</strong>
+        </div>
+        <div class="profit-result-card">
+          <small>HOURLY MATERIAL COST</small>
+          <strong class="profit-cost">$0</strong>
+        </div>
+        <div class="profit-result-card profit-net-card">
+          <small>NET PROFIT / HOUR</small>
+          <strong class="profit-net">$0</strong>
+          <span class="profit-status">Add your materials to calculate.</span>
+        </div>
+        <div class="profit-result-card">
+          <small>NET PROFIT / DAY</small>
+          <strong class="profit-daily">$0</strong>
+          <span>Based on 24 hours of operation.</span>
+        </div>
+      </div>
+
+      <p class="profit-footnote">
+        Input = you buy the item. Output = you sell the item.
+        Prices are editable and saved separately for this farm in this browser.
+      </p>
+    </section>
+  `;
+}
+
+function materialRowMarkup(row) {
+  return `
+    <div class="profit-row" data-material-id="${esc(row.id)}">
+      <input
+        class="profit-name"
+        type="text"
+        placeholder="e.g. Bone block"
+        aria-label="Material name"
+        value="${esc(row.name)}"
+      >
+
+      <select class="profit-type" aria-label="Material type">
+        <option value="input" ${row.type === 'input' ? 'selected' : ''}>Input · Buy</option>
+        <option value="output" ${row.type === 'output' ? 'selected' : ''}>Output · Sell</option>
+      </select>
+
+      <input
+        class="profit-quantity"
+        type="number"
+        min="0"
+        step="any"
+        placeholder="0"
+        aria-label="Quantity per hour"
+        value="${Number(row.quantity) || 0}"
+      >
+
+      <input
+        class="profit-price"
+        type="number"
+        min="0"
+        step="any"
+        placeholder="0"
+        aria-label="Price per item"
+        value="${Number(row.price) || 0}"
+      >
+
+      <strong class="profit-line-total">$0</strong>
+
+      <button
+        type="button"
+        class="profit-remove"
+        aria-label="Remove material"
+        title="Remove material"
+      >×</button>
+    </div>
+  `;
+}
+
+function getCalculatorRows(container) {
+  return [...container.querySelectorAll('.profit-row')].map(row => ({
+    id: row.dataset.materialId,
+    name: row.querySelector('.profit-name').value,
+    type: row.querySelector('.profit-type').value,
+    quantity: Math.max(0, Number(row.querySelector('.profit-quantity').value) || 0),
+    price: Math.max(0, Number(row.querySelector('.profit-price').value) || 0)
+  }));
+}
+
+function calculateFarmProfit(farmId) {
+  const container = document.querySelector(
+    `[data-farm-calculator="${CSS.escape(farmId)}"]`
+  );
+
+  const results = document.getElementById(`profitResults-${farmId}`);
+
+  if (!container || !results) return;
+
+  const rows = getCalculatorRows(container);
+
+  let revenue = 0;
+  let costs = 0;
+
+  container.querySelectorAll('.profit-row').forEach(row => {
+    const quantity = Math.max(
+      0,
+      Number(row.querySelector('.profit-quantity').value) || 0
+    );
+
+    const price = Math.max(
+      0,
+      Number(row.querySelector('.profit-price').value) || 0
+    );
+
+    const type = row.querySelector('.profit-type').value;
+    const total = quantity * price;
+
+    row.querySelector('.profit-line-total').textContent = money(total);
+
+    if (type === 'output') {
+      revenue += total;
+    } else {
+      costs += total;
+    }
+  });
+
+  const profit = revenue - costs;
+
+  results.querySelector('.profit-revenue').textContent = money(revenue);
+  results.querySelector('.profit-cost').textContent = money(costs);
+
+  const netElement = results.querySelector('.profit-net');
+  const netCard = results.querySelector('.profit-net-card');
+  const status = results.querySelector('.profit-status');
+
+  netElement.textContent =
+    (profit > 0 ? '+' : '') + money(profit);
+
+  netCard.classList.toggle('is-profit', profit > 0);
+  netCard.classList.toggle('is-loss', profit < 0);
+
+  if (profit > 0) {
+    status.textContent = 'Your farm is profitable.';
+  } else if (profit < 0) {
+    status.textContent = 'Your farm is operating at a loss.';
+  } else {
+    status.textContent = 'Break-even or waiting for materials.';
+  }
+
+  results.querySelector('.profit-daily').textContent =
+    money(profit * 24);
+
+  saveFarmMaterials(farmId, rows);
+}
+
+// --------------------------------------------------
+// FARM LIBRARY
+// --------------------------------------------------
+
+function render() {
+  const q = search.value.trim().toLowerCase();
+
+  const list = farms.filter(f =>
+    (filter === 'All' || f.category === filter) &&
+    [
+      f.name,
+      f.description,
+      f.type,
+      f.stats.map(x => x.join(' ')).join(' ')
+    ].join(' ').toLowerCase().includes(q)
+  );
+
+  grid.innerHTML = list.length
+    ? list.map(f => `
+      <article
+        class="build-card farm-card"
+        tabindex="0"
+        role="button"
+        data-id="${esc(f.id)}"
+        aria-label="Open ${esc(f.name)} details"
+      >
+        <div class="build-art farm-art">
+          <img src="${f.image}" alt="${esc(f.name)} schematic preview" loading="lazy">
+          <span class="farm-index">W / FARM ${String(farms.indexOf(f) + 1).padStart(2, '0')}</span>
+          <span class="farm-version-count">
+            ${f.versions.length} ${f.versions.length === 1 ? 'SCHEMATIC' : 'VERSIONS'}
+          </span>
+        </div>
+
+        <div class="build-info">
+          <div class="build-meta">
+            <span>${esc(f.type)}</span>
+            <span>${esc(f.category)}</span>
+          </div>
+
+          <h3>${esc(f.name)}</h3>
+          <p>${esc(f.description)}</p>
+
+          <div class="build-bottom">
+            <span>${f.versions.length} downloadable ${f.versions.length === 1 ? 'schematic' : 'schematics'}</span>
+            <b>VIEW FARM ↗</b>
+          </div>
+        </div>
+      </article>
+    `).join('')
+    : '<div class="empty-state">No farms match that search. Try another name or category.</div>';
+
+  document.getElementById('resultCount').textContent =
+    `SHOWING ${list.length} OF ${farms.length} WENSSTT FARMS & BUILDS`;
+}
+
+document.querySelectorAll('.filters button').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(item =>
+      item.classList.remove('active')
+    );
+
+    button.classList.add('active');
+    filter = button.dataset.filter;
+    render();
+  });
 });
-grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('build-card')){e.preventDefault();openFarm(e.target.dataset.id)}});
-document.getElementById('closeDialog').onclick=()=>document.getElementById('farmDialog').close();
-document.getElementById('farmDialog').addEventListener('click',e=>{if(e.target.id==='farmDialog')e.currentTarget.close()});
-function spawner(){let n=Math.max(0,+document.getElementById('spawnerCount').value||0),d=Math.max(0,+document.getElementById('dropsPerHour').value||0),p=Math.max(0,+document.getElementById('itemPrice').value||0),h=Math.min(24,Math.max(0,+document.getElementById('activeHours').value||0)),hr=n*d*p;document.getElementById('hourlyRevenue').textContent=money(hr)+' / hour';document.getElementById('dailyRevenue').textContent=money(hr*h)}
-['spawnerCount','dropsPerHour','itemPrice','activeHours'].forEach(id=>document.getElementById(id).addEventListener('input',spawner));spawner();
-function budget(){let b=Math.max(0,+document.getElementById('balance').value||0),c=Math.max(0,+document.getElementById('buildCost').value||0),r=b-c;document.getElementById('remainingBalance').textContent=money(r);document.getElementById('budgetNote').textContent=r<0?'You are '+money(-r)+' short for this purchase.':'You keep '+(b?Math.max(0,Math.round(r/b*100)):0)+'% of your balance.'}
-['balance','buildCost'].forEach(id=>document.getElementById(id).addEventListener('input',budget));budget();
-const menu=document.querySelector('.menu'),nav=document.querySelector('.header nav');menu.addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+search.addEventListener('input', render);
+
+// --------------------------------------------------
+// OPEN FARM DETAILS
+// --------------------------------------------------
+
+function openFarm(id) {
+  const f = farms.find(x => x.id === id);
+  if (!f) return;
+
+  const stats = f.stats.map(([key, value]) => `
+    <div class="farm-stat">
+      <small>${esc(key)}</small>
+      <strong>${esc(value)}</strong>
+    </div>
+  `).join('');
+
+  const versions = f.versions.map(v => `
+    <article class="schematic-row">
+      <div class="schematic-copy">
+        <b>${esc(v.name)}</b>
+        <small>
+          ${esc(v.dimensions || 'Dimensions not verified')} ·
+          ${esc(v.blocks || 'Block count not verified')} blocks
+          ${v.author ? ' · by ' + esc(v.author) : ''}
+        </small>
+        ${v.palette ? `<small>${esc(v.palette)}</small>` : ''}
+      </div>
+
+      <div class="schematic-actions">
+        <button
+          class="view-schematic-btn"
+          data-schematic="${esc(v.file)}"
+          data-title="${esc(f.name + ' · ' + v.name)}"
+        >VIEW 3D ↗</button>
+
+        <a
+          class="download-link"
+          href="assets/schematics/${encodeURIComponent(v.file)}"
+          download
+        >DOWNLOAD ↓</a>
+      </div>
+    </article>
+  `).join('');
+
+  const scenarios = f.scenarios
+    ? `
+      <section class="farm-detail-section">
+        <h3>Profit scenarios</h3>
+        <div class="scenario-grid">
+          ${f.scenarios.map(([a, b]) => `
+            <div>
+              <small>${esc(a)}</small>
+              <b>${esc(b)}</b>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+    `
+    : '';
+
+  const faqs = f.faqs
+    ? `
+      <section class="farm-detail-section">
+        <h3>Build FAQ & setup notes</h3>
+        <div class="farm-faq-list">
+          ${f.faqs.map(([q, a]) => `
+            <details>
+              <summary>${esc(q)}</summary>
+              <p>${esc(a)}</p>
+            </details>
+          `).join('')}
+        </div>
+      </section>
+    `
+    : '';
+
+  document.getElementById('dialogContent').innerHTML = `
+    <div class="farm-dialog-layout">
+      <div class="farm-dialog-image">
+        <img src="${f.image}" alt="${esc(f.name)}">
+      </div>
+
+      <div class="farm-dialog-content">
+        <div class="eyebrow green">
+          WENSSTT BUILD LIBRARY / ${esc(f.type)}
+        </div>
+
+        <h2>${esc(f.name)}</h2>
+        <p class="farm-lede">${esc(f.description)}</p>
+
+        <section class="farm-detail-section">
+          <h3>Performance & specifications</h3>
+          <div class="farm-stats">${stats}</div>
+        </section>
+
+        ${calculatorMarkup(f.id)}
+        ${scenarios}
+        ${faqs}
+
+        <section class="farm-detail-section">
+          <h3>Download schematics</h3>
+          <p class="section-hint">
+            Choose the version you want to build. Files are supplied in Litematica format.
+          </p>
+          <div class="schematic-list">${versions}</div>
+        </section>
+
+        <p class="farm-note">
+          <b>Build notes:</b>
+          ${esc(f.note || 'Specs supplied by the Wensstt build team.')}
+        </p>
+
+        <a
+          class="btn green-btn"
+          href="https://discord.gg/wensstt"
+          target="_blank"
+          rel="noreferrer"
+        >ASK THE WENSSTT CREW ↗</a>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('farmDialog').showModal();
+
+  calculateFarmProfit(f.id);
+}
+
+// --------------------------------------------------
+// CALCULATOR INTERACTIONS
+// --------------------------------------------------
+
+document.getElementById('dialogContent').addEventListener('input', event => {
+  const container = event.target.closest('[data-farm-calculator]');
+  if (!container) return;
+
+  calculateFarmProfit(container.dataset.farmCalculator);
+});
+
+document.getElementById('dialogContent').addEventListener('change', event => {
+  const container = event.target.closest('[data-farm-calculator]');
+  if (!container) return;
+
+  calculateFarmProfit(container.dataset.farmCalculator);
+});
+
+document.getElementById('dialogContent').addEventListener('click', event => {
+  const addButton = event.target.closest('[data-add-material]');
+
+  if (addButton) {
+    const farmId = addButton.dataset.addMaterial;
+
+    const container = document.querySelector(
+      `[data-farm-calculator="${CSS.escape(farmId)}"]`
+    );
+
+    if (!container) return;
+
+    const row = {
+      id: crypto.randomUUID(),
+      name: '',
+      type: 'input',
+      quantity: 0,
+      price: 0
+    };
+
+    container.insertAdjacentHTML(
+      'beforeend',
+      materialRowMarkup(row)
+    );
+
+    calculateFarmProfit(farmId);
+    container.querySelector('.profit-row:last-child .profit-name')?.focus();
+    return;
+  }
+
+  const removeButton = event.target.closest('.profit-remove');
+
+  if (removeButton) {
+    const container = removeButton.closest('[data-farm-calculator]');
+    const farmId = container.dataset.farmCalculator;
+
+    removeButton.closest('.profit-row').remove();
+
+    calculateFarmProfit(farmId);
+    return;
+  }
+
+  const schematicButton = event.target.closest('.view-schematic-btn');
+
+  if (schematicButton) {
+    window.dispatchEvent(new CustomEvent('wensstt:open-schematic', {
+      detail: {
+        file: schematicButton.dataset.schematic,
+        title: schematicButton.dataset.title
+      }
+    }));
+  }
+});
+
+// --------------------------------------------------
+// FARM CARD EVENTS
+// --------------------------------------------------
+
+grid.addEventListener('click', event => {
+  const card = event.target.closest('.build-card');
+  if (card) openFarm(card.dataset.id);
+});
+
+grid.addEventListener('keydown', event => {
+  if (
+    (event.key === 'Enter' || event.key === ' ') &&
+    event.target.classList.contains('build-card')
+  ) {
+    event.preventDefault();
+    openFarm(event.target.dataset.id);
+  }
+});
+
+document.getElementById('closeDialog').onclick = () =>
+  document.getElementById('farmDialog').close();
+
+document.getElementById('farmDialog').addEventListener('click', event => {
+  if (event.target.id === 'farmDialog') {
+    event.currentTarget.close();
+  }
+});
+
+// --------------------------------------------------
+// SPAWNER CALCULATOR
+// --------------------------------------------------
+
+function spawner() {
+  const n = Math.max(0, +document.getElementById('spawnerCount').value || 0);
+  const d = Math.max(0, +document.getElementById('dropsPerHour').value || 0);
+  const p = Math.max(0, +document.getElementById('itemPrice').value || 0);
+  const h = Math.min(24, Math.max(0, +document.getElementById('activeHours').value || 0));
+
+  const hourly = n * d * p;
+
+  document.getElementById('hourlyRevenue').textContent =
+    money(hourly) + ' / hour';
+
+  document.getElementById('dailyRevenue').textContent =
+    money(hourly * h);
+}
+
+['spawnerCount', 'dropsPerHour', 'itemPrice', 'activeHours'].forEach(id => {
+  document.getElementById(id).addEventListener('input', spawner);
+});
+
+spawner();
+
+// --------------------------------------------------
+// BUDGET CALCULATOR
+// --------------------------------------------------
+
+function budget() {
+  const balance = Math.max(0, +document.getElementById('balance').value || 0);
+  const cost = Math.max(0, +document.getElementById('buildCost').value || 0);
+  const remaining = balance - cost;
+
+  document.getElementById('remainingBalance').textContent =
+    money(remaining);
+
+  document.getElementById('budgetNote').textContent =
+    remaining < 0
+      ? 'You are ' + money(-remaining) + ' short for this purchase.'
+      : 'You keep ' + (balance ? Math.max(0, Math.round(remaining / balance * 100)) : 0) + '% of your balance.';
+}
+
+['balance', 'buildCost'].forEach(id => {
+  document.getElementById(id).addEventListener('input', budget);
+});
+
+budget();
+
+// --------------------------------------------------
+// MOBILE NAVIGATION
+// --------------------------------------------------
+
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('.header nav');
+
+menu.addEventListener('click', () =>
+  nav.classList.toggle('open')
+);
+
+nav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () =>
+    nav.classList.remove('open')
+  );
+});
+
 render();
