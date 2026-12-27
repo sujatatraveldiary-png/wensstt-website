@@ -1,9 +1,10 @@
 
 import * as THREE from
-  'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+  'https://esm.sh/three@0.170.0';
 
 import { OrbitControls } from
-  'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+  'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+
 
 const dialog = document.getElementById('schematicViewer');
 const mount = document.getElementById('schematicCanvas');
