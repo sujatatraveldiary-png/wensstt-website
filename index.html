@@ -24,7 +24,15 @@
  <a class="logo" href="#home"><span class="logo-icon">W</span><span>WENSSTT<small>THE BUILDER WORKSHOP</small></span></a>
  <button class="menu" aria-label="Toggle menu">☰</button>
  <nav><a href="#builds">Builds</a><a href="#farm-notes">Farm notes</a><a href="#tools">Tools</a><a href="#about">About</a><a href="#community">Community</a></nav>
- <a class="discord" href="https://discord.gg/wensstt" target="_blank" rel="noreferrer">DISCORD <b>↗</b></a>
+ <div class="theme-picker">
+  <span>THEME</span>
+  <select id="themeSelect" aria-label="Choose website theme">
+    <option value="default">☀️ Overworld</option>
+    <option value="christmas">🎄 Christmas</option>
+    <option value="night">🌙 Night</option>
+  </select>
+</div>
+  <a class="discord" href="https://discord.gg/wensstt" target="_blank" rel="noreferrer">DISCORD <b>↗</b></a>
 </header>
 <main id="home">
 <section class="hero">
@@ -150,5 +158,6 @@
 <dialog id="farmDialog"><button class="close" id="closeDialog">×</button><div id="dialogContent"></div></dialog>
 <script type="module" src="schematic-viewer.js"></script>
 <script src="app.js"></script>
+  <script src="themes.js"></script>
   <script src="wensstt-ai.js"></script>
 </body></html>
