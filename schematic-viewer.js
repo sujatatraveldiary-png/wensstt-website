@@ -85,6 +85,7 @@ async function renderCurrent() {
     clearBusy();
   } catch (error) {
     if (requestId !== activeRequest) return;
+    console.error('RUST WASM ERROR:', error, error.stack);
     showStatus(`Rust/WASM renderer unavailable: ${error.message}. The WASM build must be present at /wasm/pkg/ before this preview can run.`);
     meta.textContent = 'Rust renderer not ready';
   }
