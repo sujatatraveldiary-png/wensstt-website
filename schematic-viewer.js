@@ -1,6 +1,7 @@
 
 import * as THREE from 'https://esm.sh/three@0.170.0';
 import { OrbitControls } from 'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+import { PointerLockControls } from 'https://esm.sh/three@0.170.0/examples/jsm/controls/PointerLockControls.js';
 
 const dialog = document.getElementById('schematicViewer');
 const mount = document.getElementById('schematicCanvas');
@@ -20,6 +21,9 @@ let renderer = null;
 let scene = null;
 let camera = null;
 let controls = null;
+let povControls = null;
+let povActive = false;
+let povKeys = new Set();
 let model = null;
 let animationFrame = null;
 let resizeObserver = null;
@@ -28,6 +32,7 @@ let exploded = false;
 let visibleLayer = Infinity;
 let textureMaps = [];
 let currentData = null;
+let previousFrameTime = 0;
 
 function showStatus(message) {
   status.textContent = message;
@@ -38,10 +43,14 @@ function clearStatus() {
   status.hidden = true;
 }
 
+// --------------------------------------------------
+// MINECRAFT ASSET CACHE
+// --------------------------------------------------
+
 function openAssetDatabase() {
   return new Promise((resolve, reject) => {
     if (!('indexedDB' in window)) {
-      reject(new Error('This browser does not support IndexedDB caching.'));
+      reject(new Error('IndexedDB is unavailable.'));
       return;
     }
 
@@ -55,9 +64,7 @@ function openAssetDatabase() {
     };
 
     request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(
-      request.error || new Error('Could not open browser asset storage.')
-    );
+    request.onerror = () => reject(request.error);
   });
 }
 
@@ -68,14 +75,14 @@ async function readCachedJar(key) {
     db = await openAssetDatabase();
 
     return await new Promise((resolve, reject) => {
-      const transaction = db.transaction(IDB_STORE, 'readonly');
-      const request = transaction.objectStore(IDB_STORE).get(key);
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const request = tx.objectStore(IDB_STORE).get(key);
 
       request.onsuccess = () => resolve(request.result?.bytes || null);
       request.onerror = () => reject(request.error);
     });
   } catch (error) {
-    console.warn('Wensstt: browser cache read failed; will download assets.', error);
+    console.warn('Asset cache read failed:', error);
     return null;
   } finally {
     db?.close();
@@ -89,25 +96,23 @@ async function writeCachedJar(key, bytes) {
     db = await openAssetDatabase();
 
     await new Promise((resolve, reject) => {
-      const transaction = db.transaction(IDB_STORE, 'readwrite');
+      const tx = db.transaction(IDB_STORE, 'readwrite');
 
-      transaction.objectStore(IDB_STORE).put({
+      tx.objectStore(IDB_STORE).put({
         key,
         bytes,
         savedAt: Date.now(),
         format: CACHE_FORMAT
       });
 
-      transaction.oncomplete = resolve;
-      transaction.onerror = () => reject(transaction.error);
-      transaction.onabort = () => reject(
-        transaction.error || new Error('Cache write was aborted.')
-      );
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
     });
 
     return true;
   } catch (error) {
-    console.warn('Wensstt: could not save Minecraft assets in browser storage.', error);
+    console.warn('Asset cache write failed:', error);
     return false;
   } finally {
     db?.close();
@@ -121,9 +126,7 @@ async function loadWasm() {
       await module.default();
 
       if (typeof module.export_litematic !== 'function') {
-        throw new Error(
-          'The export_litematic WASM function is missing. Check that the latest WASM build completed successfully.'
-        );
+        throw new Error('export_litematic is missing. Check the WASM build.');
       }
 
       return module;
@@ -140,12 +143,12 @@ async function fetchWithProgress(url, label, requestId) {
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error(`${label} download failed (${response.status}).`);
+    throw new Error(`${label} failed (${response.status}).`);
   }
 
   const total = Number(response.headers.get('content-length')) || 0;
 
-  if (!response.body || !response.body.getReader) {
+  if (!response.body?.getReader) {
     return new Uint8Array(await response.arrayBuffer());
   }
 
@@ -160,19 +163,17 @@ async function fetchWithProgress(url, label, requestId) {
 
     if (requestId !== activeRequest) {
       await reader.cancel();
-      throw new Error('Loading was cancelled because another schematic was opened.');
+      throw new Error('Loading cancelled.');
     }
 
     chunks.push(value);
     received += value.byteLength;
 
-    if (total > 0) {
-      const percent = Math.min(99, Math.round((received / total) * 100));
-      showStatus(`${label} · ${percent}%`);
-    } else {
-      const mb = (received / (1024 * 1024)).toFixed(1);
-      showStatus(`${label} · ${mb} MB downloaded`);
-    }
+    const amount = total
+      ? `${Math.min(99, Math.round(received / total * 100))}%`
+      : `${(received / 1048576).toFixed(1)} MB`;
+
+    showStatus(`${label} · ${amount}`);
   }
 
   const result = new Uint8Array(received);
@@ -187,7 +188,7 @@ async function fetchWithProgress(url, label, requestId) {
 }
 
 async function fetchLatestClientJar(requestId) {
-  showStatus('Checking for cached Minecraft assets…');
+  showStatus('Checking cached Minecraft assets…');
 
   const manifestBytes = await fetchWithProgress(
     'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json',
@@ -197,50 +198,42 @@ async function fetchLatestClientJar(requestId) {
 
   const manifest = JSON.parse(new TextDecoder().decode(manifestBytes));
   const release = manifest.latest.release;
-  const versionEntry = manifest.versions.find(version => version.id === release);
+  const versionEntry = manifest.versions.find(v => v.id === release);
 
   if (!versionEntry) {
-    throw new Error('Could not find the latest Minecraft release metadata.');
+    throw new Error('Minecraft release metadata not found.');
   }
 
   const cacheKey = `${CACHE_FORMAT}:${release}`;
   const cached = await readCachedJar(cacheKey);
 
-  if (requestId !== activeRequest) {
-    throw new Error('Loading was cancelled.');
-  }
+  if (requestId !== activeRequest) throw new Error('Loading cancelled.');
 
   if (cached) {
     showStatus(`Using cached Minecraft ${release} assets…`);
     return new Uint8Array(cached);
   }
 
-  showStatus(`Downloading Minecraft ${release} metadata…`);
-
   const versionBytes = await fetchWithProgress(
     versionEntry.url,
-    'Downloading Minecraft version metadata',
+    'Downloading Minecraft metadata',
     requestId
   );
 
   const versionData = JSON.parse(new TextDecoder().decode(versionBytes));
   const jarUrl = versionData.downloads?.client?.url;
 
-  if (!jarUrl) {
-    throw new Error('The Minecraft client JAR URL was not present in release metadata.');
-  }
+  if (!jarUrl) throw new Error('Minecraft client URL not found.');
 
   const jarBytes = await fetchWithProgress(
     jarUrl,
-    `Downloading Minecraft ${release} client assets`,
+    'Downloading Minecraft client assets',
     requestId
   );
 
-  if (requestId !== activeRequest) {
-    throw new Error('Loading was cancelled.');
-  }
+  if (requestId !== activeRequest) throw new Error('Loading cancelled.');
 
-  showStatus('Saving Minecraft assets for next time…');
+  showStatus('Saving Minecraft assets…');
 
   const storedBytes = jarBytes.buffer.slice(
     jarBytes.byteOffset,
@@ -251,6 +244,10 @@ async function fetchLatestClientJar(requestId) {
 
   return jarBytes;
 }
+
+// --------------------------------------------------
+// VIEWER CONTROLS
+// --------------------------------------------------
 
 function makeControls() {
   document.getElementById('rustViewerControls')?.remove();
@@ -263,27 +260,35 @@ function makeControls() {
     <button type="button" id="autoRotate">Pause rotation</button>
     <button type="button" id="explodedView">Exploded layers</button>
     <button type="button" id="resetView">Reset view</button>
-    <label class="layer-control">Layer
+    <button type="button" id="povMode">Enter Free POV</button>
+    <span id="povHint" hidden>
+      WASD move · Mouse look · Space up · Shift down · Esc exit
+    </span>
+    <label class="layer-control">
+      Layer
       <input id="layerSlider" type="range" min="0" max="0" value="0">
       <span id="layerValue">All</span>
-    </label>`;
+    </label>
+  `;
 
   mount.before(bar);
 
   bar.querySelector('#autoRotate').addEventListener('click', event => {
     autoRotate = !autoRotate;
-    event.currentTarget.textContent = autoRotate
-      ? 'Pause rotation'
-      : 'Start rotation';
+    event.currentTarget.textContent =
+      autoRotate ? 'Pause rotation' : 'Start rotation';
   });
 
   bar.querySelector('#explodedView').addEventListener('click', event => {
+    if (povActive) exitPov();
+
     exploded = !exploded;
     event.currentTarget.classList.toggle('active', exploded);
     updateModelPositions();
   });
 
   bar.querySelector('#resetView').addEventListener('click', resetView);
+  bar.querySelector('#povMode').addEventListener('click', togglePovMode);
 
   bar.querySelector('#layerSlider').addEventListener('input', event => {
     const value = Number(event.currentTarget.value);
@@ -296,6 +301,34 @@ function makeControls() {
   });
 }
 
+function updatePovButton() {
+  const button = document.getElementById('povMode');
+  const hint = document.getElementById('povHint');
+
+  if (button) {
+    button.textContent = povActive ? 'Exit Free POV' : 'Enter Free POV';
+  }
+
+  if (hint) hint.hidden = !povActive;
+}
+
+function exitPov() {
+  if (povControls?.isLocked) {
+    povControls.unlock();
+  }
+
+  povActive = false;
+  povKeys.clear();
+
+  if (controls) controls.enabled = true;
+
+  updatePovButton();
+}
+
+// --------------------------------------------------
+// THREE.JS SCENE
+// --------------------------------------------------
+
 function createScene() {
   destroyScene();
 
@@ -305,12 +338,7 @@ function createScene() {
   const width = Math.max(1, mount.clientWidth);
   const height = Math.max(1, mount.clientHeight);
 
-  camera = new THREE.PerspectiveCamera(
-    42,
-    width / height,
-    0.1,
-    20000
-  );
+  camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 20000);
 
   renderer = new THREE.WebGLRenderer({
     antialias: true,
@@ -328,12 +356,17 @@ function createScene() {
   controls.enableDamping = true;
   controls.dampingFactor = 0.065;
   controls.enablePan = true;
-  controls.autoRotate = false;
   controls.autoRotateSpeed = 1.25;
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x69766c, 2.0));
+  povControls = new PointerLockControls(camera, renderer.domElement);
 
-  const key = new THREE.DirectionalLight(0xffffff, 2.0);
+  povControls.addEventListener('unlock', () => {
+    if (povActive) exitPov();
+  });
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x69766c, 2));
+
+  const key = new THREE.DirectionalLight(0xffffff, 2);
   key.position.set(100, 160, 120);
   scene.add(key);
 
@@ -346,6 +379,7 @@ function createScene() {
   resizeObserver = new ResizeObserver(resizeScene);
   resizeObserver.observe(mount);
 
+  previousFrameTime = 0;
   animate();
 }
 
@@ -373,10 +407,7 @@ function disposeModelResources() {
 
   model = null;
 
-  for (const texture of textureMaps) {
-    texture.dispose();
-  }
-
+  for (const texture of textureMaps) texture.dispose();
   textureMaps = [];
 }
 
@@ -384,6 +415,8 @@ function destroyScene() {
   if (animationFrame) cancelAnimationFrame(animationFrame);
 
   animationFrame = null;
+
+  if (povControls?.isLocked) povControls.unlock();
 
   resizeObserver?.disconnect();
   resizeObserver = null;
@@ -399,6 +432,9 @@ function destroyScene() {
   scene = null;
   camera = null;
   controls = null;
+  povControls = null;
+  povActive = false;
+  povKeys.clear();
 }
 
 function animate() {
@@ -406,13 +442,134 @@ function animate() {
 
   animationFrame = requestAnimationFrame(animate);
 
-  if (controls) {
+  const now = performance.now();
+  const delta = previousFrameTime
+    ? Math.min((now - previousFrameTime) / 1000, 0.05)
+    : 0;
+
+  previousFrameTime = now;
+
+  if (povActive && povControls?.isLocked) {
+    updatePovMovement(delta);
+  }
+
+  if (controls && !povActive) {
     controls.autoRotate = autoRotate;
     controls.update();
   }
 
   renderer.render(scene, camera);
 }
+
+// --------------------------------------------------
+// CREATIVE FREE POV
+// --------------------------------------------------
+
+function togglePovMode() {
+  if (!camera || !renderer || !controls || !povControls) return;
+
+  if (povActive) {
+    exitPov();
+    return;
+  }
+
+  if (exploded) {
+    exploded = false;
+    updateModelPositions();
+    document.getElementById('explodedView')?.classList.remove('active');
+  }
+
+  autoRotate = false;
+
+  // Start inside the schematic, near its bottom centre.
+  const height = currentData?.height || 1;
+  camera.position.set(0, -height / 2 + 1.7, 0);
+
+  controls.enabled = false;
+  povActive = true;
+  povKeys.clear();
+
+  updatePovButton();
+  showStatus('Free POV: click inside the 3D scene if the mouse is not captured.');
+
+  // Pointer lock must be initiated by the user's button click.
+  povControls.lock();
+}
+
+function updatePovMovement(delta) {
+  if (!povControls?.isLocked || !camera || !currentData) return;
+
+  const speed = 9;
+
+  const forward =
+    Number(povKeys.has('KeyW')) - Number(povKeys.has('KeyS'));
+
+  const strafe =
+    Number(povKeys.has('KeyD')) - Number(povKeys.has('KeyA'));
+
+  const vertical =
+    Number(povKeys.has('Space')) -
+    Number(povKeys.has('ShiftLeft') || povKeys.has('ShiftRight'));
+
+  const direction = new THREE.Vector3();
+  camera.getWorldDirection(direction);
+  direction.y = 0;
+
+  if (direction.lengthSq() > 0) direction.normalize();
+
+  const right = new THREE.Vector3()
+    .crossVectors(direction, camera.up)
+    .normalize();
+
+  const movement = new THREE.Vector3()
+    .addScaledVector(direction, forward)
+    .addScaledVector(right, strafe);
+
+  if (movement.lengthSq() > 1) movement.normalize();
+
+  povControls.moveForward(movement.dot(direction) * speed * delta);
+  povControls.moveRight(movement.dot(right) * speed * delta);
+
+  camera.position.y += vertical * speed * delta;
+
+  // Creative flight: no gravity or collision, with a generous travel boundary.
+  const limit = Math.max(
+    currentData.width,
+    currentData.height,
+    currentData.depth,
+    1
+  ) * 1.5;
+
+  camera.position.x = THREE.MathUtils.clamp(camera.position.x, -limit, limit);
+  camera.position.y = THREE.MathUtils.clamp(camera.position.y, -limit, limit);
+  camera.position.z = THREE.MathUtils.clamp(camera.position.z, -limit, limit);
+}
+
+function onPovKeyDown(event) {
+  if (!povActive || !povControls?.isLocked) return;
+
+  const keys = [
+    'KeyW', 'KeyA', 'KeyS', 'KeyD',
+    'Space', 'ShiftLeft', 'ShiftRight'
+  ];
+
+  if (keys.includes(event.code)) {
+    event.preventDefault();
+    povKeys.add(event.code);
+  }
+}
+
+function onPovKeyUp(event) {
+  povKeys.delete(event.code);
+}
+
+window.addEventListener('keydown', onPovKeyDown);
+window.addEventListener('keyup', onPovKeyUp);
+window.addEventListener('blur', () => povKeys.clear());
+
+// --------------------------------------------------
+// TEXTURES AND BLOCK GEOMETRY
+// --------------------------------------------------
 
 function makeTextures(layers) {
   textureMaps = layers.map(layer => {
@@ -458,11 +615,7 @@ function addQuadBucket(quads, kind, data) {
     const key = `${layer}:${yLayer}`;
 
     if (!buckets.has(key)) {
-      buckets.set(key, {
-        layer,
-        yLayer,
-        quads: []
-      });
+      buckets.set(key, { layer, yLayer, quads: [] });
     }
 
     buckets.get(key).quads.push(q);
@@ -484,10 +637,7 @@ function addQuadBucket(quads, kind, data) {
           q.p[i * 3 + 2]
         );
 
-        uvs.push(
-          q.uv[i * 2],
-          q.uv[i * 2 + 1]
-        );
+        uvs.push(q.uv[i * 2], q.uv[i * 2 + 1]);
 
         colors.push(
           q.rgb[i * 3] / 255,
@@ -526,8 +676,7 @@ function addQuadBucket(quads, kind, data) {
     const textureKind = data.textures[bucket.layer]?.kind || 'opaque';
 
     const isTranslucent =
-      kind === 'translucent' ||
-      textureKind === 'translucent';
+      kind === 'translucent' || textureKind === 'translucent';
 
     const material = new THREE.MeshStandardMaterial({
       map: texture || null,
@@ -537,14 +686,11 @@ function addQuadBucket(quads, kind, data) {
       side: THREE.DoubleSide,
       transparent: isTranslucent,
       alphaTest:
-        kind === 'opaque' && textureKind === 'cutout'
-          ? 0.45
-          : 0,
+        kind === 'opaque' && textureKind === 'cutout' ? 0.45 : 0,
       depthWrite: !isTranslucent
     });
 
     const mesh = new THREE.Mesh(geometry, material);
-
     mesh.userData.yLayer = bucket.yLayer;
     mesh.userData.translucent = kind === 'translucent';
 
@@ -587,7 +733,6 @@ function buildTexturedModel(data) {
   controls.update();
 
   const slider = document.getElementById('layerSlider');
-
   slider.max = data.height;
   slider.value = 0;
 
@@ -620,6 +765,8 @@ function updateModelPositions() {
 function resetView() {
   if (!model || !camera || !controls || !currentData) return;
 
+  if (povActive) exitPov();
+
   const maxDimension = Math.max(
     currentData.width,
     currentData.height,
@@ -634,6 +781,7 @@ function resetView() {
   );
 
   controls.target.set(0, 0, 0);
+  controls.enabled = true;
   controls.update();
 
   autoRotate = true;
@@ -643,14 +791,16 @@ function resetView() {
   document.getElementById('layerSlider').value = 0;
   document.getElementById('layerValue').textContent = 'All';
   document.getElementById('autoRotate').textContent = 'Pause rotation';
+  document.getElementById('explodedView').classList.remove('active');
 
-  document
-    .getElementById('explodedView')
-    .classList.remove('active');
-
+  updatePovButton();
   updateModelPositions();
   updateLayerVisibility();
 }
+
+// --------------------------------------------------
+// LOAD SCHEMATICS
+// --------------------------------------------------
 
 async function openSchematic(file, name) {
   const requestId = ++activeRequest;
@@ -662,29 +812,24 @@ async function openSchematic(file, name) {
 
   makeControls();
   destroyScene();
-
   currentData = null;
 
   showStatus('Loading schematic…');
 
   try {
-    const schematicResponse = await fetch(
+    const response = await fetch(
       `Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/schematics/${encodeURIComponent(file)}`
     );
 
-    if (!schematicResponse.ok) {
-      throw new Error(
-        `Schematic download failed (${schematicResponse.status}).`
-      );
+    if (!response.ok) {
+      throw new Error(`Schematic download failed (${response.status}).`);
     }
 
-    const schematicBytes = new Uint8Array(
-      await schematicResponse.arrayBuffer()
-    );
+    const schematicBytes = new Uint8Array(await response.arrayBuffer());
 
     if (requestId !== activeRequest) return;
 
-    showStatus('Loading the WASM renderer…');
+    showStatus('Loading WASM renderer…');
 
     const wasm = await loadWasm();
 
@@ -696,9 +841,7 @@ async function openSchematic(file, name) {
 
     showStatus('Building Minecraft block models and textures…');
 
-    await new Promise(resolve =>
-      requestAnimationFrame(() => resolve())
-    );
+    await new Promise(resolve => requestAnimationFrame(resolve));
 
     if (requestId !== activeRequest) return;
 
@@ -709,11 +852,9 @@ async function openSchematic(file, name) {
 
     if (requestId !== activeRequest) return;
 
-    showStatus('Preparing the 3D scene…');
+    showStatus('Preparing 3D scene…');
 
-    await new Promise(resolve =>
-      requestAnimationFrame(() => resolve())
-    );
+    await new Promise(resolve => requestAnimationFrame(resolve));
 
     const data = JSON.parse(json);
 
@@ -722,9 +863,7 @@ async function openSchematic(file, name) {
       !Array.isArray(data.translucent) ||
       !Array.isArray(data.textures)
     ) {
-      throw new Error(
-        'The WASM export returned incomplete textured mesh data. Check the WASM build.'
-      );
+      throw new Error('Incomplete textured mesh data. Check the WASM build.');
     }
 
     createScene();
@@ -738,8 +877,7 @@ async function openSchematic(file, name) {
   } catch (error) {
     if (requestId !== activeRequest) return;
 
-    console.error('Wensstt textured 3D viewer error:', error);
-
+    console.error('Wensstt viewer error:', error);
     showStatus(`3D viewer error: ${error.message}`);
     meta.textContent = 'Textured model could not be loaded';
   }
@@ -748,9 +886,7 @@ async function openSchematic(file, name) {
 window.addEventListener('wensstt:open-schematic', event => {
   const { file, title: schematicTitle } = event.detail || {};
 
-  if (file) {
-    openSchematic(file, schematicTitle);
-  }
+  if (file) openSchematic(file, schematicTitle);
 });
 
 closeButton.addEventListener('click', () => dialog.close());
