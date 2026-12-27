@@ -922,7 +922,8 @@ html[data-theme="night"] .build-card:nth-child(3n) .build-art {
 
 html[data-theme="night"] .farm-art img {
   mix-blend-mode: normal;
-  filter: drop-shadow(0 10px 14px #0008);
+  filter: none;
+  opacity: 1;
 }
 
 html[data-theme="night"] .build-info h3,
