@@ -1667,3 +1667,209 @@ html[data-theme="default"] .eyebrow { color: #526b5a !important; }
 html[data-theme="night"] .underlink,
 html[data-theme="night"] .hero-signoff,
 html[data-theme="night"] .eyebrow { color: #c3cce0 !important; }
+
+
+/* ==========================================================
+   CONTRAST PATCH 2 — SECTION-SPECIFIC SURFACES & ACTIONS
+   Fixes colored sections/cards where global theme text rules
+   previously overrode the intended foreground colors.
+========================================================== */
+
+/* Dark green calculator section (Overworld + Night). */
+html[data-theme="default"] .tools,
+html[data-theme="night"] .tools {
+  color: #f5f7ff !important;
+}
+html[data-theme="default"] .tools .section-top h2,
+html[data-theme="default"] .tools .section-top h2 em,
+html[data-theme="night"] .tools .section-top h2,
+html[data-theme="night"] .tools .section-top h2 em {
+  color: #f7f8ff !important;
+}
+html[data-theme="default"] .tools .section-top > p,
+html[data-theme="default"] .tools .eyebrow,
+html[data-theme="default"] .tools .tool-head,
+html[data-theme="night"] .tools .section-top > p,
+html[data-theme="night"] .tools .eyebrow,
+html[data-theme="night"] .tools .tool-head {
+  color: #dce8df !important;
+}
+html[data-theme="default"] .tools .section-top .eyebrow,
+html[data-theme="night"] .tools .section-top .eyebrow {
+  color: #d8caff !important;
+}
+
+/* Christmas calculator section is also dark; don't use parchment text. */
+html[data-theme="christmas"] .tools {
+  background: #173b2b !important;
+  color: #f7f2e8 !important;
+}
+html[data-theme="christmas"] .tools .section-top h2,
+html[data-theme="christmas"] .tools .section-top h2 em {
+  color: #fff8e9 !important;
+}
+html[data-theme="christmas"] .tools .section-top > p,
+html[data-theme="christmas"] .tools .eyebrow,
+html[data-theme="christmas"] .tools .tool-head {
+  color: #e0e9dc !important;
+}
+
+/* Community call-to-action: red background needs light copy. */
+html[data-theme="christmas"] .community,
+html[data-theme="default"] .community,
+html[data-theme="night"] .community {
+  color: #fff8ed !important;
+}
+html[data-theme="christmas"] .community .eyebrow,
+html[data-theme="default"] .community .eyebrow,
+html[data-theme="night"] .community .eyebrow {
+  color: #ffe5b4 !important;
+}
+html[data-theme="christmas"] .community h2,
+html[data-theme="default"] .community h2,
+html[data-theme="night"] .community h2,
+html[data-theme="christmas"] .community h2 span,
+html[data-theme="default"] .community h2 span,
+html[data-theme="night"] .community h2 span {
+  color: #fff8ed !important;
+}
+html[data-theme="christmas"] .community p,
+html[data-theme="default"] .community p,
+html[data-theme="night"] .community p {
+  color: #ffe9dc !important;
+}
+html[data-theme="christmas"] .community .cream,
+html[data-theme="default"] .community .cream,
+html[data-theme="night"] .community .cream {
+  background: #fff4df !important;
+  color: #71302b !important;
+}
+html[data-theme="night"] .community {
+  background: #512b49 !important;
+}
+
+/* Download buttons are anchors, so the global link accent must not
+   turn their labels red on a dark green/purple button. */
+html[data-theme="christmas"] .download-link,
+html[data-theme="default"] .download-link,
+html[data-theme="night"] .download-link,
+html[data-theme="christmas"] a.download-link,
+html[data-theme="default"] a.download-link,
+html[data-theme="night"] a.download-link {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  text-decoration: none !important;
+}
+html[data-theme="christmas"] .download-link { background: #1e4935 !important; }
+html[data-theme="default"] .download-link { background: #438b43 !important; }
+html[data-theme="night"] .download-link { background: #7652d5 !important; }
+
+/* Farm detail dialog: includes the dynamic FAQ list and schematic rows. */
+html[data-theme="christmas"] #farmDialog,
+html[data-theme="default"] #farmDialog {
+  color: #26372d !important;
+}
+html[data-theme="christmas"] .farm-dialog-content h2,
+html[data-theme="christmas"] .farm-detail-section h3,
+html[data-theme="christmas"] .farm-stat strong,
+html[data-theme="christmas"] .scenario-grid b,
+html[data-theme="christmas"] .schematic-copy b,
+html[data-theme="christmas"] .farm-faq-list summary {
+  color: #183d2b !important;
+  opacity: 1 !important;
+}
+html[data-theme="christmas"] .farm-lede,
+html[data-theme="christmas"] .farm-dialog-content p,
+html[data-theme="christmas"] .farm-faq-list details p,
+html[data-theme="christmas"] .farm-stat small,
+html[data-theme="christmas"] .scenario-grid small,
+html[data-theme="christmas"] .schematic-copy small,
+html[data-theme="christmas"] .section-hint {
+  color: #536356 !important;
+  opacity: 1 !important;
+}
+html[data-theme="christmas"] .farm-faq-list summary::after {
+  color: #a72f31 !important;
+}
+html[data-theme="default"] .farm-faq-list summary {
+  color: #285d39 !important;
+}
+html[data-theme="default"] .farm-faq-list details p,
+html[data-theme="default"] .farm-dialog-content p,
+html[data-theme="default"] .section-hint {
+  color: #526b5a !important;
+}
+html[data-theme="night"] #farmDialog {
+  background: #121a2c !important;
+  color: #edf0ff !important;
+}
+html[data-theme="night"] .farm-dialog-content h2,
+html[data-theme="night"] .farm-detail-section h3,
+html[data-theme="night"] .farm-stat strong,
+html[data-theme="night"] .scenario-grid b,
+html[data-theme="night"] .schematic-copy b,
+html[data-theme="night"] .farm-faq-list summary {
+  color: #f5f2ff !important;
+  opacity: 1 !important;
+}
+html[data-theme="night"] .farm-lede,
+html[data-theme="night"] .farm-dialog-content p,
+html[data-theme="night"] .farm-faq-list details p,
+html[data-theme="night"] .farm-stat small,
+html[data-theme="night"] .scenario-grid small,
+html[data-theme="night"] .schematic-copy small,
+html[data-theme="night"] .section-hint {
+  color: #c3cce0 !important;
+  opacity: 1 !important;
+}
+html[data-theme="night"] .farm-faq-list summary::after {
+  color: #c7a8ff !important;
+}
+
+/* All FAQ summaries, including dynamic farm-detail FAQs. */
+html[data-theme="christmas"] .faq-card summary,
+html[data-theme="christmas"] .farm-faq-list summary {
+  color: #183d2b !important;
+}
+html[data-theme="default"] .faq-card summary,
+html[data-theme="default"] .farm-faq-list summary {
+  color: #214d31 !important;
+}
+html[data-theme="night"] .faq-card summary,
+html[data-theme="night"] .farm-faq-list summary {
+  color: #f5f2ff !important;
+}
+
+/* Keep tool-card contents readable on their pale card surfaces. */
+html[data-theme="christmas"] .tool,
+html[data-theme="default"] .tool,
+html[data-theme="night"] .tool {
+  color: #26372d;
+}
+html[data-theme="christmas"] .tool h3,
+html[data-theme="default"] .tool h3 {
+  color: #183d2b !important;
+}
+html[data-theme="christmas"] .tool > p,
+html[data-theme="default"] .tool > p,
+html[data-theme="christmas"] .tool label,
+html[data-theme="default"] .tool label {
+  color: #536356 !important;
+}
+html[data-theme="night"] .tool h3 { color: #f5f2ff !important; }
+html[data-theme="night"] .tool > p,
+html[data-theme="night"] .tool label { color: #c3cce0 !important; }
+
+/* Reassert button text for all anchor/button variants after global link rules. */
+html[data-theme] a.btn,
+html[data-theme] a.discord,
+html[data-theme] a.download-link,
+html[data-theme] button {
+  opacity: 1 !important;
+}
+html[data-theme] .green-btn,
+html[data-theme] .discord,
+html[data-theme] .download-link,
+html[data-theme] .btn.red {
+  color: #fff8ed !important;
+}
