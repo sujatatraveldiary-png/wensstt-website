@@ -823,12 +823,15 @@ html[data-theme="christmas"] .review-card {
   <div class="farm-planner-heading">
    <div class="eyebrow green">WENSSTT TOOL · REINVESTMENT STRATEGY</div>
    <h2>Plan your<br><em>farms.</em></h2>
-   <p>Enter your balance and the farms you can buy. The planner simulates reinvesting farm profits to find a purchase order that grows your daily income.</p>
+   <p>Set your current balance and your target balance. Wensstt Planner will work out which farms to buy, when you can afford each one, how your daily income grows, and when you can reach your goal.</p>
   </div>
 
   <div class="planner-setup">
-   <label class="planner-balance-label">STARTING BALANCE
-    <input id="plannerBalance" type="text" inputmode="decimal" value="75m" placeholder="e.g. 250M, 1.5B or 900000000">
+   <label class="planner-balance-label">YOUR CURRENT BALANCE
+    <input id="plannerBalance" type="text" inputmode="decimal" value="75m" placeholder="e.g. 250M, 1.5B">
+   </label>
+   <label class="planner-goal-label">YOUR GOAL BALANCE
+    <input id="plannerGoal" type="text" inputmode="decimal" value="1b" placeholder="e.g. 5B, 10B">
    </label>
    <label class="planner-small-label">MAX PURCHASES
     <select id="plannerMaxPurchases">
@@ -883,7 +886,7 @@ html[data-theme="christmas"] .review-card {
    </section>
 
    <section class="planner-results" aria-live="polite">
-    <div class="planner-result-intro" id="plannerSummary">Enter farm prices and net daily profits, then select <strong>Plan my farms</strong>.</div>
+    <div class="planner-result-intro" id="plannerSummary">Enter your goal and farm prices with net daily profits, then select <strong>Plan my farms</strong>.</div>
     <div class="planner-stats" id="plannerStats">
      <div><small>FINAL DAILY PROFIT</small><strong>—</strong></div>
      <div><small>TIME TO FINAL FARM</small><strong>—</strong></div>
@@ -895,11 +898,11 @@ html[data-theme="christmas"] .review-card {
       <text x="360" y="125" text-anchor="middle">Your plan chart will appear here.</text>
      </svg>
     </div>
-    <div class="planner-order-head"><h3>Buy in this order</h3><span id="plannerOrderMeta">Up to six purchases</span></div>
+    <div class="planner-order-head"><h3>Your step-by-step game plan</h3><span id="plannerOrderMeta">Purchase roadmap</span></div>
     <ol class="planner-order" id="plannerOrder"></ol>
    </section>
   </div>
-  <p class="planner-disclaimer">Projection only: assumes farms run continuously, their entered net profit stays constant, and all earnings are reinvested. It does not include downtime, taxes, price changes or setup costs unless you include them in your numbers.</p>
+  <p class="planner-disclaimer">The planner uses the purchase prices and net daily profits you enter. It assumes farms run continuously and profits are reinvested. Enter profit after running costs—not sales revenue. It does not guess missing prices or profits, and actual server rates may change.</p>
  </div>
 </section>
 
