@@ -44,7 +44,7 @@
   function renderCatalogue(){
     catalogEl.innerHTML=catalogue.map(f=>{
       const complete=Number.isFinite(f.price)&&Number.isFinite(f.profitDay);
-      return '<article class="planner-catalog-card"><div class="planner-catalog-card-top"><strong>'+safe(f.name)+'</strong><span class="planner-data-status '+(complete?'is-ready':'is-missing')+'">'+(complete?'READY':'DATA NEEDED')+'</span></div><p>'+safe(f.known)+'</p><small>'+safe(f.missing||'')+'</small></article>';
+      return '<article class="planner-catalog-card"><div class="planner-catalog-card-top"><strong>'+safe(f.name)+'</strong></div><p>'+safe(f.known)+'</p><small>'+safe(f.missing||'')+'</small></article>';
     }).join('');
   }
   function setStats(daily,time,count,projected){
