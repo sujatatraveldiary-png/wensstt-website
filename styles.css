@@ -1389,3 +1389,281 @@ html[data-theme="christmas"] body{color:#f7eee5}
 html[data-theme="christmas"] h1,html[data-theme="christmas"] h2,html[data-theme="christmas"] h3,html[data-theme="christmas"] h4{color:#fff3e5}
 html[data-theme="christmas"] p,html[data-theme="christmas"] label,html[data-theme="christmas"] .section-top>p{color:#e8d7c6}
 @media(max-width:850px){.review-card{width:calc((100vw - 158px)/2)}}
+
+
+/* ==========================================================
+   FINAL THEME CONTRAST OVERRIDES
+   Every theme defines readable text and muted-text tokens.
+   These rules intentionally come last to beat older defaults.
+========================================================== */
+
+html[data-theme="christmas"] {
+  --page-text: #26372d;
+  --heading-text: #183d2b;
+  --body-text: #536356;
+  --muted-text: #687568;
+  --accent-text: #a72f31;
+  --card-text: #26372d;
+  --card-muted: #59685b;
+  --link-text: #9e292d;
+}
+html[data-theme="default"] {
+  --page-text: #263b30;
+  --heading-text: #214d31;
+  --body-text: #526b5a;
+  --muted-text: #64796a;
+  --accent-text: #287b45;
+  --card-text: #263b30;
+  --card-muted: #526b5a;
+  --link-text: #246b9a;
+}
+html[data-theme="night"] {
+  --page-text: #e9edf8;
+  --heading-text: #f5f2ff;
+  --body-text: #c3cce0;
+  --muted-text: #aebbd2;
+  --accent-text: #c2a5ff;
+  --card-text: #edf0ff;
+  --card-muted: #c0cbe0;
+  --link-text: #c7a8ff;
+}
+
+/* Base copy and headings */
+html[data-theme] body { color: var(--page-text) !important; }
+html[data-theme] main,
+html[data-theme] section,
+html[data-theme] article,
+html[data-theme] aside { color: var(--page-text); }
+html[data-theme] h1,
+html[data-theme] h2,
+html[data-theme] h3,
+html[data-theme] h4,
+html[data-theme] h5,
+html[data-theme] h6,
+html[data-theme] .section-top h2,
+html[data-theme] .faq-heading h2,
+html[data-theme] .creator-heading h2,
+html[data-theme] .reviews-heading h2,
+html[data-theme] .about-copy h2 {
+  color: var(--heading-text) !important;
+  opacity: 1 !important;
+  text-shadow: none;
+}
+html[data-theme] p,
+html[data-theme] li,
+html[data-theme] blockquote,
+html[data-theme] .hero-copy,
+html[data-theme] .about-copy p,
+html[data-theme] .section-top > p,
+html[data-theme] .creator-heading p,
+html[data-theme] .creator-card p,
+html[data-theme] .reviews-heading p,
+html[data-theme] .faq-card p,
+html[data-theme] .notes-card p,
+html[data-theme] .farm-lede,
+html[data-theme] .farm-dialog-content p,
+html[data-theme] .disclaimer {
+  color: var(--body-text) !important;
+  opacity: 1 !important;
+}
+html[data-theme] small,
+html[data-theme] .eyebrow,
+html[data-theme] .notes-kicker,
+html[data-theme] .creator-kicker,
+html[data-theme] .build-meta,
+html[data-theme] .shelf-foot,
+html[data-theme] .hero-signoff,
+html[data-theme] .faq-heading .eyebrow {
+  color: var(--muted-text) !important;
+  opacity: 1 !important;
+}
+html[data-theme] h1 span,
+html[data-theme] h2 em,
+html[data-theme] .section-top h2 em,
+html[data-theme] .faq-heading h2 em,
+html[data-theme] .creator-heading h2 em,
+html[data-theme] .reviews-heading h2 em,
+html[data-theme] .about-copy h2 em,
+html[data-theme] .eyebrow.green,
+html[data-theme] .notes-kicker,
+html[data-theme] .review-build,
+html[data-theme] .creator-watch,
+html[data-theme] a:not(.btn):not(.discord) {
+  color: var(--accent-text);
+  opacity: 1 !important;
+}
+html[data-theme] a:not(.btn):not(.discord):hover {
+  filter: brightness(.88);
+}
+
+/* The hero is especially prominent: never let its first line fade. */
+html[data-theme="christmas"] .hero h1,
+html[data-theme="default"] .hero h1 {
+  color: #263b30 !important;
+  opacity: 1 !important;
+}
+html[data-theme="night"] .hero h1 {
+  color: #f5f2ff !important;
+  opacity: 1 !important;
+}
+html[data-theme="christmas"] .hero h1 span { color: #b52e32 !important; }
+html[data-theme="default"] .hero h1 span { color: #438b43 !important; }
+html[data-theme="night"] .hero h1 span { color: #b99aff !important; }
+html[data-theme="christmas"] .hero-copy,
+html[data-theme="christmas"] .hero-signoff { color: #59675b !important; }
+
+/* Readable copy inside all content cards and FAQ rows. */
+html[data-theme] .build-card,
+html[data-theme] .notes-card,
+html[data-theme] .faq-card,
+html[data-theme] .tool,
+html[data-theme] .creator-card,
+html[data-theme] .creator-video,
+html[data-theme] .review-card,
+html[data-theme] .reviews-more-info,
+html[data-theme] .farm-profit-section,
+html[data-theme] .profit-result-card {
+  color: var(--card-text);
+}
+html[data-theme] .build-card h3,
+html[data-theme] .notes-card h3,
+html[data-theme] .faq-card h3,
+html[data-theme] .tool h3,
+html[data-theme] .creator-card h3,
+html[data-theme] .creator-video h3,
+html[data-theme] .review-person,
+html[data-theme] .profit-result-card strong {
+  color: var(--heading-text) !important;
+  opacity: 1 !important;
+}
+html[data-theme] .build-card p,
+html[data-theme] .notes-card p,
+html[data-theme] .faq-card p,
+html[data-theme] .tool > p,
+html[data-theme] .tool label,
+html[data-theme] .creator-card p,
+html[data-theme] .review-card blockquote,
+html[data-theme] .reviews-more-info p,
+html[data-theme] .profit-result-card small,
+html[data-theme] .profit-result-card span {
+  color: var(--card-muted) !important;
+  opacity: 1 !important;
+}
+html[data-theme] .faq-card summary {
+  color: var(--heading-text) !important;
+  opacity: 1 !important;
+}
+html[data-theme] .faq-card summary::after {
+  color: var(--accent-text) !important;
+}
+html[data-theme] .rate-table span,
+html[data-theme] .rate-table b,
+html[data-theme] .rate-highlight span,
+html[data-theme] .rate-highlight strong {
+  color: var(--card-text);
+  opacity: 1 !important;
+}
+html[data-theme] .rate-table span,
+html[data-theme] .rate-highlight span { color: var(--card-muted) !important; }
+html[data-theme] .rate-table b,
+html[data-theme] .rate-highlight strong { color: var(--heading-text) !important; }
+
+/* Christmas: warm parchment surface with deep evergreen/red text. */
+html[data-theme="christmas"] .build-card,
+html[data-theme="christmas"] .notes-card,
+html[data-theme="christmas"] .faq-card,
+html[data-theme="christmas"] .creator-card,
+html[data-theme="christmas"] .creator-video,
+html[data-theme="christmas"] .review-card,
+html[data-theme="christmas"] .reviews-more-info {
+  background: #fffaf0 !important;
+  border-color: #dfcbb5 !important;
+  color: #26372d !important;
+}
+html[data-theme="christmas"] .build-card h3,
+html[data-theme="christmas"] .notes-card h3,
+html[data-theme="christmas"] .faq-card h3,
+html[data-theme="christmas"] .faq-card summary,
+html[data-theme="christmas"] .creator-card h3,
+html[data-theme="christmas"] .creator-video h3,
+html[data-theme="christmas"] .review-person {
+  color: #183d2b !important;
+}
+html[data-theme="christmas"] .build-card p,
+html[data-theme="christmas"] .notes-card p,
+html[data-theme="christmas"] .faq-card p,
+html[data-theme="christmas"] .creator-card p,
+html[data-theme="christmas"] .review-card blockquote {
+  color: #536356 !important;
+}
+html[data-theme="christmas"] .faq-card summary::after,
+html[data-theme="christmas"] .review-build { color: #a72f31 !important; }
+
+/* Night: keep the dark surfaces, but make every line of copy light enough. */
+html[data-theme="night"] .build-card,
+html[data-theme="night"] .notes-card,
+html[data-theme="night"] .faq-card,
+html[data-theme="night"] .creator-card,
+html[data-theme="night"] .creator-video,
+html[data-theme="night"] .review-card,
+html[data-theme="night"] .reviews-more-info {
+  color: #edf0ff !important;
+}
+html[data-theme="night"] .build-card h3,
+html[data-theme="night"] .notes-card h3,
+html[data-theme="night"] .faq-card h3,
+html[data-theme="night"] .faq-card summary,
+html[data-theme="night"] .creator-card h3,
+html[data-theme="night"] .creator-video h3,
+html[data-theme="night"] .review-person {
+  color: #f5f2ff !important;
+}
+html[data-theme="night"] .build-card p,
+html[data-theme="night"] .notes-card p,
+html[data-theme="night"] .faq-card p,
+html[data-theme="night"] .creator-card p,
+html[data-theme="night"] .review-card blockquote {
+  color: #c3cce0 !important;
+}
+html[data-theme="night"] .faq-card summary::after,
+html[data-theme="night"] .review-build { color: #c7a8ff !important; }
+
+/* Keep form controls legible regardless of inherited text styles. */
+html[data-theme] input,
+html[data-theme] select,
+html[data-theme] textarea {
+  opacity: 1;
+}
+html[data-theme="christmas"] input,
+html[data-theme="christmas"] select,
+html[data-theme="christmas"] textarea {
+  color: #26372d !important;
+  background-color: #fffdf8 !important;
+  border-color: #cbbda9 !important;
+}
+html[data-theme="default"] input,
+html[data-theme="default"] select,
+html[data-theme="default"] textarea {
+  color: #263b30 !important;
+  background-color: #fbfff8 !important;
+}
+html[data-theme="night"] input,
+html[data-theme="night"] select,
+html[data-theme="night"] textarea {
+  color: #f5f2ff !important;
+  background-color: #0d1425 !important;
+  border-color: #465477 !important;
+}
+html[data-theme] input::placeholder,
+html[data-theme] textarea::placeholder { color: var(--muted-text) !important; opacity: 1 !important; }
+
+/* Ensure hero secondary actions and small UI labels stay visible. */
+html[data-theme="christmas"] .underlink,
+html[data-theme="christmas"] .hero-signoff,
+html[data-theme="christmas"] .eyebrow { color: #59675b !important; }
+html[data-theme="default"] .underlink,
+html[data-theme="default"] .hero-signoff,
+html[data-theme="default"] .eyebrow { color: #526b5a !important; }
+html[data-theme="night"] .underlink,
+html[data-theme="night"] .hero-signoff,
+html[data-theme="night"] .eyebrow { color: #c3cce0 !important; }
