@@ -18,7 +18,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 
 <style>
@@ -508,7 +508,7 @@ html[data-theme="christmas"] .review-card {
 <body>
 
 <div class="topline">
- <span>✦</span> WENSSTT WINTER WORKSHOP
+ <span>✦</span> WENSSTT BUILDER WORKSHOP
  <span class="topline-mid">DONUTSMP COMMUNITY</span>
  <a href="#community">COME SAY HI ↗</a>
 </div>
@@ -597,7 +597,7 @@ html[data-theme="christmas"] .review-card {
  <div class="section-top">
   <div>
    <div class="eyebrow green">01 — THE BUILD SHELF</div>
-   <h2>Stuff we've<br><em>been cooking.</em></h2>
+   <h2>Our<br><em>farms.</em></h2>
   </div>
   <p>
    Real Wensstt farm designs, production figures and downloadable
@@ -742,13 +742,13 @@ html[data-theme="christmas"] .review-card {
  <div class="section tools-inner">
   <div class="section-top">
    <div>
-    <div class="eyebrow">02 — THE TOOLBOX</div>
-    <h2>Less guessing.<br><em>More grinding.</em></h2>
+    <div class="eyebrow">03 — SPAWNER CALCULATOR</div>
+    <h2>Spawner<br><em>calculator.</em></h2>
    </div>
-   <p>Quick calculators for planning your next move. Use your own numbers — server prices and farm output can change.</p>
+   <p>Estimate your spawner output and revenue. Adjust the numbers to match your server, then use the graph to see how output scales as you add spawners.</p>
   </div>
 
-  <div class="tool-grid">
+  <div class="tool-grid spawner-tool-grid">
    <article class="tool">
     <div class="tool-head"><span>TOOL 01 / SPAWNER MATH</span><span>✳</span></div>
     <h3>What could it make?</h3>
@@ -764,22 +764,27 @@ html[data-theme="christmas"] .review-card {
      <strong id="dailyRevenue">$245,760</strong>
      <span id="hourlyRevenue">$30,720 / hour</span>
     </div>
-    <small class="disclaimer">Example calculation only — not live server data.</small>
+    <small class="disclaimer">Revenue estimate only — actual output depends on server mechanics.</small>
    </article>
-
-   <article class="tool tool-red">
-    <div class="tool-head"><span>TOOL 02 / BALANCE CHECK</span><span>✦</span></div>
-    <h3>Can I afford it?</h3>
-    <p>Check the leftover balance after your next big purchase.</p>
-    <label class="wide">CURRENT BALANCE<input id="balance" type="number" value="250000000" min="0"></label>
-    <label class="wide">BUILD / PURCHASE COST<input id="buildCost" type="number" value="85000000" min="0"></label>
-    <div class="result">
-     <small>WHAT YOU'LL HAVE LEFT</small>
-     <strong id="remainingBalance">$165,000,000</strong>
-     <span id="budgetNote">You keep 66% of your balance.</span>
+    <div class="spawner-graph-card">
+     <div class="spawner-graph-heading">
+      <div><span class="graph-kicker">SPAWNER OUTPUT GRAPH</span><h3>Bones a minute from one pile</h3><p>A pile approaches 1,500 bones per minute as more spawners are added.</p></div>
+      <span class="graph-limit">LIMIT · 1,500 / MIN</span>
+     </div>
+     <div class="spawner-graph-wrap">
+      <svg class="spawner-graph" viewBox="0 0 900 390" role="img" aria-label="Graph of bones per minute rising toward a limit of 1,500 as spawners increase">
+       <defs><linearGradient id="spawnerArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#8965ed" stop-opacity=".24"/><stop offset="100%" stop-color="#8965ed" stop-opacity="0"/></linearGradient></defs>
+       <g class="graph-grid"><path d="M75 45H850 M75 135H850 M75 225H850 M75 315H850"/><path d="M75 45V315 M333 45V315 M592 45V315 M850 45V315"/></g>
+       <g class="graph-axis-labels"><text x="60" y="320" text-anchor="end">0</text><text x="60" y="230" text-anchor="end">500</text><text x="60" y="140" text-anchor="end">1,000</text><text x="60" y="50" text-anchor="end">1,500</text><text x="75" y="345" text-anchor="middle">0</text><text x="333" y="345" text-anchor="middle">1,000</text><text x="592" y="345" text-anchor="middle">2,000</text><text x="850" y="345" text-anchor="middle">3,000</text></g>
+       <path class="graph-area" d="M75 315 C145 185 220 110 333 100 S600 55 850 49 L850 315Z"/>
+       <path class="graph-line" d="M75 315 C145 185 220 110 333 100 S600 55 850 49"/>
+       <circle class="graph-point current" id="spawnerGraphPoint" cx="139.5" cy="238.5" r="9"/>
+       <text class="graph-annotation" id="spawnerGraphAnnotation" x="155" y="235">250 spawners · 425 bones/min</text>
+      </svg>
+     </div>
+     <div class="graph-foot"><span>SPAWNERS IN ONE PILE</span><span>REFERENCE CURVE · MAXIMUM 1,500 BONES / MIN</span></div>
     </div>
-    <small class="disclaimer">A planning helper, not an investment prediction.</small>
-   </article>
+
   </div>
  </div>
 </section>
@@ -810,19 +815,16 @@ html[data-theme="christmas"] .review-card {
 
 <section class="creator-section section" id="creator">
  <div class="creator-heading">
-  <div class="eyebrow green">04 — THE CREATOR</div>
-  <h2>Meet the builder.<br><em>Watch the builds.</em></h2>
-  <p>
-   Meet the creator behind Wensstt's Minecraft farms and explore
-   his videos, builds and DonutSMP projects.
-  </p>
+  <div class="eyebrow green">04 — THE CHANNEL</div>
+  <h2>Wensstt<br><em>YouTube channel.</em></h2>
+  <p>Farm builds, DonutSMP projects and redstone ideas from the Wensstt workshop. Watch the latest featured video or explore the channel.</p>
  </div>
 
  <div class="creator-grid">
   <article class="creator-card">
    <div class="creator-icon">▶</div>
-   <div class="creator-kicker">YOUTUBE CREATOR</div>
-   <h3>Wensstt107</h3>
+   <div class="creator-kicker">OFFICIAL YOUTUBE CHANNEL</div>
+   <h3>Wensstt</h3>
    <p>
     Minecraft farms, DonutSMP builds, redstone projects and more.
     Visit the channel to explore his videos.
@@ -838,10 +840,10 @@ html[data-theme="christmas"] .review-card {
    <a class="creator-video-frame" href="https://www.youtube.com/watch?v=_JTnjnd9Y1U"
       target="_blank" rel="noopener noreferrer">
     <img src="https://img.youtube.com/vi/_JTnjnd9Y1U/hqdefault.jpg"
-         alt="Featured Wensstt107 YouTube video thumbnail">
+         alt="Featured video thumbnail from the Wensstt YouTube channel">
     <span class="creator-play">▶</span>
    </a>
-   <h3>Watch Wensstt107 in action</h3>
+   <h3>Featured video from Wensstt</h3>
    <a class="creator-watch" href="https://www.youtube.com/watch?v=_JTnjnd9Y1U"
       target="_blank" rel="noopener noreferrer">
     WATCH VIDEO ON YOUTUBE ↗
@@ -854,8 +856,8 @@ html[data-theme="christmas"] .review-card {
 
 <section class="reviews-section section" id="reviews">
  <div class="reviews-heading">
-  <div class="eyebrow green">05 — CUSTOMER FEEDBACK</div>
-  <h2>What players<br><em>are saying.</em></h2>
+  <div class="eyebrow green">05 — PLAYER REVIEWS</div>
+  <h2>Real builds.<br><em>Real feedback.</em></h2>
   <p>Feedback from players who have used Wensstt builds and services.</p>
  </div>
 
@@ -901,7 +903,7 @@ html[data-theme="christmas"] .review-card {
     type="button" aria-expanded="false" aria-controls="reviewsMoreInfo">+</button>
   <div class="reviews-more-info" id="reviewsMoreInfo" hidden>
    <strong>More reviews coming soon!</strong>
-   <p>New customer reviews are added manually by the Wensstt team.</p>
+   
   </div>
  </div>
 </section>
@@ -928,7 +930,7 @@ html[data-theme="christmas"] .review-card {
   <span class="logo-icon">W</span>
   <span>WENSSTT<small>THE BUILDER WORKSHOP</small></span>
  </a>
- <span>UNOFFICIAL DONUTSMP COMMUNITY PROJECT</span>
+ <span>MADE BY ISOLATED</span>
  <a href="#home">BACK TO TOP ↑</a>
 </footer>
 
