@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 
@@ -826,58 +827,60 @@ html[data-theme="night"] .creator-card p {
 
 <section class="reviews-section section" id="reviews">
 
- <div class="reviews-heading">
-  <div class="eyebrow green">05 — CUSTOMER FEEDBACK</div>
-  <h2>What players<br><em>are saying.</em></h2>
-  <p>Feedback from players who have used Wensstt builds and services.</p>
- </div>
-
- <div class="reviews-grid">
-
-  <article class="review-card">
-   <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
-   <blockquote>
-    "they built the farm quick. the builders, staff and even the owner wensstt were so polite and respectful"
-   </blockquote>
-   <div class="review-build">Wensstt Mossy Cobblestone Farm</div>
-   <div class="review-person">Isolated</div>
-  </article>
-
-  <article class="review-card">
-   <div class="review-stars" aria-label="4 out of 5 stars">★★★★☆</div>
-   <blockquote>
-    "The farm worked without any issues. The builders are really professional in their job."
-   </blockquote>
-   <div class="review-build">Wensstt 100 Mod Moss farm</div>
-   <div class="review-person">Dr Coconut</div>
-  </article>
-
-  <article class="review-card">
-   <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
-   <blockquote>
-    "Wensstt and his team is very experienced and knowledgeable in making and designing farms, and many other bases. I learnt alot from them."
-   </blockquote>
-   <div class="review-build">Wensstt Snow loader</div>
-   <div class="review-person">Dylan</div>
-  </article>
-
- </div>
-
- <div class="reviews-more-wrap">
-  <button class="reviews-more-button"
-          id="reviewsMoreButton"
-          type="button"
-          aria-expanded="false"
-          aria-controls="reviewsMoreInfo"
-          aria-label="Show more reviews">
-   +
-  </button>
-
-  <div class="reviews-more-info" id="reviewsMoreInfo" hidden>
-   <strong>More reviews coming soon!</strong>
-   <p>New customer reviews are added manually by the Wensstt team.</p>
+  <div class="reviews-heading">
+    <div class="eyebrow green">05 — CUSTOMER FEEDBACK</div>
+    <h2>What players<br><em>are saying.</em></h2>
+    <p>Feedback from players who have used Wensstt builds and services.</p>
   </div>
- </div>
+
+  <div class="reviews-carousel" id="reviewsCarousel">
+
+    <button class="reviews-arrow reviews-prev" id="reviewsPrev"
+      type="button" aria-label="Previous reviews">‹</button>
+
+    <div class="reviews-window">
+      <div class="reviews-track" id="reviewsTrack">
+
+        <article class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <blockquote>"they built the farm quick. the builders, staff and even the owner wensstt were so polite and respectful"</blockquote>
+          <div class="review-build">◆ Wensstt Mossy Cobblestone Farm</div>
+          <div class="review-person">Isolated</div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-stars">★★★★☆</div>
+          <blockquote>"The farm worked without any issues. The builders are really professional in their job."</blockquote>
+          <div class="review-build">◆ Wensstt 100 Mod Moss farm</div>
+          <div class="review-person">Dr Coconut</div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <blockquote>"Wensstt and his team is very experienced and knowledgeable in making and designing farms, and many other bases. I learnt alot from them."</blockquote>
+          <div class="review-build">◆ Wensstt Snow loader</div>
+          <div class="review-person">Dylan</div>
+        </article>
+
+      </div>
+    </div>
+
+    <button class="reviews-arrow reviews-next" id="reviewsNext"
+      type="button" aria-label="Next reviews">›</button>
+
+  </div>
+
+  <div class="reviews-dots" id="reviewsDots" aria-label="Choose review"></div>
+
+  <div class="reviews-more-wrap">
+    <button class="reviews-more-button" id="reviewsMoreButton"
+      type="button" aria-expanded="false" aria-controls="reviewsMoreInfo">+</button>
+
+    <div class="reviews-more-info" id="reviewsMoreInfo" hidden>
+      <strong>More reviews coming soon!</strong>
+      <p>New customer reviews are added manually by the Wensstt team.</p>
+    </div>
+  </div>
 
 </section>
 
