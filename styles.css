@@ -1350,7 +1350,7 @@ button,input,select{font:inherit}
 .creator-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:#ffeded;color:#e33e4e;font-size:27px}
 .creator-video-frame{box-shadow:0 12px 30px rgba(0,0,0,.22)}
 .reviews-section{width:100%;max-width:100%;overflow:hidden;padding:clamp(65px,8vw,100px) 0}
-.reviews-heading{width:min(100% - 48px,1200px);max-width:1200px;margin:0 auto 36px;padding:0}
+.reviews-heading{width:min(100% - 30px,1360px);max-width:1360px;margin:0 auto 36px;padding:0 54px;box-sizing:border-box;text-align:left}
 .reviews-heading h2{overflow-wrap:anywhere}
 .reviews-carousel{width:min(100% - 30px,1360px);margin:0 auto;padding:0 54px;box-sizing:border-box}
 .reviews-window{width:100%;overflow:hidden}
