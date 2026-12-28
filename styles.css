@@ -2839,3 +2839,59 @@ html[data-theme="night"] .planner-goal-setup input { color:#f1f3fb; }
   .planner-farm-catalog { grid-template-columns:1fr; }
   .planner-catalog-panel { padding:17px; }
 }
+
+
+/* FINAL HIGH-CONTRAST FIX: SPAWNER GRAPH + FARM PLANNER CATALOGUE */
+html[data-theme="christmas"] .spawner-graph-card,
+html[data-theme="default"] .spawner-graph-card,
+html[data-theme="night"] .spawner-graph-card {
+  background:#fff !important;
+  color:#182238 !important;
+}
+html[data-theme="christmas"] .spawner-graph-card .graph-kicker,
+html[data-theme="default"] .spawner-graph-card .graph-kicker,
+html[data-theme="night"] .spawner-graph-card .graph-kicker,
+html[data-theme="christmas"] .spawner-graph-card .graph-foot,
+html[data-theme="default"] .spawner-graph-card .graph-foot,
+html[data-theme="night"] .spawner-graph-card .graph-foot { color:#526078 !important; }
+html[data-theme="christmas"] .spawner-graph-card h3,
+html[data-theme="default"] .spawner-graph-card h3,
+html[data-theme="night"] .spawner-graph-card h3 { color:#17233a !important; }
+html[data-theme="christmas"] .spawner-graph-card p,
+html[data-theme="default"] .spawner-graph-card p,
+html[data-theme="night"] .spawner-graph-card p { color:#526078 !important; }
+html[data-theme="christmas"] .planner-catalog-panel,
+html[data-theme="default"] .planner-catalog-panel,
+html[data-theme="night"] .planner-catalog-panel {
+  background:#fff !important;
+  color:#1d2939 !important;
+  border-color:#d6deea !important;
+}
+html[data-theme="christmas"] .planner-catalog-panel *,
+html[data-theme="default"] .planner-catalog-panel *,
+html[data-theme="night"] .planner-catalog-panel * { text-shadow:none !important; }
+html[data-theme="christmas"] .planner-catalog-panel .planner-kicker,
+html[data-theme="default"] .planner-catalog-panel .planner-kicker,
+html[data-theme="night"] .planner-catalog-panel .planner-kicker { color:#53647a !important; }
+html[data-theme="christmas"] .planner-catalog-panel h3,
+html[data-theme="default"] .planner-catalog-panel h3,
+html[data-theme="night"] .planner-catalog-panel h3 { color:#173d2b !important; }
+html[data-theme="christmas"] .planner-catalog-note,
+html[data-theme="default"] .planner-catalog-note,
+html[data-theme="night"] .planner-catalog-note { color:#59677a !important; }
+html[data-theme="christmas"] .planner-catalog-card,
+html[data-theme="default"] .planner-catalog-card,
+html[data-theme="night"] .planner-catalog-card {
+  background:#f4f7fb !important;
+  border-color:#d5deea !important;
+  color:#202d40 !important;
+}
+html[data-theme="christmas"] .planner-catalog-card strong,
+html[data-theme="default"] .planner-catalog-card strong,
+html[data-theme="night"] .planner-catalog-card strong { color:#1b2d43 !important; }
+html[data-theme="christmas"] .planner-catalog-card p,
+html[data-theme="default"] .planner-catalog-card p { color:#40536b !important; }
+html[data-theme="night"] .planner-catalog-card p { color:#40536b !important; }
+html[data-theme="christmas"] .planner-catalog-card small,
+html[data-theme="default"] .planner-catalog-card small,
+html[data-theme="night"] .planner-catalog-card small { color:#596b80 !important; }
