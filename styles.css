@@ -2720,3 +2720,40 @@ html[data-theme="default"] .planner-order-income strong { color: #26372d !import
 @media (prefers-reduced-motion: reduce) {
   .header { transition: none !important; }
 }
+
+
+/* GOAL-BASED FARM PLANNER */
+.planner-setup {
+  grid-template-columns: minmax(150px,1.15fr) minmax(150px,1.15fr) minmax(120px,.75fr) minmax(120px,.75fr) auto;
+}
+.planner-stats { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.planner-goal-step {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-top:12px;
+  padding:16px 18px;
+  border:1px solid #438b43;
+  border-radius:12px;
+  background:rgba(67,139,67,.10);
+  color:inherit;
+  font-size:13px;
+}
+.planner-goal-step strong { color:#287b45; }
+.planner-goal-line { stroke:#438b43; stroke-width:2; stroke-dasharray:5 5; }
+html[data-theme="night"] .planner-goal-step {
+  border-color:#9c7be8;
+  background:rgba(156,123,232,.13);
+}
+html[data-theme="night"] .planner-goal-step strong { color:#c5a4ff; }
+html[data-theme="night"] .planner-goal-line { stroke:#c5a4ff; }
+@media (max-width: 1050px) {
+  .planner-setup { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .planner-setup > button { grid-column:1 / -1; }
+}
+@media (max-width: 650px) {
+  .planner-setup { grid-template-columns:1fr; }
+  .planner-setup > button { grid-column:auto; }
+  .planner-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
