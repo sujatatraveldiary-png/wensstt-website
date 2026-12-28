@@ -3135,3 +3135,22 @@ html[data-theme="night"] .farm-planner .planner-reference-rate small {
   .farm-planner .planner-order li { grid-template-columns:20px 44px minmax(0,1fr); }
   .farm-planner .planner-order-income { grid-column:3; text-align:left; }
 }
+
+
+/* REVIEWS HEADING ALIGNMENT — override the older inline max-width */
+#reviews .reviews-heading {
+  width: min(100% - 30px, 1360px) !important;
+  max-width: 1360px !important;
+  margin: 0 auto 36px !important;
+  padding: 0 54px !important;
+  box-sizing: border-box !important;
+  text-align: left !important;
+}
+@media (max-width: 620px) {
+  #reviews .reviews-heading {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 42px !important;
+    margin-bottom: 28px !important;
+  }
+}
