@@ -428,12 +428,13 @@ function createScene() {
   );
 
   renderer = new THREE.WebGLRenderer({
-    antialias: true,
-    alpha: false
+    antialias: false,
+    alpha: false,
+    powerPreference: 'high-performance'
   });
 
   renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio || 1, 2)
+    Math.min(window.devicePixelRatio || 1, 1.5)
   );
 
   renderer.setSize(width, height);
@@ -759,7 +760,7 @@ function makeTextures(layers) {
 // MESH GENERATION
 // --------------------------------------------------
 
-function addQuadBucket(quads, kind, data) {
+async function addQuadBucket(quads, kind, data, requestId) {
   if (!quads.length) return;
 
   const buckets = new Map();
@@ -797,6 +798,7 @@ function addQuadBucket(quads, kind, data) {
     buckets.get(key).quads.push(q);
   }
 
+  let bucketIndex = 0;
   for (const bucket of buckets.values()) {
     const positions = [];
     const uvs = [];
@@ -900,6 +902,12 @@ function addQuadBucket(quads, kind, data) {
     mesh.userData.translucent = kind === 'translucent';
 
     model.add(mesh);
+
+    // Yield periodically so large farms do not monopolise the UI thread.
+    if (++bucketIndex % 2 === 0) {
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      if (requestId !== activeRequest) return;
+    }
   }
 }
 
@@ -907,7 +915,7 @@ function addQuadBucket(quads, kind, data) {
 // BUILD TEXTURED MODEL
 // --------------------------------------------------
 
-function buildTexturedModel(data) {
+async function buildTexturedModel(data, requestId) {
   currentData = data;
 
 model = new THREE.Group();
@@ -916,8 +924,10 @@ scene.add(model);
 
   makeTextures(data.textures);
 
-  addQuadBucket(data.opaque, 'opaque', data);
-  addQuadBucket(data.translucent, 'translucent', data);
+  await addQuadBucket(data.opaque, 'opaque', data, requestId);
+  if (requestId !== activeRequest) return;
+  await addQuadBucket(data.translucent, 'translucent', data, requestId);
+  if (requestId !== activeRequest) return;
 
   const maxDimension = Math.max(
     data.width,
@@ -1099,7 +1109,8 @@ async function openSchematic(file, name) {
     }
 
     createScene();
-    buildTexturedModel(data);
+    await buildTexturedModel(data, requestId);
+    if (requestId !== activeRequest) return;
 
     meta.textContent =
       `${file} · ${Number(data.blockCount).toLocaleString()} blocks · ${data.width} × ${data.height} × ${data.depth} · Minecraft textures`;
