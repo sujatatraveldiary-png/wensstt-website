@@ -17,7 +17,7 @@
   const parseMoney = value => {
     const raw = String(value ?? '').trim().toLowerCase().replace(/[, $]/g, '');
     if (!raw) return NaN;
-    const match = raw.match(/^([0-9]*\\.?[0-9]+)([kmbt]?)$/);
+    const match = raw.match(/^([0-9]*\.?[0-9]+)([kmbt]?)$/);
     if (!match) return NaN;
     const multiplier = { '': 1, k: 1e3, m: 1e6, b: 1e9, t: 1e12 }[match[2]];
     return Number(match[1]) * multiplier;
@@ -26,10 +26,10 @@
   const formatMoney = value => {
     if (!Number.isFinite(value)) return '—';
     const abs = Math.abs(value);
-    if (abs >= 1e12) return '$' + (value / 1e12).toFixed(2).replace(/\\.?0+$/, '') + 'T';
-    if (abs >= 1e9) return '$' + (value / 1e9).toFixed(2).replace(/\\.?0+$/, '') + 'B';
-    if (abs >= 1e6) return '$' + (value / 1e6).toFixed(2).replace(/\\.?0+$/, '') + 'M';
-    if (abs >= 1e3) return '$' + (value / 1e3).toFixed(2).replace(/\\.?0+$/, '') + 'K';
+    if (abs >= 1e12) return '$' + (value / 1e12).toFixed(2).replace(/\.?0+$/, '') + 'T';
+    if (abs >= 1e9) return '$' + (value / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
+    if (abs >= 1e6) return '$' + (value / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
+    if (abs >= 1e3) return '$' + (value / 1e3).toFixed(2).replace(/\.?0+$/, '') + 'K';
     return '$' + Math.round(value).toLocaleString('en-US');
   };
 
