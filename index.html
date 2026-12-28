@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 
@@ -227,6 +226,7 @@ html[data-theme="night"] .creator-card p {
   <a href="#tools">Tools</a>
   <a href="#about">About</a>
   <a href="#creator">Creator</a>
+  <a href="#reviews">Reviews</a>
   <a href="#community">Community</a>
  </nav>
 
@@ -547,7 +547,7 @@ html[data-theme="night"] .creator-card p {
 </section>
 
 <!-- ==========================================
-     NEW CREATOR SECTION
+     CREATOR SECTION
 ========================================== -->
 
 <section class="creator-section section" id="creator">
@@ -564,8 +564,6 @@ html[data-theme="night"] .creator-card p {
  </div>
 
  <div class="creator-grid">
-
-  <!-- YOUTUBE CHANNEL -->
 
   <article class="creator-card">
 
@@ -588,8 +586,6 @@ html[data-theme="night"] .creator-card p {
    </a>
 
   </article>
-
-  <!-- FEATURED VIDEO -->
 
   <article class="creator-video">
 
@@ -623,11 +619,72 @@ html[data-theme="night"] .creator-card p {
 
 </section>
 
+<!-- ==========================================
+     CUSTOMER REVIEWS
+========================================== -->
+
+<section class="reviews-section section" id="reviews">
+
+ <div class="reviews-heading">
+  <div class="eyebrow green">05 — CUSTOMER FEEDBACK</div>
+  <h2>What players<br><em>are saying.</em></h2>
+  <p>Feedback from players who have used Wensstt builds and services.</p>
+ </div>
+
+ <div class="reviews-grid">
+
+  <article class="review-card">
+   <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+   <blockquote>
+    "they built the farm quick. the builders, staff and even the owner wensstt were so polite and respectful"
+   </blockquote>
+   <div class="review-build">Wensstt Mossy Cobblestone Farm</div>
+   <div class="review-person">Isolated</div>
+  </article>
+
+  <article class="review-card">
+   <div class="review-stars" aria-label="4 out of 5 stars">★★★★☆</div>
+   <blockquote>
+    "The farm worked without any issues. The builders are really professional in their job."
+   </blockquote>
+   <div class="review-build">Wensstt 100 Mod Moss farm</div>
+   <div class="review-person">Dr Coconut</div>
+  </article>
+
+  <article class="review-card">
+   <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+   <blockquote>
+    "Wensstt and his team is very experienced and knowledgeable in making and designing farms, and many other bases. I learnt alot from them."
+   </blockquote>
+   <div class="review-build">Wensstt Snow loader</div>
+   <div class="review-person">Dylan</div>
+  </article>
+
+ </div>
+
+ <div class="reviews-more-wrap">
+  <button class="reviews-more-button"
+          id="reviewsMoreButton"
+          type="button"
+          aria-expanded="false"
+          aria-controls="reviewsMoreInfo"
+          aria-label="Show more reviews">
+   +
+  </button>
+
+  <div class="reviews-more-info" id="reviewsMoreInfo" hidden>
+   <strong>More reviews coming soon!</strong>
+   <p>New customer reviews are added manually by the Wensstt team.</p>
+  </div>
+ </div>
+
+</section>
+
 <section class="community" id="community">
 
  <div class="community-inner">
 
-  <div class="eyebrow">05 — PULL UP A CHAIR</div>
+  <div class="eyebrow">06 — PULL UP A CHAIR</div>
 
   <h2>Got a project?<br><span>Let's make it happen.</span></h2>
 
@@ -691,6 +748,28 @@ html[data-theme="night"] .creator-card p {
 <script src="app.js"></script>
 <script src="themes.js"></script>
 <script src="wensstt-ai.js"></script>
+
+<script>
+/* WENSSTT REVIEWS EXPAND BUTTON */
+(() => {
+  const button = document.getElementById('reviewsMoreButton');
+  const info = document.getElementById('reviewsMoreInfo');
+
+  if (!button || !info) return;
+
+  button.addEventListener('click', () => {
+    const isOpening = info.hidden;
+
+    info.hidden = !isOpening;
+    button.setAttribute('aria-expanded', String(isOpening));
+    button.setAttribute(
+      'aria-label',
+      isOpening ? 'Hide more reviews information' : 'Show more reviews'
+    );
+    button.textContent = isOpening ? '−' : '+';
+  });
+})();
+</script>
 
 </body>
 </html>
