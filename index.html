@@ -620,6 +620,32 @@ html[data-theme="christmas"] .review-card {
   <span id="resultCount">COMMUNITY BUILD SHELF</span>
   <span>10 BUILD ENTRIES · COMMUNITY-MADE SCHEMATICS ↗</span>
  </div>
+
+</section>
+
+<section class="custom-schematic section" id="custom-viewer">
+ <div class="custom-schematic-inner">
+  <div class="custom-schematic-copy">
+   <div class="eyebrow green">YOUR BUILD · YOUR WORLD</div>
+   <h2>Bring your own<br><em>schematic.</em></h2>
+   <p>Preview your own Minecraft creation in the Wensstt textured 3D viewer. Choose a Litematica file from your device and explore it with orbit, layers, exploded view and Free POV.</p>
+   <ul class="custom-schematic-features">
+    <li>Textured 3D preview</li>
+    <li>Orbit, zoom and layer controls</li>
+    <li>Exploded view and Free POV</li>
+    <li>Your file stays on your device</li>
+   </ul>
+  </div>
+  <div class="custom-upload-card" id="customSchematicDrop">
+   <div class="custom-upload-icon" aria-hidden="true">＋</div>
+   <h3>Open your schematic</h3>
+   <p class="custom-upload-hint">Drag and drop a <strong>.litematic</strong> file here, or browse your device.</p>
+   <input id="customSchematicInput" type="file" accept=".litematic,application/octet-stream" hidden>
+   <button class="btn green-btn custom-upload-button" id="customSchematicBrowse" type="button">CHOOSE LITEMATIC FILE ↗</button>
+   <div class="custom-upload-status" id="customSchematicStatus" role="status" aria-live="polite">Supports .litematic files · Maximum 100 MB</div>
+   <div class="custom-upload-privacy"><span>🔒</span> Files are processed locally in your browser. Nothing is uploaded to Wensstt.</div>
+  </div>
+ </div>
 </section>
 
 <section class="farm-notes section" id="farm-notes">
