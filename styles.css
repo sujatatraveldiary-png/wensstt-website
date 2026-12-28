@@ -2895,3 +2895,124 @@ html[data-theme="night"] .planner-catalog-card p { color:#40536b !important; }
 html[data-theme="christmas"] .planner-catalog-card small,
 html[data-theme="default"] .planner-catalog-card small,
 html[data-theme="night"] .planner-catalog-card small { color:#596b80 !important; }
+
+
+/* FARM PLANNER READABILITY — fixed contrast in every theme */
+.farm-planner,
+html[data-theme="christmas"] .farm-planner,
+html[data-theme="default"] .farm-planner,
+html[data-theme="night"] .farm-planner {
+  color:#172b22 !important;
+}
+.farm-planner .farm-planner-heading h2,
+.farm-planner .farm-planner-heading p,
+.farm-planner .farm-planner-heading .eyebrow,
+.farm-planner .planner-subhead,
+.farm-planner .planner-order-head,
+.farm-planner .planner-disclaimer {
+  color:#26372c !important;
+}
+.farm-planner .planner-goal-setup label {
+  color:#344b3a !important;
+}
+.farm-planner .planner-goal-setup input {
+  background:#ffffff !important;
+  color:#172b22 !important;
+  border:1px solid #aebdaf !important;
+  opacity:1 !important;
+  -webkit-text-fill-color:#172b22 !important;
+}
+.farm-planner .planner-goal-setup input::placeholder {
+  color:#68776c !important;
+  opacity:1 !important;
+}
+.farm-planner .planner-catalog-panel,
+.farm-planner .planner-results,
+.farm-planner .planner-chart-wrap {
+  background:#fffdf7 !important;
+  color:#172b22 !important;
+  border-color:#d8dfd4 !important;
+}
+.farm-planner .planner-catalog-panel *,
+.farm-planner .planner-results * {
+  text-shadow:none !important;
+}
+.farm-planner .planner-catalog-panel h3,
+.farm-planner .planner-catalog-card strong,
+.farm-planner .planner-order-head h3,
+.farm-planner .planner-chart-title {
+  color:#173d2b !important;
+}
+.farm-planner .planner-catalog-card {
+  background:#f0f5ed !important;
+  border:1px solid #d0ddcb !important;
+  color:#243b2b !important;
+}
+.farm-planner .planner-catalog-card p,
+.farm-planner .planner-catalog-card small,
+.farm-planner .planner-reference-rate,
+.farm-planner .planner-reference-rate span,
+.farm-planner .planner-reference-rate small,
+.farm-planner .planner-catalog-note {
+  color:#526457 !important;
+}
+.farm-planner .planner-summary {
+  display:block;
+  margin:0 0 18px;
+  padding:17px 20px;
+  border:1px solid #cbd9c8;
+  border-left:5px solid #438b43;
+  border-radius:12px;
+  background:#edf5e9 !important;
+  color:#203b29 !important;
+  font-size:14px;
+  line-height:1.65;
+  font-weight:700;
+}
+.farm-planner .planner-stats > div {
+  background:#edf2eb !important;
+  border:1px solid #d5dfd1 !important;
+  color:#203b29 !important;
+}
+.farm-planner .planner-stats small,
+.farm-planner .planner-order-income small,
+.farm-planner .planner-order-main small,
+.farm-planner .planner-order-head span {
+  color:#596b5d !important;
+}
+.farm-planner .planner-stats strong,
+.farm-planner .planner-order-main strong,
+.farm-planner .planner-order-income strong,
+.farm-planner .planner-goal-step,
+.farm-planner .planner-empty {
+  color:#173d2b !important;
+}
+.farm-planner .planner-roadmap-step,
+.farm-planner .planner-empty,
+.farm-planner .planner-goal-step {
+  background:#f5f8f2 !important;
+  border-color:#d4dfd0 !important;
+}
+.farm-planner #plannerChart text {
+  fill:#526457 !important;
+  font-family:Nunito,Arial,sans-serif;
+}
+.farm-planner #plannerChart .planner-gridline {
+  stroke:#d5dfd2 !important;
+}
+.farm-planner #plannerChart .planner-line {
+  stroke:#438b43 !important;
+}
+.farm-planner #plannerChart .planner-area {
+  fill:rgba(67,139,67,.13) !important;
+}
+.farm-planner #plannerChart .planner-dot {
+  fill:#438b43 !important;
+  stroke:#ffffff !important;
+}
+.farm-planner .planner-disclaimer {
+  color:#596b5d !important;
+}
+@media(max-width:650px) {
+  .farm-planner .planner-summary { font-size:13px; padding:14px; }
+}
