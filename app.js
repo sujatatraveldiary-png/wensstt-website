@@ -640,6 +640,21 @@ function spawner() {
 
   document.getElementById('dailyRevenue').textContent =
     money(hourly * h);
+
+  // Reference curve: one pile approaches 1,500 bones per minute.
+  const graphX = Math.min(3000, n);
+  const graphY = 1500 * (1 - Math.exp(-0.00142 * graphX));
+  const graphPoint = document.getElementById('spawnerGraphPoint');
+  const graphLabel = document.getElementById('spawnerGraphAnnotation');
+  if (graphPoint) {
+    graphPoint.setAttribute('cx', (75 + graphX / 3000 * 775).toFixed(1));
+    graphPoint.setAttribute('cy', (315 - graphY / 1500 * 270).toFixed(1));
+  }
+  if (graphLabel) {
+    graphLabel.setAttribute('x', Math.min(670, 90 + graphX / 3000 * 775).toFixed(1));
+    graphLabel.setAttribute('y', Math.max(65, 300 - graphY / 1500 * 270).toFixed(1));
+    graphLabel.textContent = n.toLocaleString() + ' spawners · ' + Math.round(graphY).toLocaleString() + ' bones/min';
+  }
 }
 
 ['spawnerCount', 'dropsPerHour', 'itemPrice', 'activeHours'].forEach(id => {
@@ -647,30 +662,6 @@ function spawner() {
 });
 
 spawner();
-
-// --------------------------------------------------
-// BUDGET CALCULATOR
-// --------------------------------------------------
-
-function budget() {
-  const balance = Math.max(0, +document.getElementById('balance').value || 0);
-  const cost = Math.max(0, +document.getElementById('buildCost').value || 0);
-  const remaining = balance - cost;
-
-  document.getElementById('remainingBalance').textContent =
-    money(remaining);
-
-  document.getElementById('budgetNote').textContent =
-    remaining < 0
-      ? 'You are ' + money(-remaining) + ' short for this purchase.'
-      : 'You keep ' + (balance ? Math.max(0, Math.round(remaining / balance * 100)) : 0) + '% of your balance.';
-}
-
-['balance', 'buildCost'].forEach(id => {
-  document.getElementById(id).addEventListener('input', budget);
-});
-
-budget();
 
 // --------------------------------------------------
 // MOBILE NAVIGATION
