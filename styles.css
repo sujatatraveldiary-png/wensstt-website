@@ -3016,3 +3016,122 @@ html[data-theme="night"] .farm-planner {
 @media(max-width:650px) {
   .farm-planner .planner-summary { font-size:13px; padding:14px; }
 }
+
+
+/* =====================================================
+   PLANNER FINAL LAYOUT + HIGH-CONTRAST TYPE FIX
+   Specific theme selectors intentionally override older rules.
+===================================================== */
+.farm-planner #plannerFarmCatalog {
+  display:block !important;
+  min-width:0;
+}
+.farm-planner .planner-catalog-grid {
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  width:100%;
+}
+.farm-planner .planner-reference-rates {
+  display:block !important;
+  width:100%;
+  margin-top:26px;
+  padding-top:22px;
+  border-top:1px solid #d7e0d3;
+}
+.farm-planner .planner-reference-rates h4 {
+  display:block;
+  margin:0 0 14px;
+  color:#173d2b !important;
+  font-size:17px;
+  line-height:1.4;
+  font-weight:900;
+}
+.farm-planner .planner-reference-rate-grid {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.farm-planner .planner-reference-rate {
+  display:flex !important;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:7px;
+  min-width:0;
+  padding:15px 16px;
+  border:1px solid #d5dfd1;
+  border-radius:12px;
+  background:#f5f8f2;
+  color:#344b3a !important;
+  line-height:1.55;
+}
+.farm-planner .planner-reference-rate strong {
+  display:block;
+  color:#173d2b !important;
+  font-size:13px;
+  line-height:1.45;
+}
+.farm-planner .planner-reference-rate span {
+  display:block;
+  color:#285b39 !important;
+  font-size:13px;
+  font-weight:800;
+  overflow-wrap:anywhere;
+}
+.farm-planner .planner-reference-rate small {
+  display:block;
+  color:#596b5d !important;
+  font-size:11px;
+  line-height:1.55;
+}
+html[data-theme="christmas"] .farm-planner .planner-order-main strong,
+html[data-theme="default"] .farm-planner .planner-order-main strong,
+html[data-theme="night"] .farm-planner .planner-order-main strong {
+  color:#173d2b !important;
+  opacity:1 !important;
+  -webkit-text-fill-color:#173d2b !important;
+}
+html[data-theme="christmas"] .farm-planner .planner-order-income strong,
+html[data-theme="default"] .farm-planner .planner-order-income strong,
+html[data-theme="night"] .farm-planner .planner-order-income strong {
+  color:#173d2b !important;
+  opacity:1 !important;
+  -webkit-text-fill-color:#173d2b !important;
+}
+html[data-theme="christmas"] .farm-planner .planner-order-main small,
+html[data-theme="default"] .farm-planner .planner-order-main small,
+html[data-theme="night"] .farm-planner .planner-order-main small,
+html[data-theme="christmas"] .farm-planner .planner-order-income small,
+html[data-theme="default"] .farm-planner .planner-order-income small,
+html[data-theme="night"] .farm-planner .planner-order-income small {
+  color:#526457 !important;
+  opacity:1 !important;
+}
+html[data-theme="christmas"] .farm-planner .planner-reference-rates h4,
+html[data-theme="default"] .farm-planner .planner-reference-rates h4,
+html[data-theme="night"] .farm-planner .planner-reference-rates h4,
+html[data-theme="christmas"] .farm-planner .planner-reference-rate strong,
+html[data-theme="default"] .farm-planner .planner-reference-rate strong,
+html[data-theme="night"] .farm-planner .planner-reference-rate strong {
+  color:#173d2b !important;
+}
+html[data-theme="christmas"] .farm-planner .planner-reference-rate span,
+html[data-theme="default"] .farm-planner .planner-reference-rate span,
+html[data-theme="night"] .farm-planner .planner-reference-rate span {
+  color:#285b39 !important;
+}
+html[data-theme="christmas"] .farm-planner .planner-reference-rate small,
+html[data-theme="default"] .farm-planner .planner-reference-rate small,
+html[data-theme="night"] .farm-planner .planner-reference-rate small {
+  color:#596b5d !important;
+}
+@media(max-width:900px) {
+  .farm-planner .planner-catalog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:650px) {
+  .farm-planner .planner-catalog-grid,
+  .farm-planner .planner-reference-rate-grid { grid-template-columns:1fr; }
+  .farm-planner .planner-reference-rates { margin-top:20px; padding-top:18px; }
+  .farm-planner .planner-order li { grid-template-columns:20px 44px minmax(0,1fr); }
+  .farm-planner .planner-order-income { grid-column:3; text-align:left; }
+}
