@@ -1,6 +1,12 @@
 
 <!doctype html>
 <html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183a2b">
+<title>Wensstt — The DonutSMP Workshop</title>
+<meta name="description" content="Wensstt — farms, builds, tools and a community of DonutSMP players.">
 
 <script type="importmap">
 {
@@ -10,221 +16,12 @@
 }
 </script>
 
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#183a2b">
-<title>Wensstt — The DonutSMP Workshop</title>
-<meta name="description" content="Wensstt — farms, builds, tools and a community of DonutSMP players.">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="styles.css">
 
-/* ==========================================
-   WENSSTT CUSTOMER REVIEWS
-========================================== */
-
-.reviews-section {
-  padding-top: 90px;
-  padding-bottom: 90px;
-}
-
-.reviews-heading {
-  max-width: 650px;
-  margin-bottom: 32px;
-}
-
-.reviews-heading h2 {
-  font-size: clamp(2.3rem, 5vw, 4rem);
-  line-height: 1.05;
-  margin: 15px 0;
-}
-
-.reviews-heading h2 em {
-  color: #438b43;
-  font-style: normal;
-}
-
-.reviews-heading p {
-  color: #788173;
-  line-height: 1.7;
-  font-size: 13px;
-}
-
-.reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.review-card {
-  padding: 25px;
-  border: 1px solid #dce2d8;
-  border-radius: 14px;
-  background: #fffdf7;
-  box-shadow: 0 8px 24px rgba(24,58,43,.05);
-  display: flex;
-  flex-direction: column;
-}
-
-.review-stars {
-  color: #e5a52b;
-  font-size: 20px;
-  letter-spacing: 3px;
-}
-
-.review-card blockquote {
-  margin: 18px 0;
-  padding: 0;
-  line-height: 1.75;
-  font-size: 14px;
-  flex: 1;
-}
-
-.review-build {
-  color: #438b43;
-  font: 11px "DM Mono", monospace;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  margin-bottom: 10px;
-}
-
-.review-person {
-  font-weight: 900;
-  font-size: 15px;
-}
-
-.reviews-more-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  margin-top: 30px;
-}
-
-.reviews-more-button {
-  width: 48px;
-  height: 48px;
-  border: 0;
-  border-radius: 50%;
-  background: #438b43;
-  color: white;
-  font-size: 30px;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: 0 4px 0 #245a35;
-  transition: transform .2s ease;
-}
-
-.reviews-more-button:hover {
-  transform: translateY(-2px);
-}
-
-.reviews-more-info {
-  max-width: 420px;
-  padding: 18px 22px;
-  border: 1px solid #cbd9c8;
-  border-radius: 12px;
-  text-align: center;
-  background: #fffdf7;
-}
-
-.reviews-more-info p {
-  margin: 7px 0 0;
-  color: #788173;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.reviews-more-info[hidden] {
-  display: none;
-}
-
-/* OVERWORLD THEME */
-
-html[data-theme="default"] .reviews-heading h2 {
-  color: #285d39;
-}
-
-html[data-theme="default"] .reviews-heading h2 em {
-  color: #438b43;
-}
-
-html[data-theme="default"] .reviews-heading p {
-  color: #647a69;
-}
-
-html[data-theme="default"] .review-card,
-html[data-theme="default"] .reviews-more-info {
-  background: #fafff7;
-  border: 2px solid #cadcc5;
-  color: #285d39;
-  box-shadow: 0 4px 0 #d4e1ce;
-}
-
-html[data-theme="default"] .review-build {
-  color: #438b43;
-}
-
-html[data-theme="default"] .reviews-more-info p {
-  color: #647a69;
-}
-
-/* NIGHT THEME */
-
-html[data-theme="night"] .reviews-heading h2 {
-  color: #f1f2ff;
-}
-
-html[data-theme="night"] .reviews-heading h2 em {
-  color: #b9a2ff;
-}
-
-html[data-theme="night"] .reviews-heading p {
-  color: #a5b1c8;
-}
-
-html[data-theme="night"] .review-card,
-html[data-theme="night"] .reviews-more-info {
-  background: #121a2c;
-  border-color: #394664;
-  color: #e7ebfa;
-}
-
-html[data-theme="night"] .review-build {
-  color: #b9a2ff;
-}
-
-html[data-theme="night"] .reviews-more-info p {
-  color: #a5b1c8;
-}
-
-html[data-theme="night"] .reviews-more-button {
-  background: #7652d5;
-  box-shadow: 0 4px 0 #49328d;
-}
-
-/* MOBILE */
-
-@media (max-width: 850px) {
-  .reviews-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 600px) {
-  .reviews-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .review-card {
-    padding: 22px;
-  }
-}
-  <style>
+<style>
 /* ==========================================
    WENSSTT CREATOR SECTION
 ========================================== */
@@ -342,8 +139,6 @@ html[data-theme="night"] .reviews-more-button {
   text-decoration: underline;
 }
 
-/* DEFAULT THEME */
-
 html[data-theme="default"] .creator-card,
 html[data-theme="default"] .creator-video {
   background: #fafff7;
@@ -366,8 +161,6 @@ html[data-theme="default"] .creator-card p {
   color: #647a69;
 }
 
-/* NIGHT THEME */
-
 html[data-theme="night"] .creator-card,
 html[data-theme="night"] .creator-video {
   background: #121a2c;
@@ -389,8 +182,6 @@ html[data-theme="night"] .creator-card p {
   color: #a5b1c8;
 }
 
-/* MOBILE */
-
 @media (max-width: 700px) {
   .creator-grid {
     grid-template-columns: 1fr;
@@ -401,8 +192,317 @@ html[data-theme="night"] .creator-card p {
     padding: 22px;
   }
 }
-</style>
 
+/* ==========================================
+   WENSSTT REVIEW CAROUSEL
+========================================== */
+
+.reviews-section {
+  padding: 90px 0;
+  overflow: hidden;
+}
+
+.reviews-heading {
+  max-width: 650px;
+  margin-bottom: 38px;
+}
+
+.reviews-heading h2 {
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  line-height: 1.05;
+  margin: 15px 0;
+}
+
+.reviews-heading h2 em {
+  color: #438b43;
+  font-style: normal;
+}
+
+.reviews-heading p {
+  color: #788173;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.reviews-carousel {
+  position: relative;
+  padding: 0 55px;
+}
+
+.reviews-window {
+  overflow: hidden;
+  width: 100%;
+}
+
+.reviews-track {
+  display: flex;
+  gap: 20px;
+  transition: transform .55s cubic-bezier(.22,.8,.25,1);
+  will-change: transform;
+}
+
+.review-card {
+  box-sizing: border-box;
+  flex: 0 0 calc((100% - 40px) / 3);
+  min-width: 0;
+  min-height: 330px;
+  padding: 27px;
+  border: 2px solid #cadcc5;
+  border-radius: 20px;
+  background: #fafff7;
+  color: #285d39;
+  box-shadow: 0 5px 0 #d4e1ce;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.review-card::after {
+  content: "✦";
+  position: absolute;
+  right: 18px;
+  bottom: 0;
+  font-size: 85px;
+  opacity: .05;
+  pointer-events: none;
+}
+
+.review-stars {
+  color: #e5a52b;
+  font-size: 27px;
+  letter-spacing: 3px;
+}
+
+.review-card blockquote {
+  margin: 22px 0;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  flex: 1;
+}
+
+.review-build {
+  display: inline-block;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 9px 13px;
+  margin-bottom: 20px;
+  border-radius: 30px;
+  background: rgba(67,139,67,.12);
+  color: #438b43;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+.review-person {
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.reviews-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #438b43;
+  background: #fffdf7;
+  color: #285d39;
+  font-size: 34px;
+  line-height: 1;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.reviews-arrow:hover {
+  background: #438b43;
+  color: white;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.reviews-prev { left: 0; }
+.reviews-next { right: 0; }
+
+.reviews-dots {
+  display: flex;
+  justify-content: center;
+  gap: 11px;
+  margin-top: 28px;
+}
+
+.reviews-dot {
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: #89958a;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.reviews-dot.active {
+  background: #438b43;
+  transform: scale(1.35);
+}
+
+.reviews-more-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 35px;
+}
+
+.reviews-more-button {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: #438b43;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.reviews-more-info {
+  max-width: 420px;
+  padding: 18px 22px;
+  border: 1px solid #cadcc5;
+  border-radius: 14px;
+  text-align: center;
+  background: #fafff7;
+  color: #285d39;
+}
+
+.reviews-more-info p {
+  color: #647a69;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.reviews-more-info[hidden] {
+  display: none;
+}
+
+/* OVERWORLD */
+
+html[data-theme="default"] .reviews-heading h2 {
+  color: #285d39;
+}
+
+html[data-theme="default"] .reviews-heading h2 em {
+  color: #438b43;
+}
+
+html[data-theme="default"] .reviews-heading p {
+  color: #647a69;
+}
+
+/* NIGHT */
+
+html[data-theme="night"] .reviews-heading h2 {
+  color: #f1f2ff;
+}
+
+html[data-theme="night"] .reviews-heading h2 em {
+  color: #b98aff;
+}
+
+html[data-theme="night"] .reviews-heading p {
+  color: #a5b1c8;
+}
+
+html[data-theme="night"] .review-card {
+  background: linear-gradient(145deg,#171b35,#101426);
+  border: 2px solid #9560e9;
+  color: #f1edff;
+  box-shadow: 0 0 18px rgba(139,80,255,.22), 0 5px 0 #35205f;
+}
+
+html[data-theme="night"] .review-build {
+  background: rgba(160,105,255,.17);
+  color: #d5adff;
+  border: 1px solid #6845a5;
+}
+
+html[data-theme="night"] .reviews-arrow {
+  background: #171b35;
+  border-color: #9560e9;
+  color: #e4c8ff;
+}
+
+html[data-theme="night"] .reviews-arrow:hover {
+  background: #8650d9;
+  color: white;
+}
+
+html[data-theme="night"] .reviews-dot {
+  background: #45345f;
+}
+
+html[data-theme="night"] .reviews-dot.active {
+  background: #bd83ff;
+}
+
+html[data-theme="night"] .reviews-more-button {
+  background: #8a4fe0;
+  box-shadow: 0 4px 0 #49328d;
+}
+
+html[data-theme="night"] .reviews-more-info {
+  background: #121a2c;
+  border-color: #6845a5;
+  color: #f1edff;
+}
+
+html[data-theme="night"] .reviews-more-info p {
+  color: #a5b1c8;
+}
+
+/* CHRISTMAS */
+
+html[data-theme="christmas"] .review-card {
+  border-color: #b64c4c;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .review-card {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+
+@media (max-width: 600px) {
+  .reviews-carousel {
+    padding: 0 35px;
+  }
+
+  .review-card {
+    flex-basis: 100%;
+    min-height: 300px;
+    padding: 23px;
+  }
+
+  .reviews-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-track {
+    transition: none;
+  }
+}
+</style>
 </head>
 
 <body>
@@ -414,7 +514,6 @@ html[data-theme="night"] .creator-card p {
 </div>
 
 <header class="header">
-
  <a class="logo" href="#home">
   <span class="logo-icon">W</span>
   <span>WENSSTT<small>THE BUILDER WORKSHOP</small></span>
@@ -444,28 +543,22 @@ html[data-theme="night"] .creator-card p {
  <a class="discord" href="https://discord.gg/wensstt" target="_blank" rel="noreferrer">
   DISCORD <b>↗</b>
  </a>
-
 </header>
 
 <main id="home">
 
 <section class="hero">
-
  <div class="hero-left">
   <div class="eyebrow"><i></i> YOUR DONUTSMP BUILDING CREW</div>
-
   <h1>Big builds.<br><span>Good vibes.</span></h1>
-
   <p class="hero-copy">
    Welcome to Wensstt — a workshop for farm makers, redstone nerds,
    ambitious builders and everyone who loves making things work.
   </p>
-
   <div class="hero-buttons">
    <a class="btn red" href="#builds">EXPLORE BUILDS <b>↘</b></a>
    <a class="underlink" href="#about">GET TO KNOW US →</a>
   </div>
-
   <div class="hero-signoff">
    <span>✳</span> BUILT BY THE COMMUNITY, FOR THE COMMUNITY
   </div>
@@ -476,7 +569,6 @@ html[data-theme="night"] .creator-card p {
    <img src="Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/wensstt-goomba-santa.webp"
    alt="Wensstt's Santa-costumed mascot surrounded by presents">
   </div>
-
   <div class="mascot-note">
    <span class="note-star">✦</span>
    <div>
@@ -484,14 +576,12 @@ html[data-theme="night"] .creator-card p {
     <small>HERE TO BUILD SOMETHING COOL.</small>
    </div>
   </div>
-
   <div class="sticker">HO<br>HO<br>BUILD!</div>
  </div>
 
  <div class="snow snow-one">✳</div>
  <div class="snow snow-two">✦</div>
  <div class="snow snow-three">✳</div>
-
 </section>
 
 <div class="ribbon">
@@ -504,13 +594,11 @@ html[data-theme="night"] .creator-card p {
 </div>
 
 <section class="builds section" id="builds">
-
  <div class="section-top">
   <div>
    <div class="eyebrow green">01 — THE BUILD SHELF</div>
    <h2>Stuff we've<br><em>been cooking.</em></h2>
   </div>
-
   <p>
    Real Wensstt farm designs, production figures and downloadable
    Litematica files. Pick a build, compare its versions and grab the schematic.
@@ -519,7 +607,6 @@ html[data-theme="night"] .creator-card p {
 
  <div class="build-controls">
   <input id="farmSearch" placeholder="Search farms, versions or production..." aria-label="Search builds">
-
   <div class="filters">
    <button class="active" data-filter="All">ALL BUILDS</button>
    <button data-filter="Resource Farms">RESOURCE FARMS</button>
@@ -529,22 +616,18 @@ html[data-theme="night"] .creator-card p {
  </div>
 
  <div class="build-grid" id="farmGrid"></div>
-
  <div class="shelf-foot">
   <span id="resultCount">COMMUNITY BUILD SHELF</span>
   <span>10 BUILD ENTRIES · COMMUNITY-MADE SCHEMATICS ↗</span>
  </div>
-
 </section>
 
 <section class="farm-notes section" id="farm-notes">
-
  <div class="section-top">
   <div>
    <div class="eyebrow green">02 — THE FIELD NOTES</div>
    <h2>Rates, recipes<br><em>& setup tips.</em></h2>
   </div>
-
   <p>
    Extra Wensstt farm statistics and operating notes, collected from the build team.
    Treat market values as supplied snapshots, not live server prices.
@@ -552,11 +635,9 @@ html[data-theme="night"] .creator-card p {
  </div>
 
  <div class="notes-grid">
-
   <article class="notes-card">
    <div class="notes-kicker">MARKET RATES / MODULAR BUILDS</div>
    <h3>Mossy Cobble & Moss</h3>
-
    <div class="rate-table">
     <div><span>Mossy Cobble · 20 Mod</span><b>$900m</b></div>
     <div><span>Mossy Cobble · 40 Mod</span><b>$1.8b</b></div>
@@ -566,7 +647,6 @@ html[data-theme="night"] .creator-card p {
     <div><span>Wensstt Moss · 40 Mod</span><b>$1.2b</b></div>
     <div><span>Wensstt Moss · 60 Mod</span><b>$1.8b</b></div>
    </div>
-
    <small class="disclaimer">
     Values shown exactly as supplied. Confirm whether these are purchase costs,
     revenue or another rate before making a transaction.
@@ -576,7 +656,6 @@ html[data-theme="night"] .creator-card p {
   <article class="notes-card">
    <div class="notes-kicker">BONEMEAL FARM RATES</div>
    <h3>Bonemeal factories</h3>
-
    <div class="rate-table">
     <div><span>Per Mod · hourly</span><b>$133k</b></div>
     <div><span>Per Mod · daily</span><b>$3.2m</b></div>
@@ -586,7 +665,6 @@ html[data-theme="night"] .creator-card p {
     <div><span>20 Mod output</span><b>4.55k bone blocks/hour</b></div>
     <div><span>20 Mod storage/output note</span><b>2.5+ bone-block shulkers/hour</b></div>
    </div>
-
    <small class="disclaimer">Bonemeal price basis supplied: $65 per bonemeal.</small>
   </article>
 
@@ -601,19 +679,16 @@ html[data-theme="night"] .creator-card p {
   <article class="notes-card">
    <div class="notes-kicker">BERRY FARM RATES</div>
    <h3>Per Mod estimates</h3>
-
    <div class="rate-table">
     <div><span>Output</span><b>833k berries/hour</b></div>
     <div><span>Revenue</span><b>$19.6m/hour</b></div>
     <div><span>Profit at $325 BB</span><b>$10m/hour</b></div>
    </div>
-
    <small class="disclaimer">
     Per-Mod rates supplied separately from the 6 Mod full-base figures.
     Check current market prices and operating conditions.
    </small>
   </article>
-
  </div>
 
  <div class="faq-heading">
@@ -622,7 +697,6 @@ html[data-theme="night"] .creator-card p {
  </div>
 
  <div class="faq-columns">
-
   <article class="faq-card">
    <h3>Wensstt BBC · all versions</h3>
    <details><summary>How should the crafters be configured?</summary><p>Leave the crafters facing into the water empty and set the other crafters to one slot.</p></details>
@@ -661,13 +735,11 @@ html[data-theme="night"] .creator-card p {
    <details><summary>How many foxes go in each chamber?</summary><p>Fill every chamber on top of the farm with four foxes.</p></details>
    <details><summary>Is storage included?</summary><p>No. Storage is not included in the module; storage is for full bases.</p></details>
   </article>
-
  </div>
 </section>
 
 <section class="tools" id="tools">
  <div class="section tools-inner">
-
   <div class="section-top">
    <div>
     <div class="eyebrow">02 — THE TOOLBOX</div>
@@ -677,25 +749,21 @@ html[data-theme="night"] .creator-card p {
   </div>
 
   <div class="tool-grid">
-
    <article class="tool">
     <div class="tool-head"><span>TOOL 01 / SPAWNER MATH</span><span>✳</span></div>
     <h3>What could it make?</h3>
     <p>Estimate your daily revenue from spawners.</p>
-
     <div class="fields">
      <label>SPAWNERS<input id="spawnerCount" type="number" value="8" min="0"></label>
      <label>DROPS / HOUR EACH<input id="dropsPerHour" type="number" value="320" min="0"></label>
      <label>PRICE PER DROP<input id="itemPrice" type="number" value="12" min="0" step=".01"></label>
      <label>ACTIVE HOURS<input id="activeHours" type="number" value="8" min="0" max="24"></label>
     </div>
-
     <div class="result">
      <small>ESTIMATED DAILY REVENUE</small>
      <strong id="dailyRevenue">$245,760</strong>
      <span id="hourlyRevenue">$30,720 / hour</span>
     </div>
-
     <small class="disclaimer">Example calculation only — not live server data.</small>
    </article>
 
@@ -703,62 +771,47 @@ html[data-theme="night"] .creator-card p {
     <div class="tool-head"><span>TOOL 02 / BALANCE CHECK</span><span>✦</span></div>
     <h3>Can I afford it?</h3>
     <p>Check the leftover balance after your next big purchase.</p>
-
     <label class="wide">CURRENT BALANCE<input id="balance" type="number" value="250000000" min="0"></label>
     <label class="wide">BUILD / PURCHASE COST<input id="buildCost" type="number" value="85000000" min="0"></label>
-
     <div class="result">
      <small>WHAT YOU'LL HAVE LEFT</small>
      <strong id="remainingBalance">$165,000,000</strong>
      <span id="budgetNote">You keep 66% of your balance.</span>
     </div>
-
     <small class="disclaimer">A planning helper, not an investment prediction.</small>
    </article>
-
   </div>
  </div>
 </section>
 
 <section class="about section" id="about">
-
  <div class="about-visual">
   <img src="Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/wensstt-elf-cutout.png"
   alt="Wensstt's mischievous Christmas elf mascot">
  </div>
-
  <div class="about-copy">
   <div class="eyebrow green">03 — WHO WE ARE</div>
   <h2>Not just farms.<br><em>It's the people.</em></h2>
-
   <p>
    Wensstt is a player-made corner of DonutSMP for sharing builds,
    figuring out redstone, learning from each other and making the grind more fun.
   </p>
-
   <p>
    Whether you're designing your own farm, starting your first project
    or just looking for a crew, there's room at the workshop table.
   </p>
-
   <a class="btn green-btn" href="https://discord.gg/wensstt" target="_blank" rel="noreferrer">
    MEET THE COMMUNITY ↗
   </a>
  </div>
-
 </section>
 
-<!-- ==========================================
-     CREATOR SECTION
-========================================== -->
+<!-- CREATOR -->
 
 <section class="creator-section section" id="creator">
-
  <div class="creator-heading">
   <div class="eyebrow green">04 — THE CREATOR</div>
-
   <h2>Meet the builder.<br><em>Watch the builds.</em></h2>
-
   <p>
    Meet the creator behind Wensstt's Minecraft farms and explore
    his videos, builds and DonutSMP projects.
@@ -766,168 +819,123 @@ html[data-theme="night"] .creator-card p {
  </div>
 
  <div class="creator-grid">
-
   <article class="creator-card">
-
    <div class="creator-icon">▶</div>
-
    <div class="creator-kicker">YOUTUBE CREATOR</div>
-
    <h3>Wensstt107</h3>
-
    <p>
     Minecraft farms, DonutSMP builds, redstone projects and more.
     Visit the channel to explore his videos.
    </p>
-
-   <a class="btn green-btn"
-      href="https://www.youtube.com/@Wensstt107"
-      target="_blank"
-      rel="noopener noreferrer">
+   <a class="btn green-btn" href="https://www.youtube.com/@Wensstt107"
+      target="_blank" rel="noopener noreferrer">
     VISIT YOUTUBE CHANNEL ↗
    </a>
-
   </article>
 
   <article class="creator-video">
-
    <div class="creator-kicker">FEATURED VIDEO</div>
-
-   <a class="creator-video-frame"
-      href="https://www.youtube.com/watch?v=_JTnjnd9Y1U"
-      target="_blank"
-      rel="noopener noreferrer">
-
-    <img
-     src="https://img.youtube.com/vi/_JTnjnd9Y1U/hqdefault.jpg"
-     alt="Featured Wensstt107 YouTube video thumbnail">
-
+   <a class="creator-video-frame" href="https://www.youtube.com/watch?v=_JTnjnd9Y1U"
+      target="_blank" rel="noopener noreferrer">
+    <img src="https://img.youtube.com/vi/_JTnjnd9Y1U/hqdefault.jpg"
+         alt="Featured Wensstt107 YouTube video thumbnail">
     <span class="creator-play">▶</span>
-
    </a>
-
    <h3>Watch Wensstt107 in action</h3>
-
-   <a class="creator-watch"
-      href="https://www.youtube.com/watch?v=_JTnjnd9Y1U"
-      target="_blank"
-      rel="noopener noreferrer">
+   <a class="creator-watch" href="https://www.youtube.com/watch?v=_JTnjnd9Y1U"
+      target="_blank" rel="noopener noreferrer">
     WATCH VIDEO ON YOUTUBE ↗
    </a>
-
   </article>
-
  </div>
-
 </section>
 
-<!-- ==========================================
-     CUSTOMER REVIEWS
-========================================== -->
+<!-- CUSTOMER REVIEWS -->
 
 <section class="reviews-section section" id="reviews">
+ <div class="reviews-heading">
+  <div class="eyebrow green">05 — CUSTOMER FEEDBACK</div>
+  <h2>What players<br><em>are saying.</em></h2>
+  <p>Feedback from players who have used Wensstt builds and services.</p>
+ </div>
 
-  <div class="reviews-heading">
-    <div class="eyebrow green">05 — CUSTOMER FEEDBACK</div>
-    <h2>What players<br><em>are saying.</em></h2>
-    <p>Feedback from players who have used Wensstt builds and services.</p>
+ <div class="reviews-carousel" id="reviewsCarousel">
+  <button class="reviews-arrow reviews-prev" id="reviewsPrev"
+    type="button" aria-label="Previous review">‹</button>
+
+  <div class="reviews-window">
+   <div class="reviews-track" id="reviewsTrack">
+
+    <article class="review-card">
+     <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+     <blockquote>"they built the farm quick. the builders, staff and even the owner wensstt were so polite and respectful"</blockquote>
+     <div class="review-build">◆ Wensstt Mossy Cobblestone Farm</div>
+     <div class="review-person">Isolated</div>
+    </article>
+
+    <article class="review-card">
+     <div class="review-stars" aria-label="4 out of 5 stars">★★★★☆</div>
+     <blockquote>"The farm worked without any issues. The builders are really professional in their job."</blockquote>
+     <div class="review-build">◆ Wensstt 100 Mod Moss farm</div>
+     <div class="review-person">Dr Coconut</div>
+    </article>
+
+    <article class="review-card">
+     <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+     <blockquote>"Wensstt and his team is very experienced and knowledgeable in making and designing farms, and many other bases. I learnt alot from them."</blockquote>
+     <div class="review-build">◆ Wensstt Snow loader</div>
+     <div class="review-person">Dylan</div>
+    </article>
+
+   </div>
   </div>
 
-  <div class="reviews-carousel" id="reviewsCarousel">
+  <button class="reviews-arrow reviews-next" id="reviewsNext"
+    type="button" aria-label="Next review">›</button>
+ </div>
 
-    <button class="reviews-arrow reviews-prev" id="reviewsPrev"
-      type="button" aria-label="Previous reviews">‹</button>
+ <div class="reviews-dots" id="reviewsDots" aria-label="Choose a review"></div>
 
-    <div class="reviews-window">
-      <div class="reviews-track" id="reviewsTrack">
-
-        <article class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <blockquote>"they built the farm quick. the builders, staff and even the owner wensstt were so polite and respectful"</blockquote>
-          <div class="review-build">◆ Wensstt Mossy Cobblestone Farm</div>
-          <div class="review-person">Isolated</div>
-        </article>
-
-        <article class="review-card">
-          <div class="review-stars">★★★★☆</div>
-          <blockquote>"The farm worked without any issues. The builders are really professional in their job."</blockquote>
-          <div class="review-build">◆ Wensstt 100 Mod Moss farm</div>
-          <div class="review-person">Dr Coconut</div>
-        </article>
-
-        <article class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <blockquote>"Wensstt and his team is very experienced and knowledgeable in making and designing farms, and many other bases. I learnt alot from them."</blockquote>
-          <div class="review-build">◆ Wensstt Snow loader</div>
-          <div class="review-person">Dylan</div>
-        </article>
-
-      </div>
-    </div>
-
-    <button class="reviews-arrow reviews-next" id="reviewsNext"
-      type="button" aria-label="Next reviews">›</button>
-
+ <div class="reviews-more-wrap">
+  <button class="reviews-more-button" id="reviewsMoreButton"
+    type="button" aria-expanded="false" aria-controls="reviewsMoreInfo">+</button>
+  <div class="reviews-more-info" id="reviewsMoreInfo" hidden>
+   <strong>More reviews coming soon!</strong>
+   <p>New customer reviews are added manually by the Wensstt team.</p>
   </div>
-
-  <div class="reviews-dots" id="reviewsDots" aria-label="Choose review"></div>
-
-  <div class="reviews-more-wrap">
-    <button class="reviews-more-button" id="reviewsMoreButton"
-      type="button" aria-expanded="false" aria-controls="reviewsMoreInfo">+</button>
-
-    <div class="reviews-more-info" id="reviewsMoreInfo" hidden>
-      <strong>More reviews coming soon!</strong>
-      <p>New customer reviews are added manually by the Wensstt team.</p>
-    </div>
-  </div>
-
+ </div>
 </section>
 
 <section class="community" id="community">
-
  <div class="community-inner">
-
   <div class="eyebrow">06 — PULL UP A CHAIR</div>
-
   <h2>Got a project?<br><span>Let's make it happen.</span></h2>
-
   <p>
    Share a build, ask for help, talk shop or find your next project
    with the Wensstt crew.
   </p>
-
   <a class="btn cream" href="https://discord.gg/wensstt" target="_blank" rel="noreferrer">
    JOIN WENSSTT DISCORD ↗
   </a>
-
   <div class="community-mascot">✦ W ✦</div>
-
  </div>
-
 </section>
 
 </main>
 
 <footer>
-
  <a class="logo footer-logo" href="#home">
   <span class="logo-icon">W</span>
   <span>WENSSTT<small>THE BUILDER WORKSHOP</small></span>
  </a>
-
  <span>UNOFFICIAL DONUTSMP COMMUNITY PROJECT</span>
-
  <a href="#home">BACK TO TOP ↑</a>
-
 </footer>
 
 <!-- SCHEMATIC VIEWER -->
 
 <dialog id="schematicViewer" class="schematic-viewer-dialog">
-
  <button class="close" id="closeViewer" aria-label="Close schematic viewer">×</button>
-
  <div class="viewer-header">
   <div>
    <div class="eyebrow green">WENSSTT SCHEMATIC LAB · TEXTURED 3D</div>
@@ -935,12 +943,10 @@ html[data-theme="night"] .creator-card p {
    <p id="viewerMeta">Loading Minecraft block models and textures…</p>
   </div>
  </div>
-
  <div class="viewer-stage">
   <div id="schematicCanvas" aria-label="Interactive Minecraft schematic preview"></div>
   <div id="viewerStatus" class="viewer-status">Preparing textured 3D preview…</div>
  </div>
-
 </dialog>
 
 <dialog id="farmDialog">
@@ -954,24 +960,172 @@ html[data-theme="night"] .creator-card p {
 <script src="wensstt-ai.js"></script>
 
 <script>
-/* WENSSTT REVIEWS EXPAND BUTTON */
+/* ==========================================
+   WENSSTT INFINITE REVIEW CAROUSEL
+========================================== */
+
 (() => {
-  const button = document.getElementById('reviewsMoreButton');
-  const info = document.getElementById('reviewsMoreInfo');
+  const track = document.getElementById('reviewsTrack');
+  const windowEl = document.querySelector('.reviews-window');
+  const carousel = document.getElementById('reviewsCarousel');
+  const prev = document.getElementById('reviewsPrev');
+  const next = document.getElementById('reviewsNext');
+  const dots = document.getElementById('reviewsDots');
 
-  if (!button || !info) return;
+  if (!track || !windowEl || !carousel || !prev || !next || !dots) return;
 
-  button.addEventListener('click', () => {
-    const isOpening = info.hidden;
+  const originalCards = [...track.children];
+  const count = originalCards.length;
 
-    info.hidden = !isOpening;
-    button.setAttribute('aria-expanded', String(isOpening));
-    button.setAttribute(
-      'aria-label',
-      isOpening ? 'Hide more reviews information' : 'Show more reviews'
-    );
-    button.textContent = isOpening ? '−' : '+';
+  if (!count) return;
+
+  let index = 1;
+  let timer = null;
+  let touchStartX = 0;
+  let resizeTimer = null;
+
+  const firstClone = originalCards[0].cloneNode(true);
+  const lastClone = originalCards[count - 1].cloneNode(true);
+
+  firstClone.setAttribute('aria-hidden', 'true');
+  lastClone.setAttribute('aria-hidden', 'true');
+
+  track.appendChild(firstClone);
+  track.insertBefore(lastClone, originalCards[0]);
+
+  function getCardStep() {
+    const card = track.children[0];
+    const gap = parseFloat(getComputedStyle(track).gap) || 0;
+    return card.getBoundingClientRect().width + gap;
+  }
+
+  function getActiveDot() {
+    return ((index - 1) % count + count) % count;
+  }
+
+  function updateDots() {
+    [...dots.children].forEach((dot, dotIndex) => {
+      const active = dotIndex === getActiveDot();
+      dot.classList.toggle('active', active);
+      dot.setAttribute('aria-current', active ? 'true' : 'false');
+    });
+  }
+
+  function render(animate = true) {
+    track.style.transition = animate
+      ? 'transform .55s cubic-bezier(.22,.8,.25,1)'
+      : 'none';
+
+    track.style.transform = `translateX(${-index * getCardStep()}px)`;
+    updateDots();
+  }
+
+  function move(direction) {
+    index += direction;
+    render(true);
+  }
+
+  function goTo(realIndex) {
+    index = realIndex + 1;
+    render(true);
+    restartAutoplay();
+  }
+
+  originalCards.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'reviews-dot';
+    dot.setAttribute('aria-label', `Show review ${i + 1}`);
+    dot.addEventListener('click', () => goTo(i));
+    dots.appendChild(dot);
   });
+
+  prev.addEventListener('click', () => {
+    move(-1);
+    restartAutoplay();
+  });
+
+  next.addEventListener('click', () => {
+    move(1);
+    restartAutoplay();
+  });
+
+  track.addEventListener('transitionend', event => {
+    if (event.propertyName !== 'transform') return;
+
+    if (index === count + 1) {
+      index = 1;
+      render(false);
+    } else if (index === 0) {
+      index = count;
+      render(false);
+    }
+  });
+
+  function stopAutoplay() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function startAutoplay() {
+    stopAutoplay();
+    timer = setInterval(() => move(1), 5000);
+  }
+
+  function restartAutoplay() {
+    startAutoplay();
+  }
+
+  carousel.addEventListener('mouseenter', stopAutoplay);
+  carousel.addEventListener('mouseleave', startAutoplay);
+  carousel.addEventListener('focusin', stopAutoplay);
+  carousel.addEventListener('focusout', event => {
+    if (!carousel.contains(event.relatedTarget)) startAutoplay();
+  });
+
+  windowEl.addEventListener('touchstart', event => {
+    touchStartX = event.touches[0].clientX;
+    stopAutoplay();
+  }, { passive: true });
+
+  windowEl.addEventListener('touchend', event => {
+    const difference = event.changedTouches[0].clientX - touchStartX;
+
+    if (Math.abs(difference) > 40) {
+      move(difference < 0 ? 1 : -1);
+    }
+
+    startAutoplay();
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => render(false), 120);
+  });
+
+  /* MORE REVIEWS BUTTON */
+
+  const moreButton = document.getElementById('reviewsMoreButton');
+  const moreInfo = document.getElementById('reviewsMoreInfo');
+
+  if (moreButton && moreInfo) {
+    moreButton.addEventListener('click', () => {
+      const opening = moreInfo.hidden;
+
+      moreInfo.hidden = !opening;
+      moreButton.setAttribute('aria-expanded', String(opening));
+      moreButton.setAttribute(
+        'aria-label',
+        opening ? 'Hide more reviews information' : 'Show more reviews'
+      );
+      moreButton.textContent = opening ? '−' : '+';
+    });
+  }
+
+  render(false);
+  startAutoplay();
 })();
 </script>
 
