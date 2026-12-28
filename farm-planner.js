@@ -61,7 +61,11 @@
   }
   function restore() {
     try {
-      const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+      const saved=JSON.parse(
+        localStorage.getItem(STORAGE_KEY) ||
+        localStorage.getItem('wensstt-farm-planner-v1') ||
+        'null'
+      );
       if(!saved)return;
       if(typeof saved.balance==='string')balanceInput.value=saved.balance;
       if(typeof saved.goal==='string')goalInput.value=saved.goal;
