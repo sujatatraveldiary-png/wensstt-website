@@ -37,11 +37,16 @@
   function save(){try{localStorage.setItem('wensstt-farm-planner-goal',JSON.stringify({balance:balanceInput.value,goal:goalInput.value}));}catch{}}
   function restore(){try{const d=JSON.parse(localStorage.getItem('wensstt-farm-planner-goal')||'null');if(d){if(d.balance)balanceInput.value=d.balance;if(d.goal)goalInput.value=d.goal;}}catch{}}
   function renderCatalogue(){
-    catalogEl.innerHTML='<div class="planner-catalog-grid">'+
+    catalogEl.innerHTML=
+      '<div class="planner-catalog-grid">'+
       catalogue.map(f=>'<article class="planner-catalog-card"><strong>'+safe(f.name)+'</strong><p>Buy price: '+money(f.price)+'</p><small>Net income: '+money(f.profitDay/24)+'/hour · '+money(f.profitDay)+'/day</small></article>').join('')+
-      '</div><div class="planner-reference-rates"><h4>Other supplied Wensstt rates</h4>'+
-      additional.map(f=>'<div class="planner-reference-rate"><strong>'+safe(f.name)+'</strong><span>'+safe(f.rate)+'</span><small>'+safe(f.note)+'</small></div>').join('')+
-      '</div>';
+      '</div>'+
+      '<section class="planner-reference-rates" aria-label="Other supplied Wensstt rates">'+
+        '<h4>Other supplied Wensstt rates</h4>'+
+        '<div class="planner-reference-rate-grid">'+
+        additional.map(f=>'<article class="planner-reference-rate"><strong>'+safe(f.name)+'</strong><span>'+safe(f.rate)+'</span><small>'+safe(f.note)+'</small></article>').join('')+
+        '</div>'+
+      '</section>';
   }
   function setStats(daily,time,count,projected){
     stats.innerHTML='<div><small>DAILY FARM INCOME</small><strong>'+money(daily)+'</strong></div><div><small>TIME TO YOUR GOAL</small><strong>'+time+'</strong></div><div><small>FARMS TO BUY</small><strong>'+count+'</strong></div><div><small>PROJECTED BALANCE</small><strong>'+money(projected)+'</strong></div>';
