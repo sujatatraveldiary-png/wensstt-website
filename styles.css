@@ -1376,3 +1376,16 @@ html[data-theme="christmas"] .creator-card,html[data-theme="christmas"] .creator
 html[data-theme="christmas"] .creator-card p{color:#e8d7c6}
 @media(max-width:850px){.creator-grid{grid-template-columns:1fr}.review-card{width:calc((100vw - 145px)/2)}}
 @media(max-width:620px){.section-top{display:block}.section-top>p{margin-top:18px}.spawner-graph-heading{display:block}.graph-limit{display:inline-block;margin-top:12px}.graph-annotation{font-size:10px}.reviews-heading{width:calc(100% - 40px)}.reviews-carousel{width:100%;padding:0 42px}.review-card{width:calc(100vw - 104px);min-height:300px;padding:22px}.reviews-arrow{width:34px;height:34px}.creator-card,.creator-video{padding:22px}.header nav{font-size:12px}}
+
+/* THEME-WIDE CONTRAST SAFETY NET */
+html[data-theme="night"] body{color:#e9edf8}
+html[data-theme="night"] h1,html[data-theme="night"] h2,html[data-theme="night"] h3,html[data-theme="night"] h4,html[data-theme="night"] .section-top h2{color:#f2f4ff}
+html[data-theme="night"] p,html[data-theme="night"] label,html[data-theme="night"] .section-top>p,html[data-theme="night"] .notes-card p,html[data-theme="night"] .faq-card p{color:#c0cbe0}
+html[data-theme="night"] .eyebrow,html[data-theme="night"] .tool-head,html[data-theme="night"] .notes-kicker{color:#c1a5ff}
+html[data-theme="default"] body{color:#263b30}
+html[data-theme="default"] h1,html[data-theme="default"] h2,html[data-theme="default"] h3,html[data-theme="default"] h4{color:#285d39}
+html[data-theme="default"] p,html[data-theme="default"] label,html[data-theme="default"] .section-top>p{color:#526b5a}
+html[data-theme="christmas"] body{color:#f7eee5}
+html[data-theme="christmas"] h1,html[data-theme="christmas"] h2,html[data-theme="christmas"] h3,html[data-theme="christmas"] h4{color:#fff3e5}
+html[data-theme="christmas"] p,html[data-theme="christmas"] label,html[data-theme="christmas"] .section-top>p{color:#e8d7c6}
+@media(max-width:850px){.review-card{width:calc((100vw - 158px)/2)}}
