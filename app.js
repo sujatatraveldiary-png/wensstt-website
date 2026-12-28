@@ -643,7 +643,7 @@ function spawner() {
 
   // Reference curve: one pile approaches 1,500 bones per minute.
   const graphX = Math.min(3000, n);
-  const graphY = 1500 * (1 - Math.exp(-0.00142 * graphX));
+  const graphY = 1500 * (1 - Math.exp(-0.00134 * graphX));
   const graphPoint = document.getElementById('spawnerGraphPoint');
   const graphLabel = document.getElementById('spawnerGraphAnnotation');
   if (graphPoint) {
