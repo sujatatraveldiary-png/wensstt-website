@@ -22,7 +22,208 @@
 
 <link rel="stylesheet" href="styles.css">
 
-<style>
+/* ==========================================
+   WENSSTT CUSTOMER REVIEWS
+========================================== */
+
+.reviews-section {
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+.reviews-heading {
+  max-width: 650px;
+  margin-bottom: 32px;
+}
+
+.reviews-heading h2 {
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  line-height: 1.05;
+  margin: 15px 0;
+}
+
+.reviews-heading h2 em {
+  color: #438b43;
+  font-style: normal;
+}
+
+.reviews-heading p {
+  color: #788173;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.review-card {
+  padding: 25px;
+  border: 1px solid #dce2d8;
+  border-radius: 14px;
+  background: #fffdf7;
+  box-shadow: 0 8px 24px rgba(24,58,43,.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.review-stars {
+  color: #e5a52b;
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+
+.review-card blockquote {
+  margin: 18px 0;
+  padding: 0;
+  line-height: 1.75;
+  font-size: 14px;
+  flex: 1;
+}
+
+.review-build {
+  color: #438b43;
+  font: 11px "DM Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 10px;
+}
+
+.review-person {
+  font-weight: 900;
+  font-size: 15px;
+}
+
+.reviews-more-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.reviews-more-button {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: #438b43;
+  color: white;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #245a35;
+  transition: transform .2s ease;
+}
+
+.reviews-more-button:hover {
+  transform: translateY(-2px);
+}
+
+.reviews-more-info {
+  max-width: 420px;
+  padding: 18px 22px;
+  border: 1px solid #cbd9c8;
+  border-radius: 12px;
+  text-align: center;
+  background: #fffdf7;
+}
+
+.reviews-more-info p {
+  margin: 7px 0 0;
+  color: #788173;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.reviews-more-info[hidden] {
+  display: none;
+}
+
+/* OVERWORLD THEME */
+
+html[data-theme="default"] .reviews-heading h2 {
+  color: #285d39;
+}
+
+html[data-theme="default"] .reviews-heading h2 em {
+  color: #438b43;
+}
+
+html[data-theme="default"] .reviews-heading p {
+  color: #647a69;
+}
+
+html[data-theme="default"] .review-card,
+html[data-theme="default"] .reviews-more-info {
+  background: #fafff7;
+  border: 2px solid #cadcc5;
+  color: #285d39;
+  box-shadow: 0 4px 0 #d4e1ce;
+}
+
+html[data-theme="default"] .review-build {
+  color: #438b43;
+}
+
+html[data-theme="default"] .reviews-more-info p {
+  color: #647a69;
+}
+
+/* NIGHT THEME */
+
+html[data-theme="night"] .reviews-heading h2 {
+  color: #f1f2ff;
+}
+
+html[data-theme="night"] .reviews-heading h2 em {
+  color: #b9a2ff;
+}
+
+html[data-theme="night"] .reviews-heading p {
+  color: #a5b1c8;
+}
+
+html[data-theme="night"] .review-card,
+html[data-theme="night"] .reviews-more-info {
+  background: #121a2c;
+  border-color: #394664;
+  color: #e7ebfa;
+}
+
+html[data-theme="night"] .review-build {
+  color: #b9a2ff;
+}
+
+html[data-theme="night"] .reviews-more-info p {
+  color: #a5b1c8;
+}
+
+html[data-theme="night"] .reviews-more-button {
+  background: #7652d5;
+  box-shadow: 0 4px 0 #49328d;
+}
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .review-card {
+    padding: 22px;
+  }
+}
+  <style>
 /* ==========================================
    WENSSTT CREATOR SECTION
 ========================================== */
