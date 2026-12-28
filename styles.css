@@ -1302,3 +1302,77 @@ html[data-theme="night"] .farm-dialog-image img {
   filter: none !important;
   opacity: 1 !important;
 }
+
+
+/* WENSSTT DESIGN REFRESH — TYPOGRAPHY, CONTRAST AND RESPONSIVE LAYOUT */
+:root{font-synthesis:none;text-rendering:optimizeLegibility}
+body{font-family:Manrope,Nunito,Arial,sans-serif;font-size:15px;line-height:1.65}
+button,input,select{font:inherit}
+.topline{font-size:10px;letter-spacing:.14em;font-weight:800;min-height:34px}
+.logo{gap:12px}.logo>span:last-child{font-weight:900;letter-spacing:.12em}.logo small{font-size:9px;letter-spacing:.13em;font-weight:700;margin-top:4px}
+.header nav{gap:clamp(12px,1.6vw,27px);font-size:13px;font-weight:800}
+.theme-picker>span{font-weight:800}.theme-picker select{font-size:12px;font-weight:800;min-height:42px}
+.discord{font-weight:900;letter-spacing:.08em}
+.hero h1{letter-spacing:-.065em;line-height:.98}.hero-copy{font-size:clamp(15px,1.2vw,18px);line-height:1.85;max-width:590px}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.17em}
+.section-top h2,.creator-heading h2,.reviews-heading h2{font-family:Manrope,Nunito,sans-serif;font-size:clamp(42px,5vw,68px);font-weight:800;line-height:1.04;letter-spacing:-.06em}
+.section-top>p,.creator-heading p,.reviews-heading p{font-size:15px;line-height:1.8}
+.build-controls input,.filters button,.tool input{font-family:Manrope,Nunito,sans-serif;font-size:14px}
+.build-card h3,.farm-dialog h2{letter-spacing:-.035em}
+.spawner-tool-grid{display:block;max-width:1180px;margin:0 auto}
+.spawner-tool-grid>.tool{width:100%;padding:clamp(22px,3vw,38px);border-radius:18px}
+.spawner-tool-grid .tool h3{font-size:clamp(24px,3vw,34px);letter-spacing:-.04em}
+.spawner-tool-grid .tool p{font-size:14px;line-height:1.7}
+.spawner-tool-grid .fields{gap:16px}
+.spawner-tool-grid .tool label{font-size:11px;font-weight:800;letter-spacing:.07em}
+.spawner-tool-grid .tool input{height:49px;font-size:16px;font-weight:700}
+.spawner-tool-grid .result{margin-top:24px;padding:22px}
+.spawner-tool-grid .result strong{font-size:clamp(28px,4vw,42px)}
+.spawner-graph-card{margin-top:24px;padding:clamp(18px,2.5vw,30px);border:1px solid #d9dfeb;border-radius:18px;background:#fff;color:#182238;box-shadow:0 12px 32px rgba(12,20,38,.08)}
+.spawner-graph-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.graph-kicker,.graph-foot{font:800 10px "DM Mono",monospace;letter-spacing:.13em;color:#68758c}
+.spawner-graph-heading h3{margin:7px 0 3px;font-size:clamp(20px,2vw,27px);color:#17233a;letter-spacing:-.04em}
+.spawner-graph-heading p{margin:0;color:#657187;font-size:14px}
+.graph-limit{color:#5534c7;font-weight:900;font-size:12px;white-space:nowrap;padding:8px 11px;background:#f0ebff;border-radius:99px}
+.spawner-graph-wrap{width:100%;overflow:hidden}
+.spawner-graph{display:block;width:100%;height:auto;margin-top:12px}
+.graph-grid path{stroke:#dce2ec;stroke-width:1;stroke-dasharray:5 7;fill:none}
+.graph-axis-labels text{fill:#6d788b;font:12px Manrope,sans-serif}
+.graph-area{fill:url(#spawnerArea)}.graph-line{fill:none;stroke:#6846e8;stroke-width:4;stroke-linecap:round}
+.graph-point.current{fill:#19a45b;stroke:#fff;stroke-width:4}
+.graph-annotation{fill:#26334b;font:800 12px Manrope,sans-serif}
+.graph-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #e6eaf1;padding-top:13px;margin-top:2px}
+.creator-section{padding-top:clamp(70px,8vw,110px);padding-bottom:clamp(70px,8vw,110px)}
+.creator-grid{grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr);gap:24px}
+.creator-card,.creator-video{border-radius:20px;padding:clamp(24px,3vw,38px);box-shadow:0 14px 35px rgba(0,0,0,.1)}
+.creator-card h3,.creator-video h3{font-size:clamp(23px,2.2vw,31px);font-weight:800;letter-spacing:-.04em}
+.creator-card p{font-size:14px;line-height:1.8}
+.creator-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:#ffeded;color:#e33e4e;font-size:27px}
+.creator-video-frame{box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.reviews-section{width:100%;max-width:100%;overflow:hidden;padding:clamp(65px,8vw,100px) 0}
+.reviews-heading{width:min(100% - 48px,1200px);max-width:1200px;margin:0 auto 36px;padding:0}
+.reviews-heading h2{overflow-wrap:anywhere}
+.reviews-carousel{width:min(100% - 30px,1360px);margin:0 auto;padding:0 54px;box-sizing:border-box}
+.reviews-window{width:100%;overflow:hidden}
+.reviews-track{display:flex;gap:20px;width:max-content;max-width:none;will-change:transform}
+.review-card{box-sizing:border-box;flex:0 0 auto;width:calc((min(100vw,1360px) - 178px)/3);min-width:0;min-height:330px;padding:clamp(20px,2vw,30px);border-radius:20px;overflow-wrap:anywhere;box-shadow:0 14px 35px rgba(0,0,0,.1)}
+.review-card blockquote{font-size:15px;line-height:1.8;margin:20px 0}
+.review-person{font-size:16px;font-weight:900}
+.reviews-arrow{width:42px;height:42px;display:grid;place-items:center}
+.reviews-more-wrap{margin-top:25px}
+.reviews-more-info p{display:none}
+footer{font-size:10px;letter-spacing:.1em;font-weight:800}
+html[data-theme="night"] .spawner-graph-card{background:#f7f8fc;color:#182238;border-color:#dce2ec}
+html[data-theme="night"] .spawner-graph-card h3{color:#17233a}
+html[data-theme="night"] .spawner-graph-card p{color:#657187}
+html[data-theme="night"] .creator-heading p,html[data-theme="night"] .creator-card p{color:#cbd4e8}
+html[data-theme="night"] .reviews-heading p{color:#cbd4e8}
+html[data-theme="night"] .reviews-more-info{color:#f1edff}
+html[data-theme="default"] .spawner-graph-card{background:#fbfff8;border-color:#cadcc5}
+html[data-theme="christmas"] .spawner-graph-card{background:#fffdf8;border-color:#d9c8b8}
+html[data-theme="christmas"] .creator-heading h2,html[data-theme="christmas"] .reviews-heading h2{color:#fff3e5}
+html[data-theme="christmas"] .creator-heading p,html[data-theme="christmas"] .reviews-heading p{color:#e8d7c6}
+html[data-theme="christmas"] .creator-card,html[data-theme="christmas"] .creator-video,html[data-theme="christmas"] .review-card{color:#fff3e5;background:#182d25;border-color:#9b4c4a}
+html[data-theme="christmas"] .creator-card p{color:#e8d7c6}
+@media(max-width:850px){.creator-grid{grid-template-columns:1fr}.review-card{width:calc((100vw - 145px)/2)}}
+@media(max-width:620px){.section-top{display:block}.section-top>p{margin-top:18px}.spawner-graph-heading{display:block}.graph-limit{display:inline-block;margin-top:12px}.graph-annotation{font-size:10px}.reviews-heading{width:calc(100% - 40px)}.reviews-carousel{width:100%;padding:0 42px}.review-card{width:calc(100vw - 104px);min-height:300px;padding:22px}.reviews-arrow{width:34px;height:34px}.creator-card,.creator-video{padding:22px}.header nav{font-size:12px}}
