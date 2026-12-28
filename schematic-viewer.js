@@ -1122,6 +1122,10 @@ async function openSchematic(file, name, localBytes = null) {
 
     clearStatus();
 
+    if (localBytes instanceof Uint8Array) {
+      setCustomUploadStatus(`Loaded ${file} successfully · ${Number(data.blockCount).toLocaleString()} blocks.`);
+    }
+
   } catch (error) {
     if (requestId !== activeRequest) return;
 
@@ -1133,6 +1137,10 @@ async function openSchematic(file, name, localBytes = null) {
 
     meta.textContent =
       'Textured model could not be loaded';
+
+    if (localBytes instanceof Uint8Array) {
+      setCustomUploadStatus(`Could not render ${file}: ${error.message}`, true);
+    }
   }
 }
 
