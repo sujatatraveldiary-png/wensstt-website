@@ -63,16 +63,16 @@
   }
   function plan(){
     const start=parseMoney(balanceInput.value),goal=parseMoney(goalInput.value);
-    if(!Number.isFinite(start)||start<0){summary.textContent='Enter a valid current balance, for example 75M.';return;}
-    if(!Number.isFinite(goal)||goal<=0){summary.textContent='Enter a valid goal balance, for example 1B or 10B.';return;}
+    if(!Number.isFinite(start)||start<0){if(summary)summary.textContent='Enter a valid current balance, for example 75M.';return;}
+    if(!Number.isFinite(goal)||goal<=0){if(summary)summary.textContent='Enter a valid goal balance, for example 1B or 10B.';return;}
     if(start>=goal){
-      summary.textContent='You have already reached your goal. Your current balance is '+money(start)+'.';
+      if(summary)summary.textContent='You have already reached your goal. Your current balance is '+money(start)+'.';
       setStats(0,'Already reached','0',start);order.innerHTML='<li class="planner-goal-step"><strong>★ GOAL REACHED</strong><span>'+money(goal)+'</span></li>';draw([{day:0,balance:start}],start,goal);save();return;
     }
     const eligible=catalogue.filter(f=>Number.isFinite(f.price)&&Number.isFinite(f.profitDay)&&f.price>0&&f.profitDay>0);
     const missing=catalogue.filter(f=>!Number.isFinite(f.price)||!Number.isFinite(f.profitDay));
     if(!eligible.length){
-      summary.textContent='Your goal is '+money(goal)+'. The Wensstt catalogue is loaded, but none of its entries currently has BOTH a confirmed purchase price and a confirmed net daily profit. I have not guessed missing values, so a trustworthy buying order cannot be calculated yet.';
+      if(summary)summary.textContent='Your goal is '+money(goal)+'. The Wensstt catalogue is loaded, but none of its entries currently has BOTH a confirmed purchase price and a confirmed net daily profit. I have not guessed missing values, so a trustworthy buying order cannot be calculated yet.';
       setStats(0,'Waiting for verified data','0',start);
       order.innerHTML='<li class="planner-empty">No farms can be recommended until their missing figures are confirmed. The catalogue above shows exactly what is known and what is missing.</li>';
       draw([{day:0,balance:start}],start,goal);save();return;
@@ -93,7 +93,7 @@
     if(cash>=goal){reached=true;goalDay=day;}
     else if(daily>0){goalDay=day+(goal-cash)/daily;reached=true;points.push({day:goalDay,balance:goal});}
     const projected=reached?goal:cash;
-    summary.textContent=reached?'Recommended route: buy '+bought.length+' farm'+(bought.length===1?'':'s')+' and reinvest their net daily profit. Estimated time to '+money(goal)+': '+(goalDay<1?(goalDay*24).toFixed(1)+' hours':goalDay.toFixed(1)+' days')+'.':'The verified catalogue farms cannot currently reach this goal with the available data.';
+    if(summary)summary.textContent=reached?'Recommended route: buy '+bought.length+' farm'+(bought.length===1?'':'s')+' and reinvest their net daily profit. Estimated time to '+money(goal)+': '+(goalDay<1?(goalDay*24).toFixed(1)+' hours':goalDay.toFixed(1)+' days')+'.':'The verified catalogue farms cannot currently reach this goal with the available data.';
     setStats(daily,reached?(goalDay<1?(goalDay*24).toFixed(1)+' hours':goalDay.toFixed(1)+' days'):'Not reached',String(bought.length),projected);
     order.innerHTML=bought.map((b,i)=>'<li class="planner-roadmap-step"><span class="planner-order-thumb">▥</span><div class="planner-order-main"><strong>'+ (i+1)+'. '+safe(b.f.name)+'</strong><small>'+(b.day<.005?'Buy now':'Save for '+(b.day<1?(b.day*24).toFixed(1)+' hours':b.day.toFixed(1)+' days'))+' · Cost '+money(b.f.price)+' · Balance after purchase '+money(b.cash)+'</small></div><div class="planner-order-income"><small>NEW DAILY INCOME</small><strong>'+money(b.daily)+'</strong></div></li>').join('');
     if(reached)order.innerHTML+='<li class="planner-goal-step"><strong>★ GOAL REACHED</strong><span>'+money(goal)+' · '+(goalDay<1?(goalDay*24).toFixed(1)+' hours':goalDay.toFixed(1)+' days')+'</span></li>';
