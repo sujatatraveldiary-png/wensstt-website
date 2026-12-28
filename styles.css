@@ -1873,3 +1873,196 @@ html[data-theme] .download-link,
 html[data-theme] .btn.red {
   color: #fff8ed !important;
 }
+
+
+/* ==========================================================
+   CUSTOM LOCAL SCHEMATIC VIEWER
+========================================================== */
+.custom-schematic {
+  padding: clamp(64px, 8vw, 112px) 5.5%;
+}
+.custom-schematic-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(360px, 1.1fr);
+  gap: clamp(32px, 6vw, 90px);
+  align-items: center;
+}
+.custom-schematic-copy h2 {
+  margin: 16px 0 20px;
+  font-size: clamp(2.6rem, 5.2vw, 5rem);
+  line-height: .98;
+  letter-spacing: -.055em;
+}
+.custom-schematic-copy h2 em {
+  font-style: normal;
+}
+.custom-schematic-copy > p {
+  max-width: 540px;
+  line-height: 1.8;
+  font-size: 16px;
+}
+.custom-schematic-features {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 26px 0 0;
+}
+.custom-schematic-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.custom-schematic-features li::before {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 900;
+  background: #2f8b59;
+  color: #fff;
+}
+.custom-upload-card {
+  position: relative;
+  min-width: 0;
+  padding: clamp(28px, 4vw, 48px);
+  border: 2px dashed var(--custom-upload-border, #8b9c8a);
+  border-radius: 24px;
+  text-align: center;
+  transition: border-color .2s ease, transform .2s ease, background .2s ease;
+}
+.custom-upload-card.is-dragging {
+  border-style: solid;
+  border-color: #8b65ed !important;
+  transform: translateY(-3px);
+}
+.custom-upload-icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 20px;
+  border-radius: 20px;
+  font-size: 42px;
+  line-height: 1;
+  font-weight: 400;
+}
+.custom-upload-card h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+}
+.custom-upload-hint {
+  margin: 0 auto 24px;
+  max-width: 420px;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.custom-upload-button {
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+}
+.custom-upload-status {
+  min-height: 22px;
+  margin-top: 18px;
+  font-size: 12px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.custom-upload-status.is-error {
+  color: #c33d42 !important;
+}
+.custom-upload-privacy {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Theme-specific foregrounds and surfaces: never rely on inherited colors. */
+html[data-theme="christmas"] .custom-schematic-copy h2 { color: #183d2b !important; }
+html[data-theme="christmas"] .custom-schematic-copy h2 em { color: #a72f31 !important; }
+html[data-theme="christmas"] .custom-schematic-copy > p,
+html[data-theme="christmas"] .custom-schematic-features li { color: #536356 !important; }
+html[data-theme="christmas"] .custom-upload-card {
+  background: #fffaf0 !important;
+  border-color: #bcae99 !important;
+  color: #26372d !important;
+}
+html[data-theme="christmas"] .custom-upload-card h3 { color: #183d2b !important; }
+html[data-theme="christmas"] .custom-upload-hint,
+html[data-theme="christmas"] .custom-upload-privacy,
+html[data-theme="christmas"] .custom-upload-status { color: #536356 !important; }
+html[data-theme="christmas"] .custom-upload-icon {
+  color: #a72f31 !important;
+  background: #f4e4d6 !important;
+}
+html[data-theme="default"] .custom-schematic-copy h2 { color: #214d31 !important; }
+html[data-theme="default"] .custom-schematic-copy h2 em { color: #287b45 !important; }
+html[data-theme="default"] .custom-schematic-copy > p,
+html[data-theme="default"] .custom-schematic-features li { color: #526b5a !important; }
+html[data-theme="default"] .custom-upload-card {
+  background: #fafff7 !important;
+  border-color: #9eb69b !important;
+  color: #263b30 !important;
+}
+html[data-theme="default"] .custom-upload-card h3 { color: #214d31 !important; }
+html[data-theme="default"] .custom-upload-hint,
+html[data-theme="default"] .custom-upload-privacy,
+html[data-theme="default"] .custom-upload-status { color: #526b5a !important; }
+html[data-theme="default"] .custom-upload-icon {
+  color: #287b45 !important;
+  background: #e5f1df !important;
+}
+html[data-theme="night"] .custom-schematic-copy h2 { color: #f5f2ff !important; }
+html[data-theme="night"] .custom-schematic-copy h2 em { color: #c2a5ff !important; }
+html[data-theme="night"] .custom-schematic-copy > p,
+html[data-theme="night"] .custom-schematic-features li { color: #c3cce0 !important; }
+html[data-theme="night"] .custom-upload-card {
+  background: #121a2c !important;
+  border-color: #59688c !important;
+  color: #edf0ff !important;
+}
+html[data-theme="night"] .custom-upload-card h3 { color: #f5f2ff !important; }
+html[data-theme="night"] .custom-upload-hint,
+html[data-theme="night"] .custom-upload-privacy,
+html[data-theme="night"] .custom-upload-status { color: #c3cce0 !important; }
+html[data-theme="night"] .custom-upload-icon {
+  color: #d0baff !important;
+  background: #292344 !important;
+}
+html[data-theme] .custom-upload-button { color: #fff !important; }
+
+@media (max-width: 850px) {
+  .custom-schematic-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+@media (max-width: 600px) {
+  .custom-schematic {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .custom-upload-card {
+    padding: 28px 18px;
+  }
+  .custom-upload-button {
+    width: 100%;
+    padding: 0 12px;
+  }
+}
