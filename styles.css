@@ -2757,3 +2757,85 @@ html[data-theme="night"] .planner-goal-line { stroke:#c5a4ff; }
   .planner-setup > button { grid-column:auto; }
   .planner-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+
+/* CLEAN GOAL-ONLY FARM PLANNER */
+.planner-goal-setup {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;
+  align-items:end;
+  gap:18px;
+}
+.planner-goal-setup label {
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  min-width:0;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+.planner-goal-setup input {
+  width:100%;
+  min-height:58px;
+  box-sizing:border-box;
+  padding:14px 17px;
+  border:1px solid var(--planner-border,#d9ded8);
+  border-radius:13px;
+  background:var(--planner-input,#f3f4f6);
+  color:var(--text,#18221b);
+  font:700 18px inherit;
+}
+.planner-goal-setup > button { min-height:58px; white-space:nowrap; }
+.planner-catalog-panel {
+  margin:24px 0;
+  padding:24px;
+  border:1px solid var(--planner-border,#d9ded8);
+  border-radius:18px;
+  background:var(--planner-panel,#fff);
+}
+.planner-catalog-note { color:var(--planner-muted,#68756c); font-size:12px; }
+.planner-farm-catalog {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:18px;
+}
+.planner-catalog-card {
+  min-width:0;
+  padding:16px;
+  border:1px solid var(--planner-border,#d9ded8);
+  border-radius:13px;
+  background:var(--planner-soft,#f3f4f6);
+}
+.planner-catalog-card-top {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+}
+.planner-catalog-card-top strong { font-size:13px; line-height:1.45; }
+.planner-catalog-card p { margin:12px 0 7px; font-size:12px; line-height:1.55; }
+.planner-catalog-card small { color:var(--planner-muted,#68756c); font-size:11px; line-height:1.5; }
+.planner-data-status {
+  flex:none;
+  padding:5px 7px;
+  border-radius:6px;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:.06em;
+}
+.planner-data-status.is-ready { color:#17683b; background:#d9f2df; }
+.planner-data-status.is-missing { color:#875a14; background:#f8ebcf; }
+html[data-theme="night"] .planner-data-status.is-ready { color:#a8f0c1; background:#173c30; }
+html[data-theme="night"] .planner-data-status.is-missing { color:#ffdb91; background:#49391c; }
+html[data-theme="night"] .planner-goal-setup input { color:#f1f3fb; }
+@media(max-width:900px) {
+  .planner-farm-catalog { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:650px) {
+  .planner-goal-setup { grid-template-columns:1fr; }
+  .planner-goal-setup > button { width:100%; }
+  .planner-farm-catalog { grid-template-columns:1fr; }
+  .planner-catalog-panel { padding:17px; }
+}
