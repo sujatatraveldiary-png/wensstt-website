@@ -1054,7 +1054,7 @@ controls.target.set(0, surfaceY, 0);
 // LOAD SCHEMATICS
 // --------------------------------------------------
 
-async function openSchematic(file, name) {
+async function openSchematic(file, name, localBytes = null) {
   const requestId = ++activeRequest;
 
   title.textContent = name || 'Wensstt schematic';
@@ -1071,19 +1071,24 @@ async function openSchematic(file, name) {
   showStatus('Loading schematic…');
 
   try {
-    const response = await fetch(
-      `Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/schematics/${encodeURIComponent(file)}`
-    );
+    let schematicBytes;
 
-    if (!response.ok) {
-      throw new Error(
-        `Schematic download failed (${response.status}).`
+    if (localBytes instanceof Uint8Array) {
+      // User-selected files are read in memory only; no upload request is made.
+      schematicBytes = localBytes;
+    } else {
+      const response = await fetch(
+        `Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/schematics/${encodeURIComponent(file)}`
       );
-    }
 
-    const schematicBytes = new Uint8Array(
-      await response.arrayBuffer()
-    );
+      if (!response.ok) {
+        throw new Error(
+          `Schematic download failed (${response.status}).`
+        );
+      }
+
+      schematicBytes = new Uint8Array(await response.arrayBuffer());
+    }
 
     if (requestId !== activeRequest) return;
 
@@ -1129,6 +1134,79 @@ async function openSchematic(file, name) {
     meta.textContent =
       'Textured model could not be loaded';
   }
+}
+
+
+const customInput = document.getElementById('customSchematicInput');
+const customBrowse = document.getElementById('customSchematicBrowse');
+const customDrop = document.getElementById('customSchematicDrop');
+const customStatus = document.getElementById('customSchematicStatus');
+const MAX_CUSTOM_SCHEMATIC_BYTES = 100 * 1024 * 1024;
+
+function setCustomUploadStatus(message, isError = false) {
+  if (!customStatus) return;
+  customStatus.textContent = message;
+  customStatus.classList.toggle('is-error', isError);
+}
+
+async function openCustomSchematic(file) {
+  if (!file) return;
+
+  if (!/\.litematic$/i.test(file.name)) {
+    setCustomUploadStatus('Unsupported format. Please choose a .litematic file.', true);
+    return;
+  }
+
+  if (file.size === 0) {
+    setCustomUploadStatus('That file is empty. Choose a valid Litematica file.', true);
+    return;
+  }
+
+  if (file.size > MAX_CUSTOM_SCHEMATIC_BYTES) {
+    setCustomUploadStatus('This file is larger than 100 MB. Choose a smaller schematic.', true);
+    return;
+  }
+
+  try {
+    setCustomUploadStatus(`Reading ${file.name} · ${(file.size / 1048576).toFixed(1)} MB…`);
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    setCustomUploadStatus('File ready. Opening the textured 3D viewer…');
+    openSchematic(file.name, 'Your custom schematic', bytes);
+  } catch (error) {
+    console.error('Custom schematic read failed:', error);
+    setCustomUploadStatus(`Could not read this file: ${error.message}`, true);
+  }
+}
+
+customBrowse?.addEventListener('click', () => customInput?.click());
+customInput?.addEventListener('change', event => {
+  const file = event.target.files?.[0];
+  openCustomSchematic(file);
+  event.target.value = '';
+});
+
+if (customDrop) {
+  ['dragenter', 'dragover'].forEach(type => {
+    customDrop.addEventListener(type, event => {
+      event.preventDefault();
+      event.stopPropagation();
+      customDrop.classList.add('is-dragging');
+    });
+  });
+
+  ['dragleave', 'dragend'].forEach(type => {
+    customDrop.addEventListener(type, event => {
+      event.preventDefault();
+      customDrop.classList.remove('is-dragging');
+    });
+  });
+
+  customDrop.addEventListener('drop', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    customDrop.classList.remove('is-dragging');
+    openCustomSchematic(event.dataTransfer?.files?.[0]);
+  });
 }
 
 // --------------------------------------------------
