@@ -822,68 +822,35 @@ html[data-theme="christmas"] .review-card {
  <div class="farm-planner-inner">
   <div class="farm-planner-heading">
    <div class="eyebrow green">WENSSTT TOOL · REINVESTMENT STRATEGY</div>
-   <h2>Plan your<br><em>farms.</em></h2>
-   <p>Set your current balance and your target balance. Wensstt Planner will work out which farms to buy, when you can afford each one, how your daily income grows, and when you can reach your goal.</p>
+   <h2>Turn your balance<br><em>into your next milestone.</em></h2>
+   <p>Set where you are and where you want to be. The planner builds a step-by-step farm buying route using the Wensstt farm catalogue.</p>
   </div>
-
-  <div class="planner-setup">
-   <label class="planner-balance-label">YOUR CURRENT BALANCE
-    <input id="plannerBalance" type="text" inputmode="decimal" value="75m" placeholder="e.g. 250M, 1.5B">
-   </label>
-   <label class="planner-goal-label">YOUR GOAL BALANCE
-    <input id="plannerGoal" type="text" inputmode="decimal" value="1b" placeholder="e.g. 5B, 10B">
-   </label>
-   <label class="planner-small-label">MAX PURCHASES
-    <select id="plannerMaxPurchases">
-     <option value="3">3 purchases</option>
-     <option value="4">4 purchases</option>
-     <option value="5">5 purchases</option>
-     <option value="6" selected>6 purchases</option>
-     <option value="8">8 purchases</option>
-     <option value="10">10 purchases</option>
-    </select>
-   </label>
-   <label class="planner-small-label">PLAN HORIZON
-    <select id="plannerHorizon">
-     <option value="7">7 days</option>
-     <option value="14">14 days</option>
-     <option value="30">30 days</option>
-     <option value="45" selected>45 days</option>
-     <option value="90">90 days</option>
-    </select>
-   </label>
-   <button class="btn green-btn" id="runFarmPlan" type="button">PLAN MY FARMS ↗</button>
+  <div class="planner-setup planner-goal-setup">
+   <label>YOUR CURRENT BALANCE<input id="plannerBalance" type="text" inputmode="decimal" value="75m" placeholder="e.g. 250M"></label>
+   <label>YOUR GOAL BALANCE<input id="plannerGoal" type="text" inputmode="decimal" value="1b" placeholder="e.g. 10B"></label>
+   <button class="btn green-btn" id="runFarmPlan" type="button">BUILD MY ROADMAP ↗</button>
   </div>
-
-  <div class="planner-workspace">
-   <section class="planner-catalog">
-    <div class="planner-subhead">
-     <div><span class="planner-kicker">YOUR FARM MARKET</span><h3>Available farms</h3></div>
-     <button type="button" class="planner-add" id="addPlannerFarm">＋ ADD FARM</button>
-    </div>
-    <p class="planner-help">Enter the purchase price and net profit per day for each farm. Use profit after running costs, not total sales revenue.</p>
-    <div class="planner-farm-list" id="plannerFarmList">
-     <div class="planner-farm-row">
-      <label>FARM NAME<input data-planner-name value="Wensstt Moss Farm" type="text"></label>
-      <label>BUY PRICE<input data-planner-cost value="" inputmode="decimal" placeholder="e.g. 600m"></label>
-      <label>NET PROFIT / DAY<input data-planner-income value="" inputmode="decimal" placeholder="e.g. 80m"></label>
-      <button type="button" class="planner-remove" aria-label="Remove farm">×</button>
-     </div>
-     <div class="planner-farm-row">
-      <label>FARM NAME<input data-planner-name value="Wensstt Berry Farm" type="text"></label>
-      <label>BUY PRICE<input data-planner-cost value="" inputmode="decimal" placeholder="e.g. 250m"></label>
-      <label>NET PROFIT / DAY<input data-planner-income value="" inputmode="decimal" placeholder="e.g. 35m"></label>
-      <button type="button" class="planner-remove" aria-label="Remove farm">×</button>
-     </div>
-     <div class="planner-farm-row">
-      <label>FARM NAME<input data-planner-name value="Wensstt Mossy Cobble" type="text"></label>
-      <label>BUY PRICE<input data-planner-cost value="" inputmode="decimal" placeholder="e.g. 1b"></label>
-      <label>NET PROFIT / DAY<input data-planner-income value="" inputmode="decimal" placeholder="e.g. 120m"></label>
-      <button type="button" class="planner-remove" aria-label="Remove farm">×</button>
-     </div>
-    </div>
-    <div class="planner-catalog-foot">Your farm list and settings are saved in this browser only.</div>
-   </section>
+  <div class="planner-catalog-panel">
+   <div class="planner-subhead"><div><span class="planner-kicker">BUILT-IN WENSSTT CATALOGUE</span><h3>Farms in the planner</h3></div><span class="planner-catalog-note">Reference figures · no manual farm entry</span></div>
+   <div id="plannerFarmCatalog" class="planner-farm-catalog"></div>
+  </div>
+  <div class="planner-results" aria-live="polite">
+   <div class="planner-result-intro" id="plannerSummary">Enter your current balance and goal, then build your roadmap.</div>
+   <div class="planner-stats" id="plannerStats">
+    <div><small>DAILY FARM INCOME</small><strong>—</strong></div>
+    <div><small>TIME TO YOUR GOAL</small><strong>—</strong></div>
+    <div><small>FARMS TO BUY</small><strong>—</strong></div>
+    <div><small>PROJECTED BALANCE</small><strong>—</strong></div>
+   </div>
+   <div class="planner-chart-wrap"><div class="planner-chart-title">Balance growth towards your goal</div>
+    <svg id="plannerChart" viewBox="0 0 720 250" role="img" aria-label="Projected balance growth chart"><text x="360" y="125" text-anchor="middle">Your roadmap chart will appear here.</text></svg>
+   </div>
+   <div class="planner-order-head"><h3>Your step-by-step game plan</h3><span>Purchase roadmap</span></div>
+   <ol class="planner-order" id="plannerOrder"></ol>
+  </div>
+  <p class="planner-disclaimer">Only verified purchase prices and net profits are used in calculations. Missing figures are clearly marked and excluded from recommendations. Revenue is not treated as profit. Server prices and farm performance can change.</p>
+ </div>
+</section>
 
    <section class="planner-results" aria-live="polite">
     <div class="planner-result-intro" id="plannerSummary">Enter your goal and farm prices with net daily profits, then select <strong>Plan my farms</strong>.</div>
