@@ -973,27 +973,24 @@ html[data-theme="christmas"] .review-card {
   const prev = document.getElementById('reviewsPrev');
   const next = document.getElementById('reviewsNext');
   const dots = document.getElementById('reviewsDots');
-
   if (!track || !windowEl || !carousel || !prev || !next || !dots) return;
 
   const originalCards = [...track.children];
   const count = originalCards.length;
-
   if (!count) return;
 
+  let visibleCount = 1;
   let index = 1;
   let timer = null;
   let touchStartX = 0;
   let resizeTimer = null;
+  let clonesReady = false;
 
-  const firstClone = originalCards[0].cloneNode(true);
-  const lastClone = originalCards[count - 1].cloneNode(true);
-
-  firstClone.setAttribute('aria-hidden', 'true');
-  lastClone.setAttribute('aria-hidden', 'true');
-
-  track.appendChild(firstClone);
-  track.insertBefore(lastClone, originalCards[0]);
+  function cardsVisible() {
+    if (window.innerWidth <= 600) return 1;
+    if (window.innerWidth <= 850) return Math.min(2, count);
+    return Math.min(3, count);
+  }
 
   function getCardStep() {
     const card = track.children[0];
@@ -1001,13 +998,13 @@ html[data-theme="christmas"] .review-card {
     return card.getBoundingClientRect().width + gap;
   }
 
-  function getActiveDot() {
-    return ((index - 1) % count + count) % count;
+  function activeDotIndex() {
+    return ((index - visibleCount) % count + count) % count;
   }
 
   function updateDots() {
-    [...dots.children].forEach((dot, dotIndex) => {
-      const active = dotIndex === getActiveDot();
+    [...dots.children].forEach((dot, i) => {
+      const active = i === activeDotIndex();
       dot.classList.toggle('active', active);
       dot.setAttribute('aria-current', active ? 'true' : 'false');
     });
@@ -1017,9 +1014,34 @@ html[data-theme="christmas"] .review-card {
     track.style.transition = animate
       ? 'transform .55s cubic-bezier(.22,.8,.25,1)'
       : 'none';
-
     track.style.transform = `translateX(${-index * getCardStep()}px)`;
     updateDots();
+  }
+
+  function rebuildClones() {
+    const oldIndex = activeDotIndex();
+    track.replaceChildren(...originalCards);
+    visibleCount = cardsVisible();
+
+    const before = document.createDocumentFragment();
+    for (let i = count - visibleCount; i < count; i++) {
+      const clone = originalCards[(i + count) % count].cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      before.appendChild(clone);
+    }
+    track.insertBefore(before, track.firstChild);
+
+    const after = document.createDocumentFragment();
+    for (let i = 0; i < visibleCount; i++) {
+      const clone = originalCards[i % count].cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      after.appendChild(clone);
+    }
+    track.appendChild(after);
+
+    index = visibleCount + oldIndex;
+    render(false);
+    clonesReady = true;
   }
 
   function move(direction) {
@@ -1028,7 +1050,7 @@ html[data-theme="christmas"] .review-card {
   }
 
   function goTo(realIndex) {
-    index = realIndex + 1;
+    index = visibleCount + realIndex;
     render(true);
     restartAutoplay();
   }
@@ -1042,43 +1064,28 @@ html[data-theme="christmas"] .review-card {
     dots.appendChild(dot);
   });
 
-  prev.addEventListener('click', () => {
-    move(-1);
-    restartAutoplay();
-  });
-
-  next.addEventListener('click', () => {
-    move(1);
-    restartAutoplay();
-  });
+  prev.addEventListener('click', () => { move(-1); restartAutoplay(); });
+  next.addEventListener('click', () => { move(1); restartAutoplay(); });
 
   track.addEventListener('transitionend', event => {
     if (event.propertyName !== 'transform') return;
-
-    if (index === count + 1) {
-      index = 1;
+    if (index >= count + visibleCount) {
+      index = visibleCount;
       render(false);
-    } else if (index === 0) {
-      index = count;
+    } else if (index < visibleCount) {
+      index = count + index;
       render(false);
     }
   });
 
   function stopAutoplay() {
-    if (timer) {
-      clearInterval(timer);
-      timer = null;
-    }
+    if (timer) { clearInterval(timer); timer = null; }
   }
-
   function startAutoplay() {
     stopAutoplay();
     timer = setInterval(() => move(1), 5000);
   }
-
-  function restartAutoplay() {
-    startAutoplay();
-  }
+  function restartAutoplay() { startAutoplay(); }
 
   carousel.addEventListener('mouseenter', stopAutoplay);
   carousel.addEventListener('mouseleave', startAutoplay);
@@ -1091,42 +1098,30 @@ html[data-theme="christmas"] .review-card {
     touchStartX = event.touches[0].clientX;
     stopAutoplay();
   }, { passive: true });
-
   windowEl.addEventListener('touchend', event => {
     const difference = event.changedTouches[0].clientX - touchStartX;
-
-    if (Math.abs(difference) > 40) {
-      move(difference < 0 ? 1 : -1);
-    }
-
+    if (Math.abs(difference) > 40) move(difference < 0 ? 1 : -1);
     startAutoplay();
   }, { passive: true });
 
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => render(false), 120);
+    resizeTimer = setTimeout(rebuildClones, 140);
   });
-
-  /* MORE REVIEWS BUTTON */
 
   const moreButton = document.getElementById('reviewsMoreButton');
   const moreInfo = document.getElementById('reviewsMoreInfo');
-
   if (moreButton && moreInfo) {
     moreButton.addEventListener('click', () => {
       const opening = moreInfo.hidden;
-
       moreInfo.hidden = !opening;
       moreButton.setAttribute('aria-expanded', String(opening));
-      moreButton.setAttribute(
-        'aria-label',
-        opening ? 'Hide more reviews information' : 'Show more reviews'
-      );
+      moreButton.setAttribute('aria-label', opening ? 'Hide more reviews information' : 'Show more reviews');
       moreButton.textContent = opening ? '−' : '+';
     });
   }
 
-  render(false);
+  rebuildClones();
   startAutoplay();
 })();
 </script>
