@@ -1,201 +1,108 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const list = $('plannerFarmList');
-  if (!list) return;
-  const STORAGE_KEY = 'wensstt-farm-planner-v2';
-  const balanceInput = $('plannerBalance'), goalInput = $('plannerGoal');
-  const maxInput = $('plannerMaxPurchases'), horizonInput = $('plannerHorizon');
-  const summary = $('plannerSummary'), stats = $('plannerStats');
-  const order = $('plannerOrder'), chart = $('plannerChart');
+  const balanceInput=$('plannerBalance'), goalInput=$('plannerGoal');
+  const summary=$('plannerSummary'), stats=$('plannerStats');
+  const catalogEl=$('plannerFarmCatalog'), order=$('plannerOrder'), chart=$('plannerChart');
+  if(!balanceInput||!goalInput||!catalogEl||!order||!chart)return;
 
-  const parseMoney = value => {
-    const raw = String(value ?? '').trim().toLowerCase().replace(/[, $]/g, '');
-    const match = raw.match(/^([0-9]*\.?[0-9]+)([kmbt]?)$/);
-    if (!match) return NaN;
-    return Number(match[1]) * ({'':1,k:1e3,m:1e6,b:1e9,t:1e12}[match[2]]);
+  // Only figures explicitly supplied for Wensstt builds are listed here.
+  // null means the figure has not been verified and must not be guessed.
+  const catalogue=[
+    {name:'Wensstt Moss Farm · 20 Mod',price:600e6,profitDay:null,known:'Purchase price: $600M',missing:'Net daily profit not confirmed'},
+    {name:'Wensstt Moss Farm · 40 Mod',price:1.2e9,profitDay:null,known:'Purchase price: $1.2B',missing:'Net daily profit not confirmed'},
+    {name:'Wensstt Moss Farm · 60 Mod',price:1.8e9,profitDay:null,known:'Purchase price: $1.8B',missing:'Net daily profit not confirmed'},
+    {name:'Mossy Cobblestone · 20 Mod',price:900e6,profitDay:null,known:'Purchase price: $900M',missing:'Net daily profit not confirmed'},
+    {name:'Mossy Cobblestone · 40 Mod',price:1.8e9,profitDay:null,known:'Purchase price: $1.8B',missing:'Net daily profit not confirmed'},
+    {name:'Mossy Cobblestone · 60 Mod',price:2.7e9,profitDay:null,known:'Purchase price: $2.7B',missing:'Net daily profit not confirmed'},
+    {name:'Wensstt Sugarcane Base · 40 Mod',price:null,profitDay:475.2e6,known:'Pure profit: $19.8M/hour ($475.2M/day)',missing:'Purchase price not confirmed'},
+    {name:'Wensstt Bamboo Farm · 8 Mod',price:null,profitDay:24e6,known:'Pure profit: $1M/hour ($24M/day)',missing:'Purchase price not confirmed'},
+    {name:'Wensstt Berry Farm · 6 Mod',price:null,profitDay:null,known:'Supplied profit scenarios: $18.4M–$36.9M/hour',missing:'Purchase price and selected net-profit scenario not confirmed'},
+    {name:'Wensstt Moss Farm · 100 Mod',price:null,profitDay:null,known:'Output/revenue supplied: $48M/hour',missing:'Purchase price and net profit not confirmed; revenue is not profit'},
+    {name:'Mossy Cobblestone Factory V2 · 100 Mod',price:null,profitDay:null,known:'Stated revenue: $77.28M/hour',missing:'Purchase price and net profit not confirmed; revenue is not profit'}
+  ];
+  const parseMoney=value=>{
+    const m=String(value||'').trim().toLowerCase().replace(/[$,\s]/g,'').match(/^(\d+(?:\.\d+)?)([kmbt]?)$/);
+    return m?Number(m[1])*({'':1,k:1e3,m:1e6,b:1e9,t:1e12}[m[2]]):NaN;
   };
-  const formatMoney = value => {
-    if (!Number.isFinite(value)) return '—';
-    const abs = Math.abs(value);
-    if (abs >= 1e12) return '$' + (value/1e12).toFixed(2).replace(/\.?0+$/,'') + 'T';
-    if (abs >= 1e9) return '$' + (value/1e9).toFixed(2).replace(/\.?0+$/,'') + 'B';
-    if (abs >= 1e6) return '$' + (value/1e6).toFixed(2).replace(/\.?0+$/,'') + 'M';
-    if (abs >= 1e3) return '$' + (value/1e3).toFixed(2).replace(/\.?0+$/,'') + 'K';
-    return '$' + Math.round(value).toLocaleString('en-US');
+  const money=n=>{
+    if(!Number.isFinite(n))return '—';
+    const a=Math.abs(n),u=a>=1e12?'T':a>=1e9?'B':a>=1e6?'M':a>=1e3?'K':'';
+    const d=u? n/({'T':1e12,'B':1e9,'M':1e6,'K':1e3}[u]):n;
+    return '$'+(u?d.toFixed(2).replace(/\.?0+$/,'')+u:Math.round(d).toLocaleString('en-US'));
   };
-  const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  })[c]);
-
-  function rows() {
-    return [...list.querySelectorAll('.planner-farm-row')].map(row => ({
-      name: row.querySelector('[data-planner-name]').value.trim(),
-      costText: row.querySelector('[data-planner-cost]').value.trim(),
-      incomeText: row.querySelector('[data-planner-income]').value.trim(),
-      cost: parseMoney(row.querySelector('[data-planner-cost]').value),
-      income: parseMoney(row.querySelector('[data-planner-income]').value)
-    }));
+  const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function save(){
+    try{localStorage.setItem('wensstt-farm-planner-goal',JSON.stringify({balance:balanceInput.value,goal:goalInput.value}));}catch{}
   }
-  function save() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        balance:balanceInput.value, goal:goalInput.value, max:maxInput.value,
-        horizon:horizonInput.value,
-        farms:rows().map(f=>({name:f.name,costText:f.costText,incomeText:f.incomeText}))
-      }));
-    } catch(e) { console.warn('Farm planner settings could not be saved:',e); }
+  function restore(){
+    try{
+      const d=JSON.parse(localStorage.getItem('wensstt-farm-planner-goal')||'null');
+      if(d){if(d.balance)balanceInput.value=d.balance;if(d.goal)goalInput.value=d.goal;}
+    }catch{}
   }
-  function addRow(farm={}) {
-    const row=document.createElement('div');
-    row.className='planner-farm-row';
-    row.innerHTML = \`
-      <label>FARM NAME<input data-planner-name type="text" maxlength="70" placeholder="Farm name"></label>
-      <label>BUY PRICE<input data-planner-cost inputmode="decimal" placeholder="e.g. 250m"></label>
-      <label>NET PROFIT / DAY<input data-planner-income inputmode="decimal" placeholder="e.g. 35m"></label>
-      <button type="button" class="planner-remove" aria-label="Remove farm">×</button>\`;
-    row.querySelector('[data-planner-name]').value=farm.name||'';
-    row.querySelector('[data-planner-cost]').value=farm.costText||'';
-    row.querySelector('[data-planner-income]').value=farm.incomeText||'';
-    list.appendChild(row);
-  }
-  function restore() {
-    try {
-      const saved=JSON.parse(
-        localStorage.getItem(STORAGE_KEY) ||
-        localStorage.getItem('wensstt-farm-planner-v1') ||
-        'null'
-      );
-      if(!saved)return;
-      if(typeof saved.balance==='string')balanceInput.value=saved.balance;
-      if(typeof saved.goal==='string')goalInput.value=saved.goal;
-      if(saved.max)maxInput.value=saved.max;
-      if(saved.horizon)horizonInput.value=saved.horizon;
-      if(Array.isArray(saved.farms)&&saved.farms.length){
-        list.innerHTML='';
-        saved.farms.forEach(addRow);
-      }
-    } catch(e){console.warn('Could not restore farm planner settings:',e);}
-  }
-  function formatDays(days) {
-    if(!Number.isFinite(days))return 'Not reached';
-    if(days<.005)return 'Already there';
-    if(days<1)return (days*24).toFixed(1)+' hours';
-    return days.toFixed(1)+' days';
-  }
-  function showStats(daily,time,bought,balance) {
-    stats.innerHTML = \`
-      <div><small>DAILY FARM INCOME</small><strong>\${formatMoney(daily)}</strong></div>
-      <div><small>TIME TO YOUR GOAL</small><strong>\${time}</strong></div>
-      <div><small>FARMS TO BUY</small><strong>\${bought}</strong></div>
-      <div><small>PROJECTED BALANCE</small><strong>\${formatMoney(balance)}</strong></div>\`;
-  }
-
-  function simulate() {
-    const start=parseMoney(balanceInput.value), goal=parseMoney(goalInput.value);
-    const maxPurchases=Number(maxInput.value), horizon=Number(horizonInput.value);
-    const available=rows().filter(f=>f.name&&Number.isFinite(f.cost)&&f.cost>0&&Number.isFinite(f.income)&&f.income>0);
-    if(!Number.isFinite(start)||start<0){summary.textContent='Enter a valid current balance, such as 250M or 1.5B.';return;}
-    if(!Number.isFinite(goal)||goal<=0){summary.textContent='Enter a valid goal balance, such as 5B or 10B.';return;}
-
-    let cash=start, daily=0, elapsed=0, reached=cash>=goal, goalDay=reached?0:Infinity;
-    const remaining=available.map((f,index)=>({...f,index}));
-    const purchases=[], points=[{day:0,income:0}];
-
-    while(!reached&&purchases.length<maxPurchases&&remaining.length){
-      const candidates=remaining.map(f=>{
-        const wait=cash>=f.cost?0:daily>0?(f.cost-cash)/daily:Infinity;
-        return {farm:f,wait,priority:f.income/(Math.max(0,wait)+1)};
-      }).filter(x=>Number.isFinite(x.wait)&&elapsed+x.wait<=horizon);
-      candidates.sort((a,b)=>b.priority-a.priority||a.wait-b.wait||b.farm.income-a.farm.income);
-      const next=candidates[0];
-      const toGoal=daily>0?(goal-cash)/daily:Infinity;
-      const left=horizon-elapsed;
-      if(Number.isFinite(toGoal)&&toGoal>=0&&(!next||toGoal<=next.wait)&&toGoal<=left){
-        cash+=daily*toGoal; elapsed+=toGoal; reached=true; goalDay=elapsed;
-        points.push({day:elapsed,income:daily}); break;
-      }
-      if(!next)break;
-      cash+=daily*next.wait; elapsed+=next.wait;
-      if(cash+0.0001<next.farm.cost)break;
-      cash-=next.farm.cost; daily+=next.farm.income;
-      purchases.push({name:next.farm.name,cost:next.farm.cost,income:next.farm.income,day:elapsed,balanceAfter:cash,dailyIncome:daily});
-      points.push({day:elapsed,income:daily});
-      remaining.splice(remaining.findIndex(f=>f.index===next.farm.index),1);
-      if(cash>=goal){reached=true;goalDay=elapsed;}
-    }
-    if(!reached&&daily>0){
-      const toGoal=(goal-cash)/daily;
-      if(toGoal>=0&&elapsed+toGoal<=horizon){
-        cash+=daily*toGoal;elapsed+=toGoal;reached=true;goalDay=elapsed;
-        points.push({day:elapsed,income:daily});
-      }
-    }
-    const projected=cash+daily*Math.max(0,horizon-elapsed);
-    summary.textContent=reached
-      ? \`Goal reached! Starting from \${formatMoney(start)}, this roadmap gets you to \${formatMoney(goal)} in about \${formatDays(goalDay)}.\`
-      : daily>0
-        ? \`Your farms grow to \${formatMoney(daily)} net per day. Projected balance after \${horizon} days: \${formatMoney(projected)}. Your \${formatMoney(goal)} goal is not reached within this plan yet.\`
-        : 'No purchase path is possible yet. Add valid farm prices and net daily profits, and make sure at least one farm is affordable from your starting balance.';
-    showStats(daily,reached?formatDays(goalDay):'Not reached',purchases.length+' / '+maxPurchases,projected);
-
-    order.innerHTML=purchases.length?purchases.map((f,i)=>\`
-      <li class="planner-roadmap-step">
-        <span class="planner-order-thumb" aria-hidden="true">▥</span>
-        <div class="planner-order-main">
-          <strong>\${i+1}. \${escapeHTML(f.name)}</strong>
-          <small>\${f.day<.005?'Buy now':'Save for '+formatDays(f.day)} · Cost \${formatMoney(f.cost)} · Balance after purchase \${formatMoney(f.balanceAfter)}</small>
-        </div>
-        <div class="planner-order-income"><small>NEW DAILY INCOME</small><strong>\${formatMoney(f.dailyIncome)}</strong></div>
-      </li>\`).join(''):'<li class="planner-empty">Your purchase roadmap appears here after you enter farm prices and net daily profits.</li>';
-    if(reached){
-      const step=document.createElement('li');step.className='planner-goal-step';
-      step.innerHTML=\`<strong>★ GOAL REACHED</strong><span>\${formatMoney(goal)} in \${formatDays(goalDay)}</span>\`;
-      order.appendChild(step);
-    }else if(purchases.length<Math.min(maxPurchases,available.length)){
-      const note=document.createElement('li');note.className='planner-empty';
-      note.textContent='The roadmap stops when no remaining farm can be afforded within the selected horizon, or when the purchase limit is reached.';
-      order.appendChild(note);
-    }
-    drawChart(points,horizon,goalDay);save();
-  }
-
-  function drawChart(points,horizon,goalDay) {
-    const left=58,right=690,top=20,bottom=210;
-    const maxIncome=Math.max(1,...points.map(p=>p.income))*1.12;
-    const x=day=>left+(day/horizon)*(right-left);
-    const y=income=>bottom-(income/maxIncome)*(bottom-top);
-    const path=points.map((p,i)=>(i?'L':'M')+x(p.day).toFixed(1)+' '+y(p.income).toFixed(1)).join(' ');
-    const last=points[points.length-1];
-    const area=path+\` L \${x(last.day)} \${bottom} L \${left} \${bottom} Z\`;
-    const grid=[0,.5,1].map(f=>{
-      const yy=bottom-f*(bottom-top);
-      return \`<line class="planner-gridline" x1="\${left}" y1="\${yy}" x2="\${right}" y2="\${yy}"/><text x="\${left-9}" y="\${yy+4}" text-anchor="end">\${escapeHTML(formatMoney(maxIncome*f))}</text>\`;
+  function renderCatalogue(){
+    catalogEl.innerHTML=catalogue.map(f=>{
+      const complete=Number.isFinite(f.price)&&Number.isFinite(f.profitDay);
+      return '<article class="planner-catalog-card"><div class="planner-catalog-card-top"><strong>'+safe(f.name)+'</strong><span class="planner-data-status '+(complete?'is-ready':'is-missing')+'">'+(complete?'READY':'DATA NEEDED')+'</span></div><p>'+safe(f.known)+'</p><small>'+safe(f.missing||'')+'</small></article>';
     }).join('');
-    const days=[0,.25,.5,.75,1].map(f=>{
-      const xx=left+f*(right-left);
-      return \`<text x="\${xx}" y="235" text-anchor="middle">\${Math.round(horizon*f)}d</text>\`;
-    }).join('');
-    const dots=points.slice(1).map(p=>\`<circle class="planner-dot" cx="\${x(p.day)}" cy="\${y(p.income)}" r="5"/>\`).join('');
-    const marker=Number.isFinite(goalDay)&&goalDay<=horizon
-      ? \`<line class="planner-goal-line" x1="\${x(goalDay)}" y1="\${top}" x2="\${x(goalDay)}" y2="\${bottom}"/>\`
-      : '';
-    chart.innerHTML=grid+days+\`<path class="planner-area" d="\${area}"/><path class="planner-line" d="\${path}"/>\`+dots+marker;
   }
-
-  $('addPlannerFarm')?.addEventListener('click',()=>{addRow();save();});
-  list.addEventListener('click',event=>{
-    const button=event.target.closest('.planner-remove');if(!button)return;
-    const all=list.querySelectorAll('.planner-farm-row');
-    if(all.length<=1)button.closest('.planner-farm-row').querySelectorAll('input').forEach(input=>input.value='');
-    else button.closest('.planner-farm-row').remove();
-    save();
-  });
-  list.addEventListener('input',save);
-  balanceInput.addEventListener('input',save);
-  goalInput.addEventListener('input',save);
-  maxInput.addEventListener('change',save);
-  horizonInput.addEventListener('change',save);
-  $('runFarmPlan')?.addEventListener('click',simulate);
-  restore();simulate();
+  function setStats(daily,time,count,projected){
+    stats.innerHTML='<div><small>DAILY FARM INCOME</small><strong>'+money(daily)+'</strong></div><div><small>TIME TO YOUR GOAL</small><strong>'+time+'</strong></div><div><small>FARMS TO BUY</small><strong>'+count+'</strong></div><div><small>PROJECTED BALANCE</small><strong>'+money(projected)+'</strong></div>';
+  }
+  function draw(points,start,goal){
+    const L=60,R=690,T=20,B=210;
+    const max=Math.max(goal,...points.map(p=>p.balance),start,1);
+    const x=day=>L+(day/Math.max(1,points[points.length-1].day||1))*(R-L);
+    const y=v=>B-(v/max)*(B-T);
+    const path=points.map((p,i)=>(i?'L':'M')+x(p.day)+' '+y(p.balance)).join(' ');
+    const area=path+' L '+x(points[points.length-1].day)+' '+B+' L '+L+' '+B+' Z';
+    const grid=[0,.5,1].map(f=>'<line class="planner-gridline" x1="'+L+'" y1="'+y(max*f)+'" x2="'+R+'" y2="'+y(max*f)+'"/><text x="'+(L-8)+'" y="'+(y(max*f)+4)+'" text-anchor="end">'+safe(money(max*f))+'</text>').join('');
+    const dots=points.slice(1).map(p=>'<circle class="planner-dot" cx="'+x(p.day)+'" cy="'+y(p.balance)+'" r="5"/>').join('');
+    chart.innerHTML=grid+'<path class="planner-area" d="'+area+'"/><path class="planner-line" d="'+path+'"/>'+dots;
+  }
+  function plan(){
+    const start=parseMoney(balanceInput.value),goal=parseMoney(goalInput.value);
+    if(!Number.isFinite(start)||start<0){summary.textContent='Enter a valid current balance, for example 75M.';return;}
+    if(!Number.isFinite(goal)||goal<=0){summary.textContent='Enter a valid goal balance, for example 1B or 10B.';return;}
+    if(start>=goal){
+      summary.textContent='You have already reached your goal. Your current balance is '+money(start)+'.';
+      setStats(0,'Already reached','0',start);order.innerHTML='<li class="planner-goal-step"><strong>★ GOAL REACHED</strong><span>'+money(goal)+'</span></li>';draw([{day:0,balance:start}],start,goal);save();return;
+    }
+    const eligible=catalogue.filter(f=>Number.isFinite(f.price)&&Number.isFinite(f.profitDay)&&f.price>0&&f.profitDay>0);
+    const missing=catalogue.filter(f=>!Number.isFinite(f.price)||!Number.isFinite(f.profitDay));
+    if(!eligible.length){
+      summary.textContent='Your goal is '+money(goal)+'. The Wensstt catalogue is loaded, but none of its entries currently has BOTH a confirmed purchase price and a confirmed net daily profit. I have not guessed missing values, so a trustworthy buying order cannot be calculated yet.';
+      setStats(0,'Waiting for verified data','0',start);
+      order.innerHTML='<li class="planner-empty">No farms can be recommended until their missing figures are confirmed. The catalogue above shows exactly what is known and what is missing.</li>';
+      draw([{day:0,balance:start}],start,goal);save();return;
+    }
+    let cash=start,day=0,daily=0;const remaining=eligible.slice(),bought=[],points=[{day,balance:cash}];
+    while(cash<goal&&remaining.length&&bought.length<20){
+      const choices=remaining.map(f=>({f,wait:cash>=f.price?0:daily>0?(f.price-cash)/daily:Infinity}))
+        .filter(x=>Number.isFinite(x.wait))
+        .sort((a,b)=>a.wait-b.wait||(b.f.profitDay/ b.f.price)-(a.f.profitDay/a.f.price));
+      if(!choices.length)break;
+      const next=choices[0];cash+=daily*next.wait;day+=next.wait;
+      if(cash<next.f.price)break;
+      cash-=next.f.price;daily+=next.f.profitDay;
+      bought.push({f:next.f,day,cash,daily});remaining.splice(remaining.indexOf(next.f),1);
+      points.push({day,balance:cash});
+    }
+    let reached=false,goalDay=Infinity;
+    if(cash>=goal){reached=true;goalDay=day;}
+    else if(daily>0){goalDay=day+(goal-cash)/daily;reached=true;points.push({day:goalDay,balance:goal});}
+    const projected=reached?goal:cash;
+    summary.textContent=reached?'Recommended route: buy '+bought.length+' farm'+(bought.length===1?'':'s')+' and reinvest their net daily profit. Estimated time to '+money(goal)+': '+(goalDay<1?(goalDay*24).toFixed(1)+' hours':goalDay.toFixed(1)+' days')+'.':'The verified catalogue farms cannot currently reach this goal with the available data.';
+    setStats(daily,reached?(goalDay<1?(goalDay*24).toFixed(1)+' hours':goalDay.toFixed(1)+' days'):'Not reached',String(bought.length),projected);
+    order.innerHTML=bought.map((b,i)=>'<li class="planner-roadmap-step"><span class="planner-order-thumb">▥</span><div class="planner-order-main"><strong>'+ (i+1)+'. '+safe(b.f.name)+'</strong><small>'+(b.day<.005?'Buy now':'Save for '+(b.day<1?(b.day*24).toFixed(1)+' hours':b.day.toFixed(1)+' days'))+' · Cost '+money(b.f.price)+' · Balance after purchase '+money(b.cash)+'</small></div><div class="planner-order-income"><small>NEW DAILY INCOME</small><strong>'+money(b.daily)+'</strong></div></li>').join('');
+    if(reached)order.innerHTML+='<li class="planner-goal-step"><strong>★ GOAL REACHED</strong><span>'+money(goal)+' · '+(goalDay<1?(goalDay*24).toFixed(1)+' hours':goalDay.toFixed(1)+' days')+'</span></li>';
+    if(missing.length)order.innerHTML+='<li class="planner-empty">Some catalogue farms are excluded because their purchase price or net daily profit is still unverified.</li>';
+    draw(points,start,goal);save();
+  }
+  $('runFarmPlan').addEventListener('click',plan);
+  balanceInput.addEventListener('input',save);goalInput.addEventListener('input',save);
+  balanceInput.addEventListener('keydown',e=>{if(e.key==='Enter')plan();});
+  goalInput.addEventListener('keydown',e=>{if(e.key==='Enter')plan();});
+  restore();renderCatalogue();plan();
 })();
