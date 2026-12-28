@@ -16,6 +16,9 @@ const IDB_STORE = 'client-jars';
 const CACHE_FORMAT = 'client-jar-v1';
 
 let wasmPromise = null;
+let schematicWorker = null;
+let workerSequence = 0;
+const workerPending = new Map();
 let activeRequest = 0;
 let renderer = null;
 let scene = null;
@@ -148,6 +151,47 @@ async function loadWasm() {
   }
 
   return wasmPromise;
+}
+
+
+// Run the expensive Rust/WASM model export away from the UI thread.
+function exportSchematicInWorker(schematicBytes, clientJarBytes) {
+  if (!schematicWorker) {
+    schematicWorker = new Worker(new URL('./schematic-worker.js', import.meta.url), { type: 'module' });
+    schematicWorker.addEventListener('message', event => {
+      const { id, data, error } = event.data || {};
+      const pending = workerPending.get(id);
+      if (!pending) return;
+      workerPending.delete(id);
+      if (error) pending.reject(new Error(error));
+      else pending.resolve(data);
+    });
+    schematicWorker.addEventListener('error', event => {
+      const message = event.message || 'The background schematic renderer failed.';
+      for (const pending of workerPending.values()) pending.reject(new Error(message));
+      workerPending.clear();
+      schematicWorker?.terminate();
+      schematicWorker = null;
+    });
+  }
+
+  const id = ++workerSequence;
+  const schematicBuffer = schematicBytes.buffer.slice(
+    schematicBytes.byteOffset,
+    schematicBytes.byteOffset + schematicBytes.byteLength
+  );
+  const clientJarBuffer = clientJarBytes.buffer.slice(
+    clientJarBytes.byteOffset,
+    clientJarBytes.byteOffset + clientJarBytes.byteLength
+  );
+
+  return new Promise((resolve, reject) => {
+    workerPending.set(id, { resolve, reject });
+    schematicWorker.postMessage(
+      { id, schematicBuffer, clientJarBuffer },
+      [schematicBuffer, clientJarBuffer]
+    );
+  });
 }
 
 // --------------------------------------------------
@@ -757,6 +801,7 @@ function addQuadBucket(quads, kind, data) {
     const positions = [];
     const uvs = [];
     const colors = [];
+    const normals = [];
     const indices = [];
 
     for (const q of bucket.quads) {
@@ -780,6 +825,21 @@ function addQuadBucket(quads, kind, data) {
           q.rgb[i * 3 + 2] / 255
         );
       }
+
+      // Flat face normals are calculated once per quad. This avoids the
+      // expensive full-geometry computeVertexNormals pass on huge farms.
+      const ax = q.p[6] - q.p[0];
+      const ay = q.p[7] - q.p[1];
+      const az = q.p[8] - q.p[2];
+      const bx = q.p[3] - q.p[0];
+      const by = q.p[4] - q.p[1];
+      const bz = q.p[5] - q.p[2];
+      let nx = ay * bz - az * by;
+      let ny = az * bx - ax * bz;
+      let nz = ax * by - ay * bx;
+      const normalLength = Math.hypot(nx, ny, nz) || 1;
+      nx /= normalLength; ny /= normalLength; nz /= normalLength;
+      for (let vertex = 0; vertex < 4; vertex++) normals.push(nx, ny, nz);
 
       indices.push(
         base,
@@ -809,7 +869,7 @@ function addQuadBucket(quads, kind, data) {
     );
 
     geometry.setIndex(indices);
-    geometry.computeVertexNormals();
+    geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
 
     const texture = textureMaps[bucket.layer];
 
@@ -1017,40 +1077,16 @@ async function openSchematic(file, name) {
 
     if (requestId !== activeRequest) return;
 
-    showStatus('Loading WASM renderer…');
-
-    const wasm = await loadWasm();
-
-    if (requestId !== activeRequest) return;
-
     const clientJarBytes = await fetchLatestClientJar(requestId);
-
     if (requestId !== activeRequest) return;
 
-    showStatus(
-      'Building Minecraft block models and textures…'
-    );
-
-    await new Promise(resolve =>
-      requestAnimationFrame(resolve)
-    );
-
-    if (requestId !== activeRequest) return;
-
-    const json = wasm.export_litematic(
-      schematicBytes,
-      clientJarBytes
-    );
-
+    showStatus('Building the textured model in the background…');
+    const data = await exportSchematicInWorker(schematicBytes, clientJarBytes);
     if (requestId !== activeRequest) return;
 
     showStatus('Preparing 3D scene…');
-
-    await new Promise(resolve =>
-      requestAnimationFrame(resolve)
-    );
-
-    const data = JSON.parse(json);
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    if (requestId !== activeRequest) return;
 
     if (
       !Array.isArray(data.opaque) ||
