@@ -1347,7 +1347,52 @@ html[data-theme="christmas"] .review-card {
     });
   }
 
+  // The reviews view is hidden on initial page load. Measuring cards while
+  // hidden returns 0px, so the first carousel position is wrong until a user
+  // clicks an arrow. Rebuild as soon as the reviews viewport becomes visible.
+  let lastMeasuredWidth = 0;
+  let rebuildFrame = 0;
+
+  function scheduleVisibleRebuild() {
+    cancelAnimationFrame(rebuildFrame);
+    rebuildFrame = requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const width = windowEl.getBoundingClientRect().width;
+        if (width <= 0) return;
+        lastMeasuredWidth = width;
+        rebuildClones();
+      });
+    });
+  }
+
+  if ('ResizeObserver' in window) {
+    const reviewsResizeObserver = new ResizeObserver(entries => {
+      const width = entries[0]?.contentRect?.width || 0;
+      if (width > 0 && Math.abs(width - lastMeasuredWidth) > 1) {
+        scheduleVisibleRebuild();
+      }
+    });
+    reviewsResizeObserver.observe(windowEl);
+  } else {
+    // Fallback for browsers without ResizeObserver.
+    const reviewsVisibilityObserver = new MutationObserver(() => {
+      if (windowEl.getBoundingClientRect().width > 0) {
+        scheduleVisibleRebuild();
+      }
+    });
+    reviewsVisibilityObserver.observe(carousel.closest('section') || carousel, {
+      attributes: true,
+      attributeFilter: ['hidden', 'style', 'class']
+    });
+  }
+
+  // Keep the first visible frame correctly positioned after fonts/layout settle.
   rebuildClones();
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(scheduleVisibleRebuild);
+  }
+  window.addEventListener('load', scheduleVisibleRebuild, { once: true });
+  scheduleVisibleRebuild();
   startAutoplay();
 })();
 </script>
