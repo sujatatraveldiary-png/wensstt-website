@@ -3899,3 +3899,32 @@ main#home > section[hidden],
 main#home > div[hidden] {
   display: none !important;
 }
+
+
+/* Compact desktop sidebar so every category, including About and
+   the theme selector, fits in a normal-height desktop viewport. */
+@media (min-width: 901px) {
+  .header {
+    padding: 18px 16px 14px !important;
+  }
+  .header .logo {
+    padding: 2px 4px 16px !important;
+    margin-bottom: 10px !important;
+  }
+  .header nav {
+    gap: 2px !important;
+  }
+  .header nav a {
+    min-height: 38px !important;
+    padding: 0 12px !important;
+    font-size: 13px !important;
+  }
+  .header .theme-picker {
+    margin-top: 12px !important;
+    padding: 12px 4px 10px !important;
+    gap: 6px !important;
+  }
+  .header .discord {
+    min-height: 40px !important;
+  }
+}
