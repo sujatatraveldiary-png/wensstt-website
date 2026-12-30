@@ -994,7 +994,7 @@ html[data-theme="christmas"] .review-card {
   <div class="ticket-center-heading">
    <div class="eyebrow green">07 — WENSSTT DISCORD</div>
    <h2>Ticket Center</h2>
-   <p>Pick a category and enter the relevant information. A staff member will assist you.</p>
+   <p>Select the category that matches what you need. We'll take you to the right place to get help.</p>
   </div>
 
   <div class="ticket-center-panel">
@@ -1002,53 +1002,42 @@ html[data-theme="christmas"] .review-card {
     <div class="ticket-center-mark">W</div>
     <div>
      <div class="ticket-center-server">WENSSTT SUPPORT</div>
-     <div class="ticket-center-subtitle">Choose what you need help with</div>
+     <div class="ticket-center-subtitle">Choose a ticket category to continue</div>
     </div>
    </div>
 
-   <div class="ticket-category-list">
-    <article class="ticket-category">
-     <div class="ticket-category-top">
-      <div class="ticket-category-name"><span class="ticket-category-icon">💬</span><h3>Support</h3></div>
-      <a class="ticket-category-action ticket-join" href="https://discord.com/channels/1080243264680099840/1560736837130125352" target="_blank" rel="noopener noreferrer"><span>▤</span> Join queue</a>
-     </div>
-     <p>Farm help, talk to staff and others</p>
-    </article>
-
-    <article class="ticket-category">
-     <div class="ticket-category-top">
-      <div class="ticket-category-name"><span class="ticket-category-icon">📢</span><h3>Advertisements</h3></div>
-      <a class="ticket-category-action" href="https://discord.com/channels/1080243264680099840/1560736837130125352" target="_blank" rel="noopener noreferrer"><span>↗</span> Open</a>
-     </div>
-     <p>Buy ads (no partnerships)</p>
-    </article>
-
-    <article class="ticket-category">
-     <div class="ticket-category-top">
-      <div class="ticket-category-name"><span class="ticket-category-icon">📁</span><h3>Schematics</h3></div>
-      <a class="ticket-category-action" href="https://discord.com/channels/1080243264680099840/1560736837130125352" target="_blank" rel="noopener noreferrer"><span>↗</span> Open</a>
-     </div>
-     <p>Submit your schematics to be able to post them</p>
-    </article>
-
-    <article class="ticket-category">
-     <div class="ticket-category-top">
-      <div class="ticket-category-name"><span class="ticket-category-icon">🧑‍💼</span><h3>Middleman</h3></div>
-      <a class="ticket-category-action" href="https://discord.com/channels/1080243264680099840/1560736837130125352" target="_blank" rel="noopener noreferrer"><span>↗</span> Open</a>
-     </div>
-     <p>Request a middleman for any trade</p>
-    </article>
-
-    <article class="ticket-category">
-     <div class="ticket-category-top">
-      <div class="ticket-category-name"><span class="ticket-category-icon">🛠️</span><h3>Sell your farm</h3></div>
-      <a class="ticket-category-action" href="https://discord.com/channels/1080243264680099840/1560736837130125352" target="_blank" rel="noopener noreferrer"><span>↗</span> Open</a>
-     </div>
-     <p>Sell any farm to staff</p>
-    </article>
+   <div class="ticket-category-picker" id="ticketCategoryPicker" aria-label="Ticket categories">
+    <button class="ticket-choice" type="button" data-ticket="support">
+     <span class="ticket-choice-icon">💬</span><span class="ticket-choice-copy"><strong>Support</strong><small>Farm help, talk to staff and others</small></span><span class="ticket-choice-arrow">›</span>
+    </button>
+    <button class="ticket-choice" type="button" data-ticket="advertisements">
+     <span class="ticket-choice-icon">📢</span><span class="ticket-choice-copy"><strong>Advertisements</strong><small>Buy ads (no partnerships)</small></span><span class="ticket-choice-arrow">›</span>
+    </button>
+    <button class="ticket-choice" type="button" data-ticket="schematics">
+     <span class="ticket-choice-icon">📁</span><span class="ticket-choice-copy"><strong>Schematics</strong><small>Submit your schematics to be able to post them</small></span><span class="ticket-choice-arrow">›</span>
+    </button>
+    <button class="ticket-choice" type="button" data-ticket="middleman">
+     <span class="ticket-choice-icon">🧑‍💼</span><span class="ticket-choice-copy"><strong>Middleman</strong><small>Request a middleman for any trade</small></span><span class="ticket-choice-arrow">›</span>
+    </button>
+    <button class="ticket-choice" type="button" data-ticket="sell-farm">
+     <span class="ticket-choice-icon">🛠️</span><span class="ticket-choice-copy"><strong>Sell your farm</strong><small>Sell any farm to staff</small></span><span class="ticket-choice-arrow">›</span>
+    </button>
    </div>
 
-   <div class="ticket-center-footnote">Opens the official Wensstt Discord ticket channel. Join the server first if you haven't already.</div>
+   <div class="ticket-selected" id="ticketSelected" hidden aria-live="polite">
+    <button class="ticket-back" id="ticketBack" type="button">← ALL CATEGORIES</button>
+    <div class="ticket-selected-main">
+     <div class="ticket-selected-icon" id="ticketSelectedIcon">💬</div>
+     <div>
+      <div class="ticket-selected-kicker">SELECTED CATEGORY</div>
+      <h3 id="ticketSelectedTitle">Support</h3>
+      <p id="ticketSelectedDescription">Farm help, talk to staff and others</p>
+     </div>
+    </div>
+    <a class="ticket-category-action ticket-selected-open" href="https://discord.com/channels/1080243264680099840/1560736837130125352" target="_blank" rel="noopener noreferrer"><span>↗</span> OPEN TICKET IN DISCORD</a>
+    <p class="ticket-selected-note">You'll continue in the Wensstt Discord ticket channel. Join the server first if you haven't already.</p>
+   </div>
+   <div class="ticket-center-footnote" id="ticketCenterFootnote">Choose one category above to see its ticket details.</div>
   </div>
  </div>
 </section>
@@ -1106,6 +1095,47 @@ html[data-theme="christmas"] .review-card {
 <script src="farm-planner.js"></script>
 <script src="themes.js"></script>
 <script src="wensstt-ai.js"></script>
+
+<script>
+/* WENSSTT TICKET CATEGORY PICKER */
+(() => {
+  const picker = document.getElementById('ticketCategoryPicker');
+  const selected = document.getElementById('ticketSelected');
+  const back = document.getElementById('ticketBack');
+  const footnote = document.getElementById('ticketCenterFootnote');
+  if (!picker || !selected || !back) return;
+
+  const categories = {
+    support: { icon: '💬', title: 'Support', description: 'Farm help, talk to staff and others.' },
+    advertisements: { icon: '📢', title: 'Advertisements', description: 'Buy ads. Partnerships are not available.' },
+    schematics: { icon: '📁', title: 'Schematics', description: 'Submit your schematics for approval so you can post them.' },
+    middleman: { icon: '🧑‍💼', title: 'Middleman', description: 'Request a middleman to help with a trade.' },
+    'sell-farm': { icon: '🛠️', title: 'Sell your farm', description: 'Offer your farm for sale to the Wensstt staff team.' }
+  };
+
+  picker.addEventListener('click', event => {
+    const choice = event.target.closest('[data-ticket]');
+    if (!choice) return;
+    const category = categories[choice.dataset.ticket];
+    if (!category) return;
+
+    document.getElementById('ticketSelectedIcon').textContent = category.icon;
+    document.getElementById('ticketSelectedTitle').textContent = category.title;
+    document.getElementById('ticketSelectedDescription').textContent = category.description;
+    picker.hidden = true;
+    selected.hidden = false;
+    if (footnote) footnote.hidden = true;
+    back.focus();
+  });
+
+  back.addEventListener('click', () => {
+    selected.hidden = true;
+    picker.hidden = false;
+    if (footnote) footnote.hidden = false;
+    picker.querySelector('button')?.focus();
+  });
+})();
+</script>
 
 <script>
 /* ==========================================
