@@ -5730,25 +5730,29 @@ html[data-theme="christmas"] footer .footer-credit {
 }
 
 
-/* Visible handwritten signature at the bottom of the About page view. */
+/* Handwritten credit stays inside the About content column and within the page. */
 .about-signature {
-  grid-column: 1 / -1;
-  justify-self: end;
-  margin: 22px 3% 0 0;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 18px 0 0;
+  padding-right: 8px;
+  text-align: right;
   color: #d2b5ff;
   font-family: "Caveat", cursive;
-  font-size: clamp(30px, 3vw, 42px);
+  font-size: clamp(27px, 2.5vw, 36px);
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.15;
   letter-spacing: .01em;
-  transform: rotate(-4deg);
+  transform: rotate(-2deg);
   text-shadow: 0 2px 12px rgba(185,138,255,.18);
 }
 html[data-theme="default"] .about-signature { color: #438b43; }
 html[data-theme="christmas"] .about-signature { color: #f1c49b; }
 @media(max-width:620px) {
   .about-signature {
-    margin: 0 5px 0 0;
-    font-size: 34px;
+    margin-top: 14px;
+    padding-right: 4px;
+    font-size: 31px;
   }
 }
