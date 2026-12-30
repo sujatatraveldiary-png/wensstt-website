@@ -395,6 +395,11 @@ There isn't one guaranteed best method right now. Always check /orders and marke
 Our recommendation: Don't blindly follow a meta. Find a farm with good profit margins and enough buyer demand.`;
     }
 
+    // Approved training answer: website creator.
+    if (/who made (?:this|the) website|who created (?:this|the) website|website creator|who built (?:this|the) website|who developed (?:this|the) website/.test(q)) {
+      return 'This website was made by Isolated. 🛠️\\n\\nThe creator\'s signature is also featured on the website!';
+    }
+
     // Approved catchphrase for creator/person comparisons.
     if (/(?:wensstt|person|martin).*(?:\bor\b|versus|\bvs\b)|(?:\bor\b|versus|\bvs\b).*(?:wensstt|person|martin)|me or person or martin|who is better.*(?:wensstt|person|martin)/.test(q)) {
       return 'East or west, Wensstt is the best. 😎';
