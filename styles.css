@@ -3928,3 +3928,41 @@ main#home > div[hidden] {
     min-height: 40px !important;
   }
 }
+
+
+/* Clear active-category indicator in the left sidebar */
+.header nav a {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 14px;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.header nav a.active-view,
+.header nav a[aria-current="page"] {
+  background: #202b43 !important;
+  color: #c5a5ff !important;
+  box-shadow: inset 0 0 0 1px rgba(173, 145, 255, .12);
+}
+html[data-theme="default"] .header nav a.active-view,
+html[data-theme="default"] .header nav a[aria-current="page"] {
+  background: #e4efdf !important;
+  color: #245b39 !important;
+  box-shadow: inset 0 0 0 1px rgba(53, 111, 65, .16);
+}
+html[data-theme="christmas"] .header nav a.active-view,
+html[data-theme="christmas"] .header nav a[aria-current="page"] {
+  background: #f3e5d6 !important;
+  color: #8f2929 !important;
+  box-shadow: inset 0 0 0 1px rgba(143, 41, 41, .16);
+}
+html[data-theme="night"] .header nav a.active-view,
+html[data-theme="night"] .header nav a[aria-current="page"] {
+  background: #202b43 !important;
+  color: #c5a5ff !important;
+  box-shadow: inset 0 0 0 1px rgba(173, 145, 255, .12);
+}
+.header nav a:not(.active-view):hover {
+  background: rgba(145, 125, 205, .10);
+}
