@@ -3326,109 +3326,157 @@ main {
 }
 
 
+
 /* =====================================================
-   WENSSTT SUPPORT / TICKETS
+   DISCORD-STYLE WENSSTT TICKET CENTER
 ===================================================== */
 .support-section {
-  padding-top: clamp(64px, 8vw, 110px);
-  padding-bottom: clamp(64px, 8vw, 110px);
+  padding: clamp(58px, 7vw, 96px) clamp(18px, 4vw, 54px);
 }
-.support-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(280px, .8fr);
-  align-items: center;
-  gap: clamp(34px, 7vw, 100px);
-  max-width: 1120px;
+.ticket-center {
+  width: min(100%, 920px);
   margin: 0 auto;
 }
-.support-copy { min-width: 0; }
-.support-copy h2 {
-  margin: 14px 0 20px;
-  font-size: clamp(2.7rem, 6vw, 5rem);
-  line-height: .98;
-  letter-spacing: -.055em;
+.ticket-center-heading {
+  margin-bottom: 24px;
 }
-.support-copy h2 em {
-  color: #438b43;
-  font-style: normal;
+.ticket-center-heading h2 {
+  margin: 12px 0 8px;
+  font-size: clamp(2.3rem, 5vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -.045em;
 }
-.support-copy p {
-  max-width: 560px;
+.ticket-center-heading p {
+  margin: 0;
   color: #788173;
   font-size: 15px;
-  line-height: 1.8;
-  margin-bottom: 28px;
+  line-height: 1.65;
 }
-.support-ticket-button {
+.ticket-center-panel {
+  border: 1px solid #34343c;
+  border-left: 5px solid #b56b43;
+  border-radius: 15px;
+  background: #232329;
+  color: #f4f3f6;
+  padding: clamp(20px, 3vw, 30px);
+  box-shadow: 0 18px 48px rgba(12, 16, 14, .14);
+}
+.ticket-center-intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+.ticket-center-mark {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #438b43;
+  color: white;
+  font-size: 23px;
+  font-weight: 900;
+}
+.ticket-center-server {
+  font: 700 11px "DM Mono", monospace;
+  letter-spacing: .13em;
+  color: #d6d2d9;
+}
+.ticket-center-subtitle {
+  margin-top: 5px;
+  color: #aaa8b1;
+  font-size: 13px;
+}
+.ticket-category-list {
+  display: grid;
+  gap: 0;
+}
+.ticket-category {
+  padding: 19px 0 17px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.ticket-category:last-child {
+  border-bottom: 0;
+}
+.ticket-category-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.ticket-category-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.ticket-category-icon {
+  width: 42px;
+  flex: 0 0 42px;
+  text-align: center;
+  font-size: 27px;
+}
+.ticket-category-name h3 {
+  margin: 0;
+  color: #f5f3f7;
+  font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+  line-height: 1.2;
+  font-weight: 750;
+}
+.ticket-category p {
+  margin: 8px 0 0 54px;
+  color: #d2cfd7;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.ticket-category-action {
   display: inline-flex;
   align-items: center;
-  gap: 18px;
+  justify-content: center;
+  gap: 9px;
+  min-width: 112px;
+  padding: 11px 16px;
+  border-radius: 11px;
+  background: #35343b;
+  color: #f5f3f7 !important;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background .18s ease, transform .18s ease;
 }
-.support-hint {
-  display: block;
-  margin-top: 14px;
-  color: #788173;
+.ticket-category-action span {
+  color: #e0ae78;
+  font-size: 17px;
+  line-height: 1;
+}
+.ticket-category-action:hover {
+  background: #484650;
+  transform: translateY(-1px);
+}
+.ticket-category-action.ticket-join {
+  background: #35343b;
+}
+.ticket-center-footnote {
+  margin-top: 19px;
+  color: #a5a1ab;
   font-size: 11px;
   line-height: 1.6;
 }
-.support-visual {
-  min-height: 330px;
-  padding: clamp(25px, 4vw, 42px);
-  border-radius: 18px;
-  background:
-    radial-gradient(circle at 85% 15%, rgba(91, 190, 205, .2), transparent 34%),
-    linear-gradient(145deg, #173d2b, #245d3b 62%, #347747);
-  color: #f5f8ed;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 18px 42px rgba(24, 58, 43, .16);
-  overflow: hidden;
-  position: relative;
-}
-.support-ticket-icon {
-  width: 64px;
-  height: 64px;
-  display: grid;
-  place-items: center;
-  border-radius: 17px;
-  background: rgba(255,255,255,.13);
-  font-size: 32px;
-}
-.support-visual-label {
-  margin-top: 30px;
-  color: #b7d9bd;
-  font: 11px "DM Mono", monospace;
-  letter-spacing: .12em;
-}
-.support-visual-title {
-  margin-top: 10px;
-  font-size: clamp(2.3rem, 4vw, 3.7rem);
-  line-height: .98;
-  font-weight: 850;
-  letter-spacing: -.05em;
-}
-.support-visual-foot {
-  margin-top: 35px;
-  color: #c4dfc9;
-  font: 9px "DM Mono", monospace;
-  letter-spacing: .09em;
-  line-height: 1.7;
-}
-html[data-theme="default"] .support-copy h2 { color: #285d39; }
-html[data-theme="default"] .support-copy h2 em { color: #438b43; }
-html[data-theme="default"] .support-copy p,
-html[data-theme="default"] .support-hint { color: #647a69; }
-html[data-theme="night"] .support-copy h2 { color: #f1f2ff; }
-html[data-theme="night"] .support-copy h2 em { color: #b9a2ff; }
-html[data-theme="night"] .support-copy p,
-html[data-theme="night"] .support-hint { color: #a5b1c8; }
-html[data-theme="night"] .support-visual {
-  background:
-    radial-gradient(circle at 85% 15%, rgba(142, 119, 255, .2), transparent 34%),
-    linear-gradient(145deg, #111a2c, #202c48 62%, #34265c);
-}
-@media (max-width: 760px) {
-  .support-inner { grid-template-columns: 1fr; }
-  .support-visual { min-height: 270px; }
+html[data-theme="default"] .ticket-center-heading h2 { color: #285d39; }
+html[data-theme="default"] .ticket-center-heading p { color: #647a69; }
+html[data-theme="night"] .ticket-center-heading h2 { color: #f1f2ff; }
+html[data-theme="night"] .ticket-center-heading p { color: #a5b1c8; }
+@media (max-width: 520px) {
+  .support-section { padding-left: 14px; padding-right: 14px; }
+  .ticket-center-panel { padding: 17px; }
+  .ticket-category-top { align-items: flex-start; }
+  .ticket-category-name { gap: 8px; }
+  .ticket-category-icon { width: 32px; flex-basis: 32px; font-size: 23px; }
+  .ticket-category-name h3 { font-size: 1.1rem; }
+  .ticket-category p { margin-left: 40px; font-size: 12px; }
+  .ticket-category-action { min-width: 90px; padding: 10px 11px; font-size: 11px; }
 }
