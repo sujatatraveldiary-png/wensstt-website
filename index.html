@@ -1146,7 +1146,7 @@ html[data-theme="christmas"] .review-card {
     target.hidden = false;
     updateActive(id);
     if (updateHash) history.replaceState(null, '', '#' + id);
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    main.scrollTo({ top: 0, behavior: 'instant' });
     closeMobileMenu();
   }
 
@@ -1154,7 +1154,7 @@ html[data-theme="christmas"] .review-card {
     for (const child of [...main.children]) child.hidden = !homeElements.includes(child);
     updateActive('home');
     if (updateHash) history.replaceState(null, '', '#home');
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    main.scrollTo({ top: 0, behavior: 'instant' });
     closeMobileMenu();
   }
 
