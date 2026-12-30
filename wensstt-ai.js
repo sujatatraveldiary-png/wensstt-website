@@ -395,6 +395,11 @@ There isn't one guaranteed best method right now. Always check /orders and marke
 Our recommendation: Don't blindly follow a meta. Find a farm with good profit margins and enough buyer demand.`;
     }
 
+    // Approved support response for farm repair requests.
+    if (/(?:fix|repair|help with|troubleshoot|not working|broken).{0,45}farm|farm.{0,45}(?:fix|repair|not working|broken)|farm issue|farm problem/.test(q)) {
+      return 'Join the discord to get your farm fixed by our staffs.';
+    }
+
     // Approved training answer: website creator.
     if (/who made (?:this|the) website|who created (?:this|the) website|website creator|who built (?:this|the) website|who developed (?:this|the) website/.test(q)) {
       return 'This website was made by Isolated. 🛠️\\n\\nThe creator\'s signature is also featured on the website!';
