@@ -6402,16 +6402,16 @@ html[data-theme="default"] .games-choice-copy strong * {
 
 /* NEON RAINBOW CURSORS — custom artwork for each pointer state. */
 html, body {
-  cursor: url("assets/neon-arrow-cursor.svg") 7 4, auto;
+  cursor: url("assets/neon-arrow-cursor.svg") 3 2, auto;
 }
 a, button, [role="button"], .build-card, .games-choice, .game-card,
 .explore-choice, .view-schematic-btn, .viewer-tool-btn,
 .download-link, summary, label[for], input[type="checkbox"], input[type="radio"] {
-  cursor: url("assets/neon-hand-cursor.svg") 19 10, pointer;
+  cursor: url("assets/neon-hand-cursor.svg") 9 5, pointer;
 }
 input:not([type="checkbox"]):not([type="radio"]), textarea, select,
 [contenteditable="true"] {
-  cursor: url("assets/neon-ibeam-cursor.svg") 32 32, text;
+  cursor: url("assets/neon-ibeam-cursor.svg") 12 12, text;
 }
 button:disabled, [aria-disabled="true"] {
   cursor: not-allowed;
