@@ -363,7 +363,7 @@
     }
 
     if (/^(hi|hello|hey|yo|sup|good morning|good evening)$/.test(q)) {
-      return 'Hey! Welcome to Wensstt. 🎄 Ask me about farms, schematics, materials, production rates, setup instructions or website tools.';
+      return 'yo how may i help you';
     }
 
     if (/^(help|what can you do|how do i use you)$/.test(q)) {
