@@ -539,8 +539,9 @@ html[data-theme="christmas"] .review-card {
   <a href="#farm-notes">Farm notes</a>
   <a href="#tools">Tools</a>
   <a href="#farm-planner">Farm planner</a>
-  <a href="#creator">Creator</a>
+  <a href="#creator">My YouTube</a>
   <a href="#reviews">Reviews</a>
+  <a href="#explore">Explore</a>
   <a href="#games">Games</a>
   <a href="#support">Support</a>
    <a href="#about">About</a>
@@ -974,6 +975,41 @@ html[data-theme="christmas"] .review-card {
 
 </section>
 
+<section class="explore-section section" id="explore">
+ <div class="explore-heading">
+  <div class="eyebrow green">THE WENSSTT NETWORK</div>
+  <h2>Explore<br><em>our services.</em></h2>
+  <p>Find schematics, community builds and trusted services from the Wensstt team.</p>
+ </div>
+ <div class="explore-picker" aria-label="Explore Wensstt services">
+  <a class="explore-choice" href="https://discord.com/channels/1080243264680099840/1491642253863555132" target="_blank" rel="noopener noreferrer">
+   <span class="explore-choice-icon" aria-hidden="true">🧱</span>
+   <span class="explore-choice-copy"><strong>More schematics by Wensstt and his team</strong><small>Discover more builds and schematics from our builders</small></span>
+   <span class="explore-choice-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="explore-choice" href="https://discord.com/channels/1080243264680099840/1498093651623153705" target="_blank" rel="noopener noreferrer">
+   <span class="explore-choice-icon" aria-hidden="true">🏗️</span>
+   <span class="explore-choice-copy"><strong>Community schematics</strong><small>Explore builds shared by the community</small></span>
+   <span class="explore-choice-arrow" aria-hidden="true">↗</span>
+  </a>
+  <div class="explore-choice explore-choice-disabled" aria-disabled="true">
+   <span class="explore-choice-icon" aria-hidden="true">🛠️</span>
+   <span class="explore-choice-copy"><strong>Building services</strong><small>Our building service is currently unavailable</small></span>
+   <span class="explore-closed-stamp">CLOSED</span>
+  </div>
+  <a class="explore-choice" href="https://discord.com/channels/1080243264680099840/1565086635685847091" target="_blank" rel="noopener noreferrer">
+   <span class="explore-choice-icon" aria-hidden="true">🤝</span>
+   <span class="explore-choice-copy"><strong>Middleman services</strong><small>Get help with trusted, secure transactions</small></span>
+   <span class="explore-choice-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="explore-choice" href="https://discord.com/channels/1080243264680099840/1521179815430848652" target="_blank" rel="noopener noreferrer">
+   <span class="explore-choice-icon" aria-hidden="true"> spawner</span>
+   <span class="explore-choice-copy"><strong>Buy/Sell spawners</strong><small>Visit the channel for spawner trading</small></span>
+   <span class="explore-choice-arrow" aria-hidden="true">↗</span>
+  </a>
+ </div>
+</section>
+
 <section class="games-section section" id="games">
  <div class="games-heading">
   <div class="eyebrow green">THE WENSSTT ARCADE</div>
@@ -1184,7 +1220,7 @@ html[data-theme="christmas"] .review-card {
   const siteFooter = document.querySelector('body > footer');
   const viewIds = [
     'builds', 'custom-viewer', 'farm-notes', 'tools', 'farm-planner',
-    'creator', 'reviews', 'games', 'community', 'support', 'about'
+    'creator', 'reviews', 'explore', 'games', 'community', 'support', 'about'
   ];
   const views = new Map(
     viewIds.map(id => [id, document.getElementById(id)]).filter(([, el]) => !!el)
