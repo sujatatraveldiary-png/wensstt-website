@@ -5617,3 +5617,19 @@ html[data-theme="christmas"] .game-back { background:#293b3b; border-color:#5363
 
 /* Keep hidden game screens hidden even when grid display rules are active. */
 #gamesPicker[hidden], #gamesGrid[hidden], #gamesGrid [data-game-panel][hidden] { display:none !important; }
+
+
+/* IQ TEST ANSWER STATES + EXPLANATION PANEL */
+.iq-feedback { margin-top:14px; padding:15px 16px; border:1px solid #b8d9b7; border-left:4px solid #368a51; border-radius:12px; background:#e6f3e3; color:#245b36; font-size:12px; line-height:1.65; }
+.iq-feedback strong { display:block; margin-bottom:5px; font-size:13px; }
+.iq-feedback p { margin:0; }
+.iq-answer.is-correct { border-color:#27864a !important; background:#dff2e2 !important; color:#155d32 !important; box-shadow:inset 0 0 0 1px #27864a; }
+.iq-answer.is-incorrect { border-color:#c83d45 !important; background:#fbe4e5 !important; color:#8d2029 !important; box-shadow:inset 0 0 0 1px #c83d45; }
+html[data-theme="night"] .iq-feedback { background:#19382b; border-color:#438b61; color:#c9f4d6; }
+html[data-theme="night"] .iq-feedback.feedback-incorrect { background:#40232d; border-color:#c45a67; color:#ffd6da; }
+html[data-theme="night"] .iq-answer.is-correct { background:#1d4932 !important; border-color:#57bd7c !important; color:#d9ffe5 !important; }
+html[data-theme="night"] .iq-answer.is-incorrect { background:#512630 !important; border-color:#df6873 !important; color:#ffe0e2 !important; }
+html[data-theme="christmas"] .iq-feedback { background:#233f32; border-color:#75a77a; color:#e1f4df; }
+html[data-theme="christmas"] .iq-feedback.feedback-incorrect { background:#48282c; border-color:#d77770; color:#ffe0dc; }
+html[data-theme="christmas"] .iq-answer.is-correct { background:#28563a !important; border-color:#76bd7b !important; color:#efffee !important; }
+html[data-theme="christmas"] .iq-answer.is-incorrect { background:#572b31 !important; border-color:#df8179 !important; color:#fff0ed !important; }
