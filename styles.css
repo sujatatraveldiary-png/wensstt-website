@@ -6407,13 +6407,13 @@ html, body,
 a, button, [role="button"], .build-card, .games-choice, .game-card,
 .explore-choice, .view-schematic-btn, .viewer-tool-btn,
 .download-link, summary, label[for] {
-  cursor: url("assets/wensstt-cursor.svg") 16 16, auto;
+  cursor: url("assets/wensstt-cursor.svg") 4 3, auto;
 }
 input, textarea, select, [contenteditable="true"] {
   cursor: text;
 }
 input[type="checkbox"], input[type="radio"], input[type="range"] {
-  cursor: url("assets/wensstt-cursor.svg") 16 16, pointer;
+  cursor: url("assets/wensstt-cursor.svg") 4 3, pointer;
 }
 button:disabled, [aria-disabled="true"] {
   cursor: not-allowed;
