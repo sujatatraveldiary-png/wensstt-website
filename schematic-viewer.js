@@ -760,138 +760,157 @@ function makeTextures(layers) {
 // MESH GENERATION
 // --------------------------------------------------
 
+
+function clipPolygonAtY(polygon, boundary, keepAbove) {
+  if (!polygon.length) return [];
+  const output = [];
+  const inside = vertex => keepAbove
+    ? vertex.y >= boundary - 1e-7
+    : vertex.y <= boundary + 1e-7;
+
+  for (let i = 0; i < polygon.length; i++) {
+    const current = polygon[i];
+    const next = polygon[(i + 1) % polygon.length];
+    const currentInside = inside(current);
+    const nextInside = inside(next);
+
+    if (currentInside && nextInside) {
+      output.push(next);
+    } else if (currentInside && !nextInside) {
+      const t = (boundary - current.y) / (next.y - current.y);
+      output.push(interpolateVertex(current, next, t));
+    } else if (!currentInside && nextInside) {
+      const t = (boundary - current.y) / (next.y - current.y);
+      output.push(interpolateVertex(current, next, t));
+      output.push(next);
+    }
+  }
+  return output;
+}
+
+function interpolateVertex(a, b, t) {
+  return {
+    x: a.x + (b.x - a.x) * t,
+    y: a.y + (b.y - a.y) * t,
+    z: a.z + (b.z - a.z) * t,
+    u: a.u + (b.u - a.u) * t,
+    v: a.v + (b.v - a.v) * t,
+    r: a.r + (b.r - a.r) * t,
+    g: a.g + (b.g - a.g) * t,
+    b: a.b + (b.b - a.b) * t
+  };
+}
+
+function addPolygonToBucket(buckets, textureLayer, yLayer, polygon, normal) {
+  if (polygon.length < 3) return;
+  const key = textureLayer + ':' + yLayer;
+  let bucket = buckets.get(key);
+  if (!bucket) {
+    bucket = {
+      layer: textureLayer,
+      yLayer,
+      positions: [],
+      uvs: [],
+      colors: [],
+      normals: [],
+      indices: []
+    };
+    buckets.set(key, bucket);
+  }
+
+  const base = bucket.positions.length / 3;
+  for (const vertex of polygon) {
+    bucket.positions.push(vertex.x, vertex.y, vertex.z);
+    bucket.uvs.push(vertex.u, vertex.v);
+    bucket.colors.push(vertex.r, vertex.g, vertex.b);
+    bucket.normals.push(normal.x, normal.y, normal.z);
+  }
+  for (let i = 1; i < polygon.length - 1; i++) {
+    bucket.indices.push(base, base + i + 1, base + i);
+  }
+}
+
+function addQuadToLayerBuckets(buckets, q, textureLayer, data) {
+  // Exported quad order is converted to perimeter order, preserving the
+  // winding used by the viewer's original two-triangle quad.
+  const order = [0, 2, 1, 3];
+  const polygon = order.map(index => ({
+    x: q.p[index * 3],
+    y: q.p[index * 3 + 1],
+    z: q.p[index * 3 + 2],
+    u: q.uv[index * 2],
+    v: q.uv[index * 2 + 1],
+    r: q.rgb[index * 3] / 255,
+    g: q.rgb[index * 3 + 1] / 255,
+    b: q.rgb[index * 3 + 2] / 255
+  }));
+
+  const p0 = polygon[0], p1 = polygon[1], p2 = polygon[2];
+  const ax = p1.x - p0.x, ay = p1.y - p0.y, az = p1.z - p0.z;
+  const bx = p2.x - p0.x, by = p2.y - p0.y, bz = p2.z - p0.z;
+  let nx = ay * bz - az * by;
+  let ny = az * bx - ax * bz;
+  let nz = ax * by - ay * bx;
+  const length = Math.hypot(nx, ny, nz) || 1;
+  const normal = { x: nx / length, y: ny / length, z: nz / length };
+
+  const minY = Math.min(...polygon.map(v => v.y));
+  const maxY = Math.max(...polygon.map(v => v.y));
+  const halfHeight = data.height / 2;
+
+  // Horizontal faces sit exactly on a layer boundary. Assign each once
+  // to the block side indicated by its normal; never duplicate geometry.
+  if (maxY - minY < 1e-6) {
+    const boundaryIndex = Math.round(minY + halfHeight);
+    const yLayer = normal.y >= 0 ? boundaryIndex - 1 : boundaryIndex;
+    if (yLayer >= 0 && yLayer < data.height) {
+      addPolygonToBucket(buckets, textureLayer, yLayer, polygon, normal);
+    }
+    return;
+  }
+
+  // Clip each face into every horizontal one-block-high slab it crosses.
+  const firstLayer = Math.max(0, Math.floor(minY + halfHeight));
+  const lastLayer = Math.min(data.height - 1, Math.floor(maxY + halfHeight));
+
+  for (let yLayer = firstLayer; yLayer <= lastLayer; yLayer++) {
+    const lower = yLayer - halfHeight;
+    const upper = lower + 1;
+    let clipped = clipPolygonAtY(polygon, lower, true);
+    clipped = clipPolygonAtY(clipped, upper, false);
+    if (clipped.length < 3) continue;
+
+    // Skip zero-area fragments that only touch a slab boundary.
+    let area = 0;
+    for (let i = 0; i < clipped.length; i++) {
+      const p = clipped[i], n = clipped[(i + 1) % clipped.length];
+      area += p.x * n.z - n.x * p.z;
+    }
+    if (Math.abs(area) < 1e-8 && Math.abs(normal.y) > 0.999) continue;
+    addPolygonToBucket(buckets, textureLayer, yLayer, clipped, normal);
+  }
+}
+
 async function addQuadBucket(quads, kind, data, requestId) {
   if (!quads.length) return;
-
   const buckets = new Map();
 
   for (const q of quads) {
-    const layer = Number(q.layer);
-
-    // Give each face exactly one owner layer. Horizontal faces sit on
-    // block boundaries: use their vertical normal to nudge the face into
-    // the block it belongs to. Never duplicate geometry across buckets,
-    // which causes z-fighting when the complete model is visible.
-    const p0 = [q.p[0], q.p[1], q.p[2]];
-    const p1 = [q.p[3], q.p[4], q.p[5]];
-    const p2 = [q.p[6], q.p[7], q.p[8]];
-    const ax = p2[0] - p0[0];
-    const az = p2[2] - p0[2];
-    const bx = p1[0] - p0[0];
-    const bz = p1[2] - p0[2];
-    const normalY = az * bx - ax * bz;
-    const centerY = (q.p[1] + q.p[4] + q.p[7] + q.p[10]) / 4;
-
-    // Top faces belong to the block immediately below their boundary;
-    // bottom faces belong to the block immediately above it.
-    const inwardY = centerY + (
-      normalY > 0.000001 ? -0.001 :
-      normalY < -0.000001 ? 0.001 : 0
-    );
-    const yLayer = Math.max(
-      0,
-      Math.min(
-        data.height - 1,
-        Math.floor(inwardY + data.height / 2)
-      )
-    );
-
-    const key = `${layer}:${yLayer}`;
-
-    if (!buckets.has(key)) {
-      buckets.set(key, {
-        layer,
-        yLayer,
-        quads: []
-      });
-    }
-
-    buckets.get(key).quads.push(q);
+    addQuadToLayerBuckets(buckets, q, Number(q.layer), data);
   }
 
   let bucketIndex = 0;
   for (const bucket of buckets.values()) {
-    const positions = [];
-    const uvs = [];
-    const colors = [];
-    const normals = [];
-    const indices = [];
-
-    for (const q of bucket.quads) {
-      const base = positions.length / 3;
-
-      for (let i = 0; i < 4; i++) {
-        positions.push(
-          q.p[i * 3],
-          q.p[i * 3 + 1],
-          q.p[i * 3 + 2]
-        );
-
-        uvs.push(
-          q.uv[i * 2],
-          q.uv[i * 2 + 1]
-        );
-
-        colors.push(
-          q.rgb[i * 3] / 255,
-          q.rgb[i * 3 + 1] / 255,
-          q.rgb[i * 3 + 2] / 255
-        );
-      }
-
-      // Flat face normals are calculated once per quad. This avoids the
-      // expensive full-geometry computeVertexNormals pass on huge farms.
-      const ax = q.p[6] - q.p[0];
-      const ay = q.p[7] - q.p[1];
-      const az = q.p[8] - q.p[2];
-      const bx = q.p[3] - q.p[0];
-      const by = q.p[4] - q.p[1];
-      const bz = q.p[5] - q.p[2];
-      let nx = ay * bz - az * by;
-      let ny = az * bx - ax * bz;
-      let nz = ax * by - ay * bx;
-      const normalLength = Math.hypot(nx, ny, nz) || 1;
-      nx /= normalLength; ny /= normalLength; nz /= normalLength;
-      for (let vertex = 0; vertex < 4; vertex++) normals.push(nx, ny, nz);
-
-      indices.push(
-        base,
-        base + 2,
-        base + 1,
-        base,
-        base + 3,
-        base + 2
-      );
-    }
-
     const geometry = new THREE.BufferGeometry();
-
-    geometry.setAttribute(
-      'position',
-      new THREE.Float32BufferAttribute(positions, 3)
-    );
-
-    geometry.setAttribute(
-      'uv',
-      new THREE.Float32BufferAttribute(uvs, 2)
-    );
-
-    geometry.setAttribute(
-      'color',
-      new THREE.Float32BufferAttribute(colors, 3)
-    );
-
-    geometry.setIndex(indices);
-    geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(bucket.positions, 3));
+    geometry.setAttribute('uv', new THREE.Float32BufferAttribute(bucket.uvs, 2));
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(bucket.colors, 3));
+    geometry.setAttribute('normal', new THREE.Float32BufferAttribute(bucket.normals, 3));
+    geometry.setIndex(bucket.indices);
 
     const texture = textureMaps[bucket.layer];
-
-    const textureKind =
-      data.textures[bucket.layer]?.kind || 'opaque';
-
-    const isTranslucent =
-      kind === 'translucent' ||
-      textureKind === 'translucent';
+    const textureKind = data.textures[bucket.layer]?.kind || 'opaque';
+    const isTranslucent = kind === 'translucent' || textureKind === 'translucent';
 
     const material = new THREE.MeshStandardMaterial({
       map: texture || null,
@@ -900,21 +919,15 @@ async function addQuadBucket(quads, kind, data, requestId) {
       metalness: 0,
       side: THREE.DoubleSide,
       transparent: isTranslucent,
-      alphaTest:
-        kind === 'opaque' && textureKind === 'cutout'
-          ? 0.45
-          : 0,
+      alphaTest: kind === 'opaque' && textureKind === 'cutout' ? 0.45 : 0,
       depthWrite: !isTranslucent
     });
 
     const mesh = new THREE.Mesh(geometry, material);
-
     mesh.userData.yLayer = bucket.yLayer;
     mesh.userData.translucent = kind === 'translucent';
-
     model.add(mesh);
 
-    // Yield periodically so large farms do not monopolise the UI thread.
     if (++bucketIndex % 2 === 0) {
       await new Promise(resolve => requestAnimationFrame(resolve));
       if (requestId !== activeRequest) return;
