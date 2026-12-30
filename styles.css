@@ -6142,3 +6142,78 @@ html[data-theme] #farmDialog .profit-result-card.is-loss span {
   color: #eaf0eb !important;
   -webkit-text-fill-color: #eaf0eb !important;
 }
+
+
+/* FARM DIALOG — screenshot-confirmed component surface corrections.
+   Do not apply one foreground colour to every result tile: profit/loss
+   cards have pale backgrounds while the surrounding calculator is dark. */
+
+/* Live tool heading and kicker: light text on the dark calculator panel. */
+html[data-theme] #farmDialog .profit-heading h3,
+html[data-theme] #farmDialog .profit-heading .profit-title,
+html[data-theme] #farmDialog .profit-heading .section-title {
+  color: #fff8ef !important;
+  -webkit-text-fill-color: #fff8ef !important;
+  opacity: 1 !important;
+}
+html[data-theme] #farmDialog .profit-kicker {
+  color: #f0b7a8 !important;
+  -webkit-text-fill-color: #f0b7a8 !important;
+  opacity: 1 !important;
+}
+html[data-theme] #farmDialog .profit-heading .section-hint {
+  color: #e0e8e5 !important;
+  -webkit-text-fill-color: #e0e8e5 !important;
+  opacity: 1 !important;
+}
+
+/* Loss/profit cards use light pastel surfaces. Their labels and values
+   must be dark, not the white text used on the surrounding dark cards. */
+html[data-theme] #farmDialog .profit-net-card.is-loss,
+html[data-theme] #farmDialog .profit-net-card.is-profit {
+  color: #26352f !important;
+}
+html[data-theme] #farmDialog .profit-net-card.is-loss strong,
+html[data-theme] #farmDialog .profit-net-card.is-loss small,
+html[data-theme] #farmDialog .profit-net-card.is-loss span,
+html[data-theme] #farmDialog .profit-net-card.is-loss p,
+html[data-theme] #farmDialog .profit-net-card.is-profit strong,
+html[data-theme] #farmDialog .profit-net-card.is-profit small,
+html[data-theme] #farmDialog .profit-net-card.is-profit span,
+html[data-theme] #farmDialog .profit-net-card.is-profit p {
+  color: #26352f !important;
+  -webkit-text-fill-color: #26352f !important;
+  opacity: 1 !important;
+}
+html[data-theme] #farmDialog .profit-net-card.is-loss strong {
+  color: #8f2925 !important;
+  -webkit-text-fill-color: #8f2925 !important;
+}
+html[data-theme] #farmDialog .profit-net-card.is-profit strong {
+  color: #176b38 !important;
+  -webkit-text-fill-color: #176b38 !important;
+}
+
+/* FAQ accordion rows are dark translucent tiles in the modal. */
+html[data-theme] #farmDialog .farm-faq-list summary,
+html[data-theme] #farmDialog .farm-faq-list summary *,
+html[data-theme] #farmDialog .farm-faq-list details p,
+html[data-theme] #farmDialog .farm-faq-list details p * {
+  color: #f0f4f1 !important;
+  -webkit-text-fill-color: #f0f4f1 !important;
+  opacity: 1 !important;
+}
+html[data-theme] #farmDialog .farm-faq-list summary::after {
+  color: #f0b7a8 !important;
+  -webkit-text-fill-color: #f0b7a8 !important;
+}
+
+/* Build note and other descriptive copy remain dark on their parchment
+   note panel; this also overrides theme-wide muted text selectors. */
+html[data-theme] #farmDialog .farm-note,
+html[data-theme] #farmDialog .farm-note *,
+html[data-theme] #farmDialog .farm-note b {
+  color: #49351f !important;
+  -webkit-text-fill-color: #49351f !important;
+  opacity: 1 !important;
+}
