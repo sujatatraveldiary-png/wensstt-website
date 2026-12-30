@@ -6596,3 +6596,26 @@ html[data-theme="default"] .header .theme-picker select option {
     min-height: 48px;
   }
 }
+
+
+/* THEME PICKER — remove the large outer panel; keep the styled control only. */
+.header .theme-picker,
+html[data-theme="night"] .header .theme-picker,
+html[data-theme="christmas"] .header .theme-picker,
+html[data-theme="default"] .header .theme-picker {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+@media (max-width: 620px) {
+  .header nav.open > .theme-picker,
+  .header .theme-picker {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 10px 0 4px !important;
+  }
+}
