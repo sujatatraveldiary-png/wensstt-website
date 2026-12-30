@@ -6703,3 +6703,38 @@ html[data-theme="default"] #farmDialog .farm-faq-list summary * {
   color: inherit !important;
   -webkit-text-fill-color: currentColor !important;
 }
+
+
+/* OVERWORLD FARM PROFIT CALCULATOR — explicit contrast on pale surfaces.
+   Keep this scoped to the default theme; Christmas and Night are unchanged. */
+html[data-theme="default"] #farmDialog .farm-profit-section,
+html[data-theme="default"] #farmDialog .farm-profit-section * {
+  opacity: 1 !important;
+}
+html[data-theme="default"] #farmDialog .farm-profit-section .profit-heading .section-hint,
+html[data-theme="default"] #farmDialog .farm-profit-section .profit-footnote {
+  color: #405b49 !important;
+  -webkit-text-fill-color: #405b49 !important;
+}
+html[data-theme="default"] #farmDialog .farm-profit-section .profit-table-head {
+  color: #405b49 !important;
+  -webkit-text-fill-color: #405b49 !important;
+}
+html[data-theme="default"] #farmDialog .farm-profit-section .profit-kicker {
+  color: #a64a3e !important;
+  -webkit-text-fill-color: #a64a3e !important;
+}
+html[data-theme="default"] #farmDialog .farm-profit-section .profit-live-label {
+  color: #204b31 !important;
+  -webkit-text-fill-color: #204b31 !important;
+  background: #e1efdb !important;
+}
+html[data-theme="default"] #farmDialog .farm-profit-section .profit-line-total {
+  color: #204b31 !important;
+  -webkit-text-fill-color: #204b31 !important;
+}
+html[data-theme="default"] #farmDialog .farm-profit-section .profit-add-button {
+  color: #204b31 !important;
+  -webkit-text-fill-color: #204b31 !important;
+  background: #e1efdb !important;
+}
