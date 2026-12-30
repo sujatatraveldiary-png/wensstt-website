@@ -1180,6 +1180,7 @@ html[data-theme="christmas"] .review-card {
   if (!main || !nav) return;
 
   const homeLogo = document.querySelector('.header .logo');
+  const siteFooter = document.querySelector('body > footer');
   const viewIds = [
     'builds', 'custom-viewer', 'farm-notes', 'tools', 'farm-planner',
     'creator', 'reviews', 'games', 'community', 'support', 'about'
@@ -1210,6 +1211,10 @@ html[data-theme="christmas"] .review-card {
     if (!target) return;
     for (const child of [...main.children]) child.hidden = child !== target;
     target.hidden = false;
+    // The site footer sits outside <main>, so hide it while an app-like
+    // sidebar view is open. This keeps the game viewport clean and prevents
+    // the footer bar from appearing beneath the game or picker.
+    if (siteFooter) siteFooter.hidden = true;
     updateActive(id);
     if (updateHash) history.replaceState(null, '', '#' + id);
     main.scrollTo({ top: 0, behavior: 'instant' });
@@ -1218,6 +1223,7 @@ html[data-theme="christmas"] .review-card {
 
   function showHome(updateHash = true) {
     for (const child of [...main.children]) child.hidden = !homeElements.includes(child);
+    if (siteFooter) siteFooter.hidden = false;
     updateActive('home');
     if (updateHash) history.replaceState(null, '', '#home');
     main.scrollTo({ top: 0, behavior: 'instant' });
