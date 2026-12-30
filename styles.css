@@ -6400,20 +6400,16 @@ html[data-theme="default"] .games-choice-copy strong * {
   -webkit-text-fill-color: currentColor !important;
 }
 
-/* WENSSTT MASCOT CURSOR — use the site's actual mascot logo.
-   The logo is the cursor in normal and clickable areas; text fields
-   retain the standard text-selection cursor. */
+/* WENSSTT CURSOR — revert to the browser's native pointer until
+   a clean, transparent mascot-shaped cursor asset is ready. */
 html, body,
 a, button, [role="button"], .build-card, .games-choice, .game-card,
 .explore-choice, .view-schematic-btn, .viewer-tool-btn,
 .download-link, summary, label[for] {
-  cursor: url("assets/wensstt-cursor.svg") 4 3, auto;
+  cursor: auto;
 }
 input, textarea, select, [contenteditable="true"] {
   cursor: text;
-}
-input[type="checkbox"], input[type="radio"], input[type="range"] {
-  cursor: url("assets/wensstt-cursor.svg") 4 3, pointer;
 }
 button:disabled, [aria-disabled="true"] {
   cursor: not-allowed;
