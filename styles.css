@@ -6619,3 +6619,33 @@ html[data-theme="default"] .header .theme-picker {
     margin: 10px 0 4px !important;
   }
 }
+
+
+/* THEME SELECTOR — remove the repeated-chevron texture seen in Overworld.
+   Use the browser's single native dropdown indicator instead of any
+   background-image inherited from theme-specific select styling. */
+.header .theme-picker select,
+html[data-theme="default"] .header .theme-picker select,
+html[data-theme="christmas"] .header .theme-picker select,
+html[data-theme="night"] .header .theme-picker select {
+  appearance: auto !important;
+  -webkit-appearance: menulist !important;
+  background-image: none !important;
+  background-repeat: no-repeat !important;
+  background-color: var(--side-control, #f8fff3);
+}
+html[data-theme="default"] .header .theme-picker select {
+  background-color: #f8fff3 !important;
+  color: #285d39 !important;
+  border-color: #a9c89e !important;
+}
+html[data-theme="christmas"] .header .theme-picker select {
+  background-color: #fff8ed !important;
+  color: #65352e !important;
+  border-color: #c99b8d !important;
+}
+html[data-theme="night"] .header .theme-picker select {
+  background-color: #111a2c !important;
+  color: #f4f1ff !important;
+  border-color: #51447d !important;
+}
