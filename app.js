@@ -703,78 +703,99 @@ window.WENSSTT_FARMS = farms;
 
 // WENSSTT ARCADE: IQ TEST + REDSTONE RHYTHM
 (() => {
-  // IQ test: a short, just-for-fun logic quiz (not a standardized IQ score).
+  // IQ test: single, predictable state machine for answer -> feedback -> next.
   const iqStart = document.getElementById('iqStart');
   const iqStatus = document.getElementById('iqStatus');
   const iqQuestion = document.getElementById('iqQuestion');
   const iqAnswers = document.getElementById('iqAnswers');
+  const iqFeedback = document.getElementById('iqFeedback');
   const iqResult = document.getElementById('iqResult');
-  if (iqStart && iqStatus && iqQuestion && iqAnswers && iqResult) {
+  if (iqStart && iqStatus && iqQuestion && iqAnswers && iqFeedback && iqResult) {
     const questions = [
-      { q:'What number comes next? 2, 4, 8, 16, …', a:['18','24','32','36'], correct:2, why:'Each number doubles. 16 × 2 = 32.' },
-      { q:'Which one does not belong?', a:['Copper','Iron','Gold','Oak'], correct:3, why:'Oak is wood; the others are metals.' },
-      { q:'If 3 machines make 3 items in 3 minutes, how long do 6 machines take to make 6 items?', a:['3 minutes','6 minutes','9 minutes','18 minutes'], correct:0, why:'Each machine makes one item in 3 minutes, so six machines make six items in 3 minutes.' },
-      { q:'Find the missing number: 1, 1, 2, 3, 5, 8, …', a:['10','11','13','16'], correct:2, why:'This is the Fibonacci sequence: add the previous two numbers. 5 + 8 = 13.' },
-      { q:'A redstone torch is on. A block next to it is powered. What happens when the torch turns off?', a:['The block stays powered forever','The block loses that power','The block becomes water','Nothing can change'], correct:1, why:'The block loses the power supplied by that torch.' }
+      { q:'What number comes next? 2, 4, 8, 16, …', a:['18','24','32','36'], correct:2, why:'The sequence doubles each time: 2 × 2 = 4, 4 × 2 = 8, and 8 × 2 = 16. So the next number is 16 × 2 = 32.' },
+      { q:'Which one does not belong?', a:['Copper','Iron','Gold','Oak'], correct:3, why:'Copper, iron and gold are metals. Oak is a type of wood, so it belongs to a different category.' },
+      { q:'If 3 machines make 3 items in 3 minutes, how long do 6 machines take to make 6 items at the same rate?', a:['3 minutes','6 minutes','9 minutes','18 minutes'], correct:0, why:'Each machine makes one item in 3 minutes. With 6 machines working at the same time, they make 6 items in those same 3 minutes.' },
+      { q:'Find the missing number: 1, 1, 2, 3, 5, 8, …', a:['10','11','13','16'], correct:2, why:'Each number is the sum of the two numbers before it. The last two are 5 and 8, and 5 + 8 = 13.' },
+      { q:'A redstone torch is powering a block. What happens to that power when the torch turns off, assuming no other source powers the block?', a:['The block stays powered forever','The block loses that power','The block becomes water','Nothing can change'], correct:1, why:'The torch was the only power source. When it turns off, it stops powering the block, so the block loses that power.' }
     ];
-    let iqIndex = 0, iqScore = 0, iqLocked = false;
-    function showIqQuestion() {
+    let iqIndex = 0, iqScore = 0, iqAnswered = false, iqRunning = false;
+
+    function renderIqQuestion() {
       const item = questions[iqIndex];
-      iqLocked = false;
+      iqAnswered = false;
       iqStatus.textContent = 'QUESTION ' + (iqIndex + 1) + ' / ' + questions.length + ' · SCORE ' + iqScore;
       iqQuestion.hidden = false;
       iqQuestion.textContent = item.q;
       iqAnswers.hidden = false;
       iqAnswers.replaceChildren();
+      iqFeedback.hidden = true;
+      iqFeedback.className = 'iq-feedback';
+      iqFeedback.textContent = '';
+      iqResult.hidden = true;
       item.a.forEach((answer,index) => {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'iq-answer';
         button.textContent = answer;
         button.addEventListener('click', () => {
-          if (iqLocked) return;
-          iqLocked = true;
+          if (iqAnswered) return;
+          iqAnswered = true;
           const correct = index === item.correct;
           if (correct) iqScore++;
           [...iqAnswers.children].forEach((choice,i) => {
             choice.disabled = true;
-            if (i === item.correct) choice.style.borderColor = '#438b43';
-            if (i === index && !correct) choice.style.borderColor = '#c64a4a';
+            if (i === item.correct) choice.classList.add('is-correct');
+            if (i === index && !correct) choice.classList.add('is-incorrect');
           });
-          iqStatus.textContent = correct ? 'NICE — THAT’S RIGHT!' : 'NOT QUITE — KEEP GOING!';
-          iqQuestion.textContent = item.q + ' ' + item.why;
-          iqStart.textContent = iqIndex === questions.length - 1 ? 'SEE MY RESULT ↗' : 'NEXT QUESTION ↗';
+          iqStatus.textContent = correct ? '✓ CORRECT · SCORE ' + iqScore : '✕ NOT QUITE · SCORE ' + iqScore;
+          iqFeedback.hidden = false;
+          iqFeedback.className = 'iq-feedback ' + (correct ? 'feedback-correct' : 'feedback-incorrect');
+          const heading = document.createElement('strong');
+          heading.textContent = correct ? 'Correct answer!' : 'Not quite — here’s why:';
+          const explanation = document.createElement('p');
+          explanation.textContent = item.why;
+          iqFeedback.replaceChildren(heading, explanation);
+          iqStart.textContent = iqIndex === questions.length - 1 ? 'VIEW FINAL SCORE ↗' : 'NEXT QUESTION ↗';
           iqStart.hidden = false;
-          iqStart.onclick = () => {
-            iqIndex++;
-            if (iqIndex < questions.length) {
-              showIqQuestion();
-              iqStart.hidden = true;
-              iqStart.onclick = null;
-            } else {
-              iqQuestion.hidden = true;
-              iqAnswers.hidden = true;
-              iqResult.hidden = false;
-              const rating = iqScore === 5 ? 'Redstone mastermind!' : iqScore >= 3 ? 'Sharp thinking!' : 'Keep practising — you’ve got this.';
-              iqResult.textContent = 'You scored ' + iqScore + ' / 5. ' + rating;
-              iqStatus.textContent = 'CHALLENGE COMPLETE';
-              iqStart.textContent = 'TRY AGAIN ↗';
-              iqStart.onclick = resetIq;
-            }
-          };
         });
         iqAnswers.appendChild(button);
       });
-    }
-    function resetIq() {
-      iqIndex = 0; iqScore = 0; iqResult.hidden = true;
-      showIqQuestion();
+      iqStart.textContent = 'CHOOSE AN ANSWER';
       iqStart.hidden = true;
-      iqStart.onclick = null;
     }
+
+    function finishIq() {
+      iqRunning = false;
+      iqQuestion.hidden = true;
+      iqAnswers.hidden = true;
+      iqFeedback.hidden = true;
+      iqResult.hidden = false;
+      const rating = iqScore === 5 ? 'Perfect run — redstone mastermind!' : iqScore >= 3 ? 'Nice work — sharp thinking!' : 'Keep practising — you’ll get even sharper.';
+      iqResult.textContent = 'You scored ' + iqScore + ' / ' + questions.length + '. ' + rating;
+      iqStatus.textContent = 'CHALLENGE COMPLETE';
+      iqStart.textContent = 'PLAY AGAIN ↗';
+      iqStart.hidden = false;
+    }
+
+    function startIq() {
+      iqIndex = 0;
+      iqScore = 0;
+      iqRunning = true;
+      renderIqQuestion();
+    }
+
     iqStart.addEventListener('click', () => {
-      resetIq();
-      iqStart.hidden = true;
+      if (!iqRunning) {
+        startIq();
+        return;
+      }
+      if (!iqAnswered) return;
+      if (iqIndex < questions.length - 1) {
+        iqIndex++;
+        renderIqQuestion();
+      } else {
+        finishIq();
+      }
     });
   }
 
