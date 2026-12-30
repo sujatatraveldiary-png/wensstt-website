@@ -5977,3 +5977,129 @@ html[data-theme="default"] .game-meta,
 html[data-theme="default"] .rhythm-footer {
   color: #405b49 !important;
 }
+
+
+/* ==========================================================
+   SCREENSHOT-DRIVEN CONTRAST FIXES
+   Corrected after inspecting the actual Christmas and Overworld
+   screenshots. These selectors target the real dark/light surfaces.
+========================================================== */
+
+/* FARM DETAIL DIALOG: the modal content is dark in Christmas too.
+   Prevent global theme heading colours from turning the title and
+   specification values dark green on the dark modal background. */
+html[data-theme="default"] #farmDialog .farm-dialog-content,
+html[data-theme="christmas"] #farmDialog .farm-dialog-content,
+html[data-theme="night"] #farmDialog .farm-dialog-content {
+  color: #f4f6f8 !important;
+}
+html[data-theme="default"] #farmDialog .farm-dialog-content h2,
+html[data-theme="default"] #farmDialog .farm-detail-section > h3,
+html[data-theme="default"] #farmDialog .farm-stat strong,
+html[data-theme="default"] #farmDialog .scenario-grid strong,
+html[data-theme="default"] #farmDialog .schematic-copy b,
+html[data-theme="christmas"] #farmDialog .farm-dialog-content h2,
+html[data-theme="christmas"] #farmDialog .farm-detail-section > h3,
+html[data-theme="christmas"] #farmDialog .farm-stat strong,
+html[data-theme="christmas"] #farmDialog .scenario-grid strong,
+html[data-theme="christmas"] #farmDialog .schematic-copy b,
+html[data-theme="night"] #farmDialog .farm-dialog-content h2,
+html[data-theme="night"] #farmDialog .farm-detail-section > h3,
+html[data-theme="night"] #farmDialog .farm-stat strong,
+html[data-theme="night"] #farmDialog .scenario-grid strong,
+html[data-theme="night"] #farmDialog .schematic-copy b {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+}
+html[data-theme="default"] #farmDialog .farm-dialog-content > .eyebrow,
+html[data-theme="christmas"] #farmDialog .farm-dialog-content > .eyebrow,
+html[data-theme="night"] #farmDialog .farm-dialog-content > .eyebrow {
+  color: #f0c99f !important;
+  -webkit-text-fill-color: #f0c99f !important;
+  opacity: 1 !important;
+}
+html[data-theme="default"] #farmDialog .farm-stat small,
+html[data-theme="default"] #farmDialog .scenario-grid small,
+html[data-theme="default"] #farmDialog .schematic-copy small,
+html[data-theme="christmas"] #farmDialog .farm-stat small,
+html[data-theme="christmas"] #farmDialog .scenario-grid small,
+html[data-theme="christmas"] #farmDialog .schematic-copy small,
+html[data-theme="night"] #farmDialog .farm-stat small,
+html[data-theme="night"] #farmDialog .scenario-grid small,
+html[data-theme="night"] #farmDialog .schematic-copy small {
+  color: #dce3eb !important;
+  -webkit-text-fill-color: #dce3eb !important;
+  opacity: 1 !important;
+}
+
+/* SPAWNER CALCULATOR: the tool card is pale, so its tiny
+   monospaced heading must be dark, not washed-out sage. */
+html[data-theme="default"] .tools .tool .tool-head,
+html[data-theme="christmas"] .tools .tool .tool-head,
+html[data-theme="night"] .tools .tool .tool-head {
+  color: #33483a !important;
+  -webkit-text-fill-color: #33483a !important;
+  opacity: 1 !important;
+}
+html[data-theme="default"] .tools .tool .tool-head span:first-child,
+html[data-theme="christmas"] .tools .tool .tool-head span:first-child,
+html[data-theme="night"] .tools .tool .tool-head span:first-child {
+  color: #33483a !important;
+  -webkit-text-fill-color: #33483a !important;
+}
+
+/* CREATOR VIDEO CTA: force the actual text node, not only its parent,
+   to white on the saturated red YouTube button. */
+html[data-theme] .creator-action,
+html[data-theme] .creator-action span,
+html[data-theme] .creator-action b,
+html[data-theme] .creator-action:visited,
+html[data-theme] .creator-action:hover {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* GAME TITLES: the game panels are dark in Christmas, so override
+   the global green heading colour for both game cards and picker. */
+html[data-theme="christmas"] .game-card h3,
+html[data-theme="christmas"] .games-choice h3,
+html[data-theme="christmas"] .games-choice-copy strong,
+html[data-theme="default"] .game-card h3,
+html[data-theme="default"] .games-choice h3,
+html[data-theme="default"] .games-choice-copy strong,
+html[data-theme="night"] .game-card h3,
+html[data-theme="night"] .games-choice h3,
+html[data-theme="night"] .games-choice-copy strong {
+  color: #fff6eb !important;
+  -webkit-text-fill-color: #fff6eb !important;
+  opacity: 1 !important;
+}
+html[data-theme="christmas"] .game-card .game-tag,
+html[data-theme="christmas"] .games-choice .game-tag,
+html[data-theme="default"] .game-card .game-tag,
+html[data-theme="default"] .games-choice .game-tag,
+html[data-theme="night"] .game-card .game-tag,
+html[data-theme="night"] .games-choice .game-tag {
+  color: #ffd4a8 !important;
+  -webkit-text-fill-color: #ffd4a8 !important;
+}
+
+/* ABOUT SIGNATURE: warm gold disappeared against the pale cream
+   background. Use a deep cocoa-red in Christmas mode. */
+html[data-theme="christmas"] .about-signature {
+  color: #7b302b !important;
+  -webkit-text-fill-color: #7b302b !important;
+  text-shadow: none !important;
+}
+
+/* Ensure the above fixes also apply when headings/text are nested
+   in spans created by the interactive game and farm templates. */
+html[data-theme] #farmDialog .farm-stat strong *,
+html[data-theme] #farmDialog .scenario-grid strong *,
+html[data-theme] .game-card h3 *,
+html[data-theme] .games-choice-copy strong * {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
