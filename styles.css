@@ -5614,3 +5614,6 @@ html[data-theme="christmas"] .games-choice-copy small { color:#d8c9bd; }
 html[data-theme="christmas"] .game-back { background:#293b3b; border-color:#53635a; color:#fff4e8; }
 @media(max-width:760px) { .games-picker { grid-template-columns:1fr; gap:13px; }.games-choice{min-height:92px;padding:17px}.games-grid.game-open{max-width:100%} }
 @media(prefers-reduced-motion:reduce) { .games-choice{transition:none} }
+
+/* Keep hidden game screens hidden even when grid display rules are active. */
+#gamesPicker[hidden], #gamesGrid[hidden], #gamesGrid [data-game-panel][hidden] { display:none !important; }
