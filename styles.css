@@ -4176,3 +4176,25 @@ html[data-theme="default"] .creator-heading p {
   border-radius: 0;
   filter: none;
 }
+
+
+/* Wensstt mascot replaces the header's W lettermark */
+.header .logo-icon {
+  display: block !important;
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  line-height: 0 !important;
+}
+.header .logo-icon img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
