@@ -38,6 +38,7 @@ let currentData = null;
 let previousFrameTime = 0;
 // Shared world-space plane for exact cumulative layer reveal.
 const layerClipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+const layerClipPlanes = [layerClipPlane];
 
 // --------------------------------------------------
 // STATUS OVERLAY
@@ -950,8 +951,8 @@ function updateLayerVisibility() {
   for (const mesh of model.children) {
     if (useExactClip) {
       mesh.visible = true;
-      if (mesh.material.clippingPlanes !== [layerClipPlane]) {
-        mesh.material.clippingPlanes = [layerClipPlane];
+      if (mesh.material.clippingPlanes?.[0] !== layerClipPlane) {
+        mesh.material.clippingPlanes = layerClipPlanes;
         mesh.material.needsUpdate = true;
       }
     } else {
