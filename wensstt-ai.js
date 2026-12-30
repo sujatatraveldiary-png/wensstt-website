@@ -378,6 +378,23 @@ Please join our Discord and open a support ticket. The Wensstt staff can help yo
       return answerAllFarms();
     }
 
+    // Approved training answer: DonutSMP current meta.
+    if (/what(?:s| is) the meta right now|current meta|meta right now|donutsmp meta/.test(q)) {
+      return `The DonutSMP meta is constantly changing because the economy depends on supply and demand.
+
+Some methods players are currently discussing:
+
+• Moss / Mossy Cobblestone: Passive farming with good scaling potential.
+• Name Tag Crafters: A newer crafting strategy, but profitability depends heavily on market demand.
+• Bone Block Farms: Useful for generating income and supplying moss farms.
+• Sugarcane Farms: Can supply paper for Name Tag Crafters.
+• Auction House Flipping: Buy undervalued items and resell them for profit.
+
+There isn't one guaranteed best method right now. Always check /orders and market prices before investing.
+
+Our recommendation: Don't blindly follow a meta. Find a farm with good profit margins and enough buyer demand.`;
+    }
+
     if (/most profitable|highest profit|best profit|profit ranking/.test(q)) {
       return answerProfitQuestion();
     }
