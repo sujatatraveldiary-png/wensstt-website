@@ -3870,11 +3870,25 @@ html[data-theme="night"] .ticket-center-panel .ticket-selected-main p {
 
 /* App-like sidebar navigation: hidden sections must never leak through
    component display rules in any theme. */
-main#home > [hidden] {
+main#home > [hidden],
+main#home > section[hidden],
+main#home > div[hidden] {
   display: none !important;
 }
-main#home > section:not([hidden]) {
-  display: block;
+
+/* The selected category occupies the app viewport. Only its own long
+   content can scroll; the document cannot scroll into another category. */
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+main#home {
+  height: calc(100dvh - 36px);
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
 }
 
 
