@@ -768,20 +768,14 @@ async function addQuadBucket(quads, kind, data, requestId) {
   for (const q of quads) {
     const layer = Number(q.layer);
 
-    const centerY = (
-      q.p[1] +
-      q.p[4] +
-      q.p[7] +
-      q.p[10]
-    ) / 4;
-
+    // Use the lowest vertex of the face. Its centre can sit on the
+    // next layer for top faces, which hid those faces in the layer slider.
+    const bottomY = Math.min(q.p[1], q.p[4], q.p[7], q.p[10]);
     const yLayer = Math.max(
       0,
       Math.min(
         data.height - 1,
-        Math.floor(
-          centerY + data.height / 2 + 0.0001
-        )
+        Math.floor(bottomY + data.height / 2 + 0.0001)
       )
     );
 
