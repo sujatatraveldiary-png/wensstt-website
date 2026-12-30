@@ -6376,3 +6376,26 @@ main#home.category-view-entering {
 @media (prefers-reduced-motion: reduce) {
   .replay-bumper, .replay-bumper::before, .replay-bumper-mark { animation: none !important; }
 }
+
+/* GAMES — Overworld/default cards are pale, so keep their titles and
+   category pills dark. Christmas and Night use dark game cards and keep
+   their light foreground palette. */
+html[data-theme="default"] .game-card h3,
+html[data-theme="default"] .games-choice h3,
+html[data-theme="default"] .games-choice-copy strong {
+  color: #214b31 !important;
+  -webkit-text-fill-color: #214b31 !important;
+  opacity: 1 !important;
+}
+html[data-theme="default"] .game-card .game-tag,
+html[data-theme="default"] .games-choice .game-tag {
+  color: #285d39 !important;
+  -webkit-text-fill-color: #285d39 !important;
+  background: #e1efdb !important;
+  opacity: 1 !important;
+}
+html[data-theme="default"] .game-card h3 *,
+html[data-theme="default"] .games-choice-copy strong * {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
