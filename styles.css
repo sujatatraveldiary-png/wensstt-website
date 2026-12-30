@@ -6399,3 +6399,23 @@ html[data-theme="default"] .games-choice-copy strong * {
   color: inherit !important;
   -webkit-text-fill-color: currentColor !important;
 }
+
+/* WENSSTT CURSOR — Minecraft-style crosshair across the site,
+   with familiar pointer and text cursors for interactive controls. */
+html, body {
+  cursor: crosshair;
+}
+a, button, [role="button"], .build-card, .games-choice, .game-card,
+.explore-choice, .view-schematic-btn, .viewer-tool-btn,
+.download-link, summary, label[for] {
+  cursor: pointer;
+}
+input, textarea, select, [contenteditable="true"] {
+  cursor: text;
+}
+input[type="checkbox"], input[type="radio"], input[type="range"] {
+  cursor: pointer;
+}
+button:disabled, [aria-disabled="true"] {
+  cursor: not-allowed;
+}
