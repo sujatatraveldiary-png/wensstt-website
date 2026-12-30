@@ -5633,3 +5633,13 @@ html[data-theme="christmas"] .iq-feedback { background:#233f32; border-color:#75
 html[data-theme="christmas"] .iq-feedback.feedback-incorrect { background:#48282c; border-color:#d77770; color:#ffe0dc; }
 html[data-theme="christmas"] .iq-answer.is-correct { background:#28563a !important; border-color:#76bd7b !important; color:#efffee !important; }
 html[data-theme="christmas"] .iq-answer.is-incorrect { background:#572b31 !important; border-color:#df8179 !important; color:#fff0ed !important; }
+
+
+/* IQ TEST MULTI-LEVEL TIMER AND RESULT STATES */
+.iq-timer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px;padding:11px 14px;border:1px solid #cbdcc6;border-radius:11px;background:#e8f1e4;color:#285d39;font:800 10px 'DM Mono',monospace;letter-spacing:.08em}
+.iq-timer strong{font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.iq-timer.timer-low{background:#fbe4e5;border-color:#d8757a;color:#a52b35}
+.game-result{white-space:pre-line}
+html[data-theme="night"] .iq-timer{background:#25213b;border-color:#594b82;color:#e9ddff}
+html[data-theme="christmas"] .iq-timer{background:#29463b;border-color:#53635a;color:#fff4e8}
+@media(prefers-reduced-motion:reduce){.iq-timer{transition:none}}
