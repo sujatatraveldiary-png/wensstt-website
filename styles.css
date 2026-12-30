@@ -3876,3 +3876,12 @@ main#home > [hidden] {
 main#home > section:not([hidden]) {
   display: block;
 }
+
+
+/* Keep inactive app views completely out of layout in every theme.
+   Do not change the visual styling of the active Home/About/Reviews views. */
+main#home > [hidden],
+main#home > section[hidden],
+main#home > div[hidden] {
+  display: none !important;
+}
