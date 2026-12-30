@@ -4054,3 +4054,94 @@ html[data-theme="christmas"] .header .discord {
 @media (prefers-reduced-motion: reduce) {
   .header .discord { transition: none !important; }
 }
+
+
+/* YouTube channel identity and high-contrast creator actions */
+.creator-icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 20px !important;
+  color: #ff0033 !important;
+}
+.creator-icon svg {
+  display: block;
+  width: 58px;
+  height: 58px;
+  filter: drop-shadow(0 5px 9px rgba(255,0,51,.18));
+}
+.creator-kicker {
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.creator-card h3,
+.creator-video h3 {
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+.creator-card p,
+.creator-heading p {
+  font-size: 14px !important;
+  line-height: 1.8 !important;
+}
+.creator-action {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 12px;
+  background: linear-gradient(135deg,#ff2448 0%,#d9002b 100%);
+  color: #fff !important;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .09em;
+  text-decoration: none !important;
+  box-shadow: 0 4px 0 #8d1027, 0 9px 20px rgba(255,0,51,.16);
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+.creator-action svg {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+}
+.creator-action b {
+  font-size: 16px;
+  color: #fff;
+  margin-left: 2px;
+}
+.creator-action:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #8d1027, 0 13px 24px rgba(255,0,51,.22);
+  text-decoration: none !important;
+}
+.creator-action:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #8d1027;
+}
+.creator-watch {
+  margin-top: 14px !important;
+  font-family: inherit !important;
+}
+html[data-theme="default"] .creator-action,
+html[data-theme="christmas"] .creator-action,
+html[data-theme="night"] .creator-action {
+  color: #fff !important;
+}
+html[data-theme="night"] .creator-card p,
+html[data-theme="night"] .creator-heading p {
+  color: #c3cbe0 !important;
+}
+html[data-theme="default"] .creator-card p,
+html[data-theme="default"] .creator-heading p {
+  color: #526b59 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .creator-action { transition: none; }
+}
