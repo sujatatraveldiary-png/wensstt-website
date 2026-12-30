@@ -4418,3 +4418,36 @@ html[data-theme="night"] .farm-card .build-info .build-meta,
 html[data-theme="night"] .farm-card .build-info .build-bottom,
 html[data-theme="night"] .farm-card .build-info .build-bottom span { color: #d5deef !important; }
 html[data-theme="night"] .farm-card .build-info .build-bottom b { color: #c7b2ff !important; }
+
+
+/* WENSSTT REVIEW CAROUSEL LAYOUT FIX — stable sizing on first render */
+/* Give the flex track a definite viewport width. Without this, percentage
+   flex-bases resolve against the track's intrinsic content width and a card
+   can expand to almost the entire row on the first visible render. */
+.reviews-window {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.reviews-track {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex: 0 0 100%;
+  max-width: 100%;
+  align-items: stretch;
+}
+.reviews-track > .review-card {
+  flex-shrink: 0;
+  min-width: 0;
+}
+@media (max-width: 850px) {
+  .reviews-track > .review-card {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+@media (max-width: 600px) {
+  .reviews-track > .review-card {
+    flex-basis: 100%;
+  }
+}
