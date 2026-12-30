@@ -3556,3 +3556,100 @@ html[data-theme="default"] .ticket-center-panel .ticket-category-name h3,
 html[data-theme="night"] .ticket-center-panel .ticket-category-name h3 {
   color: #f5f6fb;
 }
+
+
+/* =====================================================
+   ACCESSIBILITY CONTRAST AUDIT — TICKET CENTER
+   The ticket panel is intentionally dark in every theme,
+   so every text element inside it must use light colours.
+===================================================== */
+.ticket-center-panel,
+html[data-theme="default"] .ticket-center-panel,
+html[data-theme="christmas"] .ticket-center-panel,
+html[data-theme="night"] .ticket-center-panel {
+  background: #232329 !important;
+  color: #f5f6fb !important;
+}
+.ticket-center-panel .ticket-center-server,
+.ticket-center-panel .ticket-center-subtitle,
+.ticket-center-panel .ticket-category-name h3,
+.ticket-center-panel .ticket-category p,
+.ticket-center-panel .ticket-center-footnote,
+html[data-theme="default"] .ticket-center-panel .ticket-center-server,
+html[data-theme="default"] .ticket-center-panel .ticket-center-subtitle,
+html[data-theme="default"] .ticket-center-panel .ticket-category-name h3,
+html[data-theme="default"] .ticket-center-panel .ticket-category p,
+html[data-theme="default"] .ticket-center-panel .ticket-center-footnote,
+html[data-theme="christmas"] .ticket-center-panel .ticket-center-server,
+html[data-theme="christmas"] .ticket-center-panel .ticket-center-subtitle,
+html[data-theme="christmas"] .ticket-center-panel .ticket-category-name h3,
+html[data-theme="christmas"] .ticket-center-panel .ticket-category p,
+html[data-theme="christmas"] .ticket-center-panel .ticket-center-footnote,
+html[data-theme="night"] .ticket-center-panel .ticket-center-server,
+html[data-theme="night"] .ticket-center-panel .ticket-center-subtitle,
+html[data-theme="night"] .ticket-center-panel .ticket-category-name h3,
+html[data-theme="night"] .ticket-center-panel .ticket-category p,
+html[data-theme="night"] .ticket-center-panel .ticket-center-footnote {
+  color: #f1f3f8 !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #f1f3f8 !important;
+}
+.ticket-center-panel .ticket-center-subtitle,
+.ticket-center-panel .ticket-category p,
+.ticket-center-panel .ticket-center-footnote {
+  color: #c5cad5 !important;
+  -webkit-text-fill-color: #c5cad5 !important;
+}
+.ticket-center-panel .ticket-center-server {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.ticket-center-panel .ticket-category-name h3 {
+  font-weight: 850 !important;
+  letter-spacing: -.025em;
+}
+.ticket-center-panel .ticket-category-action,
+.ticket-center-panel .ticket-category-action:visited {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: #3b3a43 !important;
+  border-color: rgba(255,255,255,.13) !important;
+}
+.ticket-center-panel .ticket-category-action span {
+  color: #ffd19a !important;
+  -webkit-text-fill-color: #ffd19a !important;
+}
+.ticket-center-panel .ticket-category-action:hover,
+.ticket-center-panel .ticket-category-action:focus-visible {
+  color: #ffffff !important;
+  background: #514e5a !important;
+  outline: 2px solid #ffd19a;
+  outline-offset: 2px;
+}
+.ticket-center-panel .ticket-category {
+  border-bottom-color: rgba(255,255,255,.14) !important;
+}
+.ticket-center-panel .ticket-center-intro {
+  border-bottom-color: rgba(255,255,255,.16) !important;
+}
+
+/* The page-level Ticket Center heading sits on the page background,
+   so retain theme-appropriate high contrast outside the dark panel. */
+html[data-theme="default"] .ticket-center-heading h2 {
+  color: #173d2b !important;
+}
+html[data-theme="default"] .ticket-center-heading p {
+  color: #405b49 !important;
+}
+html[data-theme="christmas"] .ticket-center-heading h2 {
+  color: #173d2b !important;
+}
+html[data-theme="christmas"] .ticket-center-heading p {
+  color: #405b49 !important;
+}
+html[data-theme="night"] .ticket-center-heading h2 {
+  color: #f5f6ff !important;
+}
+html[data-theme="night"] .ticket-center-heading p {
+  color: #c5cde0 !important;
+}
