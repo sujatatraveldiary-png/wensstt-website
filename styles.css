@@ -3653,3 +3653,162 @@ html[data-theme="night"] .ticket-center-heading h2 {
 html[data-theme="night"] .ticket-center-heading p {
   color: #c5cde0 !important;
 }
+
+
+/* Ticket categories: select one to reveal only its details. */
+.ticket-category-picker {
+  display: grid;
+  gap: 10px;
+  padding: 20px 0 4px;
+}
+.ticket-choice {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 17px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 12px;
+  background: #2b2b33;
+  color: #f5f6fb;
+  text-align: left;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.ticket-choice:hover,
+.ticket-choice:focus-visible {
+  background: #383741;
+  border-color: #d6aa7b;
+  transform: translateX(3px);
+  outline: none;
+}
+.ticket-choice:focus-visible {
+  box-shadow: 0 0 0 3px rgba(214,170,123,.25);
+}
+.ticket-choice-icon {
+  flex: 0 0 42px;
+  width: 42px;
+  text-align: center;
+  font-size: 27px;
+}
+.ticket-choice-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.ticket-choice-copy strong {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: 17px;
+  font-weight: 850;
+}
+.ticket-choice-copy small {
+  color: #c9cbd4 !important;
+  -webkit-text-fill-color: #c9cbd4 !important;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.ticket-choice-arrow {
+  color: #f0bd83;
+  font-size: 27px;
+  line-height: 1;
+}
+.ticket-selected {
+  padding: 20px 0 4px;
+}
+.ticket-selected[hidden],
+.ticket-category-picker[hidden],
+.ticket-center-footnote[hidden] {
+  display: none !important;
+}
+.ticket-back {
+  border: 0;
+  padding: 8px 0;
+  margin-bottom: 22px;
+  background: transparent;
+  color: #f0bd83;
+  font: 800 11px "DM Mono", monospace;
+  letter-spacing: .08em;
+  cursor: pointer;
+}
+.ticket-back:hover { color: #ffffff; }
+.ticket-selected-main {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 23px;
+}
+.ticket-selected-icon {
+  width: 66px;
+  height: 66px;
+  flex: 0 0 66px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: #383741;
+  font-size: 35px;
+}
+.ticket-selected-kicker {
+  color: #c9cbd4;
+  font: 700 10px "DM Mono", monospace;
+  letter-spacing: .12em;
+}
+.ticket-selected-main h3 {
+  margin: 6px 0;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 850;
+}
+.ticket-selected-main p {
+  margin: 0;
+  color: #c9cbd4 !important;
+  -webkit-text-fill-color: #c9cbd4 !important;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.ticket-selected-open {
+  min-height: 50px;
+  width: fit-content;
+  max-width: 100%;
+}
+.ticket-selected-note {
+  margin: 17px 0 0;
+  color: #c1c4ce !important;
+  font-size: 12px;
+  line-height: 1.6;
+}
+html[data-theme="default"] .ticket-center-panel .ticket-choice,
+html[data-theme="christmas"] .ticket-center-panel .ticket-choice,
+html[data-theme="night"] .ticket-center-panel .ticket-choice {
+  background: #2b2b33 !important;
+  color: #ffffff !important;
+}
+html[data-theme="default"] .ticket-center-panel .ticket-choice-copy strong,
+html[data-theme="christmas"] .ticket-center-panel .ticket-choice-copy strong,
+html[data-theme="night"] .ticket-center-panel .ticket-choice-copy strong,
+html[data-theme="default"] .ticket-center-panel .ticket-selected-main h3,
+html[data-theme="christmas"] .ticket-center-panel .ticket-selected-main h3,
+html[data-theme="night"] .ticket-center-panel .ticket-selected-main h3 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html[data-theme="default"] .ticket-center-panel .ticket-choice-copy small,
+html[data-theme="christmas"] .ticket-center-panel .ticket-choice-copy small,
+html[data-theme="night"] .ticket-center-panel .ticket-choice-copy small,
+html[data-theme="default"] .ticket-center-panel .ticket-selected-main p,
+html[data-theme="christmas"] .ticket-center-panel .ticket-selected-main p,
+html[data-theme="night"] .ticket-center-panel .ticket-selected-main p {
+  color: #c9cbd4 !important;
+  -webkit-text-fill-color: #c9cbd4 !important;
+}
+@media (max-width: 520px) {
+  .ticket-choice { padding: 13px 12px; gap: 10px; }
+  .ticket-choice-icon { width: 34px; flex-basis: 34px; font-size: 23px; }
+  .ticket-choice-copy strong { font-size: 15px; }
+  .ticket-choice-copy small { font-size: 12px; }
+  .ticket-selected-icon { width: 54px; height: 54px; flex-basis: 54px; font-size: 29px; }
+  .ticket-selected-open { width: 100%; }
+}
