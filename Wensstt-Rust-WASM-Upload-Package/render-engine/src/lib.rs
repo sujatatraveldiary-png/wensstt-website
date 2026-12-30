@@ -53,19 +53,41 @@ fn build_mesh(
     Ok((schematic, textures, mesh))
 }
 
-fn quad_json(q: &Quad) -> serde_json::Value {
-    let positions: Vec<f32> = q.pos.iter().flat_map(|p| p.iter().copied()).collect();
-    let uvs: Vec<f32> = (0..4).flat_map(|i| q.uv(i)).collect();
-    let rgb: Vec<u8> = q.rgb.iter().flat_map(|c| c.iter().copied()).collect();
+#[derive(serde::Serialize)]
+struct QuadExport {
+    p: [f32; 12],
+    uv: [f32; 8],
+    layer: u16,
+    grid: u8,
+    flags: u8,
+    rgb: [u8; 12],
+}
 
-    serde_json::json!({
-        "p": positions,
-        "uv": uvs,
-        "layer": q.layer,
-        "grid": q.grid,
-        "flags": q.flags,
-        "rgb": rgb
-    })
+impl From<&Quad> for QuadExport {
+    fn from(q: &Quad) -> Self {
+        Self {
+            p: std::array::from_fn(|i| q.pos[i / 3][i % 3]),
+            uv: std::array::from_fn(|i| {
+                let v = q.uv(i / 2);
+                v[i % 2]
+            }),
+            layer: q.layer,
+            grid: q.grid,
+            flags: q.flags,
+            rgb: std::array::from_fn(|i| q.rgb[i / 3][i % 3]),
+        }
+    }
+}
+
+fn write_quad_array(out: &mut Vec<u8>, quads: &[Quad]) -> Result<(), JsValue> {
+    out.push(b'[');
+    for (index, quad) in quads.iter().enumerate() {
+        if index != 0 { out.push(b','); }
+        serde_json::to_writer(&mut *out, &QuadExport::from(quad))
+            .map_err(|e| JsValue::from_str(&e.to_string()))?;
+    }
+    out.push(b']');
+    Ok(())
 }
 
 /// Existing textured PNG renderer. Kept for compatibility with the current site.
@@ -141,37 +163,43 @@ pub fn export_litematic(
 
     let (schematic, textures, mesh) = build_mesh(schematic_bytes, client_jar_bytes)?;
 
-    let texture_layers: Vec<serde_json::Value> = textures.snapshot()
-        .iter()
-        .map(|layer| {
-            let rgba = &layer.pixels[..SIZE * SIZE * 4];
-            let kind = match layer.kind {
-                Kind::Opaque => "opaque",
-                Kind::Cutout => "cutout",
-                Kind::Translucent => "translucent",
-            };
-            serde_json::json!({
-                "kind": kind,
-                "grid": layer.grid,
-                "rgba": rgba
-            })
-        })
-        .collect();
+    let layers = textures.snapshot();
+    let mut output = Vec::with_capacity(
+        mesh.quads().saturating_mul(190)
+            .saturating_add(layers.len().saturating_mul(SIZE * SIZE * 4))
+            .saturating_add(512)
+    );
 
-    let opaque: Vec<serde_json::Value> = mesh.opaque.iter().map(quad_json).collect();
-    let translucent: Vec<serde_json::Value> = mesh.translucent.iter().map(quad_json).collect();
-
-    let data = serde_json::json!({
-        "width": schematic.size_x,
-        "height": schematic.size_y,
-        "depth": schematic.size_z,
-        "blockCount": schematic.block_count(),
-        "meshSize": mesh.size,
-        "opaque": opaque,
-        "translucent": translucent,
-        "textures": texture_layers
-    });
-
-    serde_json::to_string(&data)
-        .map_err(|e| JsValue::from_str(&e.to_string()))
+    // Stream quads directly into the output. Building a serde_json::Value
+    // for every face duplicated the entire mesh in WASM memory.
+    output.extend_from_slice(b"{\"width\":");
+    serde_json::to_writer(&mut output, &schematic.size_x).map_err(|e| JsValue::from_str(&e.to_string()))?;
+    output.extend_from_slice(b",\"height\":");
+    serde_json::to_writer(&mut output, &schematic.size_y).map_err(|e| JsValue::from_str(&e.to_string()))?;
+    output.extend_from_slice(b",\"depth\":");
+    serde_json::to_writer(&mut output, &schematic.size_z).map_err(|e| JsValue::from_str(&e.to_string()))?;
+    output.extend_from_slice(b",\"blockCount\":");
+    serde_json::to_writer(&mut output, &schematic.block_count()).map_err(|e| JsValue::from_str(&e.to_string()))?;
+    output.extend_from_slice(b",\"meshSize\":");
+    serde_json::to_writer(&mut output, &mesh.size).map_err(|e| JsValue::from_str(&e.to_string()))?;
+    output.extend_from_slice(b",\"opaque\":");
+    write_quad_array(&mut output, &mesh.opaque)?;
+    output.extend_from_slice(b",\"translucent\":");
+    write_quad_array(&mut output, &mesh.translucent)?;
+    output.extend_from_slice(b",\"textures\":[");
+    for (index, layer) in layers.iter().enumerate() {
+        if index != 0 { output.push(b','); }
+        let kind = match layer.kind {
+            Kind::Opaque => "opaque",
+            Kind::Cutout => "cutout",
+            Kind::Translucent => "translucent",
+        };
+        serde_json::to_writer(&mut output, &serde_json::json!({
+            "kind": kind,
+            "grid": layer.grid,
+            "rgba": &layer.pixels[..SIZE * SIZE * 4]
+        })).map_err(|e| JsValue::from_str(&e.to_string()))?;
+    }
+    output.extend_from_slice(b"]}");
+    String::from_utf8(output).map_err(|e| JsValue::from_str(&e.to_string()))
 }
