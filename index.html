@@ -970,14 +970,7 @@ html[data-theme="christmas"] .review-card {
 
  <div class="reviews-dots" id="reviewsDots" aria-label="Choose a review"></div>
 
- <div class="reviews-more-wrap">
-  <button class="reviews-more-button" id="reviewsMoreButton"
-    type="button" aria-expanded="false" aria-controls="reviewsMoreInfo">+</button>
-  <div class="reviews-more-info" id="reviewsMoreInfo" hidden>
-   <strong>More reviews coming soon!</strong>
-   
-  </div>
- </div>
+
 </section>
 
 <section class="support-section section" id="support">
@@ -1348,18 +1341,6 @@ html[data-theme="christmas"] .review-card {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(rebuildClones, 140);
   });
-
-  const moreButton = document.getElementById('reviewsMoreButton');
-  const moreInfo = document.getElementById('reviewsMoreInfo');
-  if (moreButton && moreInfo) {
-    moreButton.addEventListener('click', () => {
-      const opening = moreInfo.hidden;
-      moreInfo.hidden = !opening;
-      moreButton.setAttribute('aria-expanded', String(opening));
-      moreButton.setAttribute('aria-label', opening ? 'Hide more reviews information' : 'Show more reviews');
-      moreButton.textContent = opening ? '−' : '+';
-    });
-  }
 
   // The reviews view is hidden on initial page load. Measuring cards while
   // hidden returns 0px, so the first carousel position is wrong until a user
