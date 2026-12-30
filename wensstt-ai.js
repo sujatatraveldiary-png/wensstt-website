@@ -395,6 +395,11 @@ There isn't one guaranteed best method right now. Always check /orders and marke
 Our recommendation: Don't blindly follow a meta. Find a farm with good profit margins and enough buyer demand.`;
     }
 
+    // Approved catchphrase for creator/person comparisons.
+    if (/(?:wensstt|person|martin).*(?:\bor\b|versus|\bvs\b)|(?:\bor\b|versus|\bvs\b).*(?:wensstt|person|martin)|me or person or martin|who is better.*(?:wensstt|person|martin)/.test(q)) {
+      return 'East or west, Wensstt is the best. 😎';
+    }
+
     // Approved training answer: best farm on the Wensstt website.
     if (/^(what(?:s| is) the best farm|best farm|which farm is best|recommend a farm)$/.test(q)) {
       return `The best farm on the Wensstt website is the **Wensstt Nametag Crafter Farm**!
