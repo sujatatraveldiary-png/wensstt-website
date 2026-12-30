@@ -6347,13 +6347,13 @@ main#home.category-view-entering {
   letter-spacing: .22em;
 }
 .replay-bumper.is-playing {
-  animation: wenssttBumperFlash 520ms ease both;
+  animation: wenssttBumperFlash 760ms ease both;
 }
 .replay-bumper.is-playing::before {
-  animation: wenssttBumperGlow 520ms cubic-bezier(.16,.8,.2,1) both;
+  animation: wenssttBumperGlow 760ms cubic-bezier(.16,.8,.2,1) both;
 }
 .replay-bumper.is-playing .replay-bumper-mark {
-  animation: wenssttBumperLogo 520ms cubic-bezier(.16,.8,.2,1) both;
+  animation: wenssttBumperLogo 760ms cubic-bezier(.16,.8,.2,1) both;
 }
 @keyframes wenssttBumperFlash {
   0% { opacity: 0; visibility: visible; }
