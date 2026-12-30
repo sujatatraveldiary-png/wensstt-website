@@ -3194,3 +3194,133 @@ html[data-theme="night"] .farm-planner .planner-reference-rate small {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* =====================================================
+   ANNOUNCEMENT TICKER + HOME / RIBBON EDGE ALIGNMENT
+===================================================== */
+.announcement-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1200;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #b9232d;
+  color: #fff8f3;
+  border-bottom: 2px solid #7e1821;
+  box-shadow: 0 3px 10px rgba(50, 12, 16, .18);
+  font: 700 11px "DM Mono", monospace;
+  letter-spacing: .075em;
+  white-space: nowrap;
+}
+.announcement-track {
+  display: flex;
+  align-items: center;
+  gap: 42px;
+  width: max-content;
+  min-width: max-content;
+  padding-left: 100vw;
+  animation: wensstt-announcement-scroll 27s linear infinite;
+}
+.announcement-track span:nth-child(even) {
+  color: #ffd7a1;
+  font-size: 13px;
+}
+@keyframes wensstt-announcement-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.announcement-bar:hover .announcement-track {
+  animation-play-state: paused;
+}
+
+/* Reserve a real top strip so the fixed announcement never covers
+   the sidebar, hero, or page content. */
+body {
+  padding-top: 36px !important;
+}
+main {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.ribbon {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.hero {
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+}
+.hero-left,
+.hero-right {
+  min-width: 0;
+}
+
+/* Desktop left navigation: start directly under the announcement. */
+@media (min-width: 901px) {
+  body {
+    padding-left: 272px !important;
+    padding-top: 36px !important;
+  }
+  .header {
+    top: 36px !important;
+    bottom: 0 !important;
+    height: calc(100vh - 36px) !important;
+    min-height: calc(100vh - 36px) !important;
+  }
+}
+
+/* Smaller screens: preserve the slide-out menu and keep its toggle
+   below the red ticker. */
+@media (max-width: 900px) {
+  body {
+    padding-left: 0 !important;
+    padding-top: 36px !important;
+  }
+  .header {
+    top: 36px !important;
+    bottom: 0 !important;
+    height: calc(100dvh - 36px) !important;
+    min-height: calc(100dvh - 36px) !important;
+  }
+  .header .menu {
+    top: 18px !important;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    gap: clamp(20px, 4vw, 45px);
+    padding-left: clamp(24px, 6vw, 8%);
+    padding-right: clamp(24px, 6vw, 8%);
+  }
+}
+@media (max-width: 700px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: 52px;
+    padding-bottom: 48px;
+  }
+  .hero-right {
+    width: min(100%, 560px);
+    margin: 0 auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .announcement-track {
+    animation: none;
+    padding-left: 0;
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
