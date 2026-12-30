@@ -4514,3 +4514,541 @@ html[data-theme="night"] .farm-card .build-info .build-bottom b { color: #c7b2ff
 @media (prefers-reduced-motion: reduce) {
   .about-actions .creator-action { transition: none; }
 }
+
+
+/* WENSSTT FARM DETAIL MODAL — premium card system across all themes */
+/* Modal shell and two-column build presentation */
+#farmDialog {
+  width: min(1180px, calc(100vw - 36px));
+  max-width: 1180px;
+  max-height: min(92dvh, 960px);
+  border-radius: 24px;
+  overflow: auto;
+  scrollbar-width: thin;
+  box-shadow: 0 30px 100px rgba(0,0,0,.38);
+}
+#farmDialog .farm-dialog-layout {
+  grid-template-columns: minmax(280px,.82fr) minmax(0,1.18fr);
+  align-items: stretch;
+}
+#farmDialog .farm-dialog-image {
+  position: sticky;
+  top: 0;
+  min-height: 100%;
+  height: 100%;
+  align-self: stretch;
+  padding: 34px;
+  overflow: hidden;
+}
+#farmDialog .farm-dialog-image::before {
+  content: "WENSSTT BUILD";
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 1;
+  padding: 8px 11px;
+  border-radius: 999px;
+  font: 700 9px 'DM Mono',monospace;
+  letter-spacing: .13em;
+  background: rgba(12,20,34,.78);
+  color: #f4f6ff;
+  border: 1px solid rgba(255,255,255,.16);
+}
+#farmDialog .farm-dialog-image img {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  max-height: min(68vh,620px);
+  object-fit: contain;
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 18px 22px rgba(0,0,0,.16));
+}
+#farmDialog .farm-dialog-content {
+  min-width: 0;
+  padding: 48px clamp(24px,3.2vw,46px) 38px;
+}
+#farmDialog .farm-dialog-content > .eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+#farmDialog .farm-dialog-content h2 {
+  max-width: 760px;
+  margin: 15px 0 13px;
+  font-size: clamp(32px,4vw,54px);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+#farmDialog .farm-lede {
+  max-width: 720px;
+  font-size: 16px;
+  line-height: 1.75;
+}
+#farmDialog .farm-detail-section {
+  margin-top: 30px;
+  padding-top: 25px;
+}
+#farmDialog .farm-detail-section > h3 {
+  margin: 0 0 17px;
+  font-size: clamp(19px,2vw,23px);
+  letter-spacing: -.025em;
+}
+#farmDialog .farm-stats {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+#farmDialog .farm-stat {
+  position: relative;
+  min-height: 112px;
+  padding: 19px 18px;
+  border-radius: 15px;
+  border: 1px solid transparent;
+  overflow: hidden;
+  box-shadow: 0 7px 18px rgba(0,0,0,.07);
+}
+#farmDialog .farm-stat::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--farm-accent,#7b61d1);
+}
+#farmDialog .farm-stat small {
+  margin-bottom: 10px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .11em;
+  line-height: 1.5;
+}
+#farmDialog .farm-stat strong {
+  font-size: clamp(15px,1.35vw,18px);
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+#farmDialog .scenario-grid {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+#farmDialog .scenario-grid > div {
+  padding: 17px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+}
+#farmDialog .scenario-grid b {
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#farmDialog .schematic-list { gap: 12px; }
+#farmDialog .schematic-row {
+  padding: 17px;
+  border-radius: 15px;
+  border: 1px solid transparent;
+  align-items: center;
+  transition: transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+#farmDialog .schematic-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0,0,0,.09);
+}
+#farmDialog .schematic-copy b {
+  font-size: 15px;
+  line-height: 1.4;
+}
+#farmDialog .schematic-copy small {
+  font-size: 11px;
+  line-height: 1.55;
+}
+#farmDialog .schematic-actions {
+  flex-shrink: 0;
+  gap: 8px;
+}
+#farmDialog .view-schematic-btn,
+#farmDialog .download-link {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 13px;
+  border-radius: 10px;
+  font: 800 9px 'DM Mono',monospace;
+  letter-spacing: .06em;
+  transition: transform .18s ease,filter .18s ease;
+}
+#farmDialog .view-schematic-btn:hover,
+#farmDialog .download-link:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+#farmDialog .farm-note {
+  margin: 28px 0 0;
+  padding: 17px 19px;
+  border-radius: 0 14px 14px 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+#farmDialog .farm-faq-list details {
+  margin: 0;
+  padding: 15px 17px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: var(--farm-tile,#f1f2e9);
+}
+#farmDialog .farm-faq-list details + details { margin-top: 9px; }
+#farmDialog .farm-faq-list summary {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 800;
+}
+#farmDialog .farm-faq-list details p {
+  margin: 11px 0 2px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+#farmDialog .close {
+  position: sticky;
+  top: 15px;
+  margin: 15px 15px -53px 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  box-shadow: 0 5px 15px rgba(0,0,0,.18);
+}
+
+/* Calculator: clear table, tactile controls and distinct result hierarchy */
+#farmDialog .farm-profit-section {
+  margin-top: 30px;
+  padding: 22px;
+  border-radius: 19px;
+  border: 1px solid var(--farm-line,#dce3d8);
+  background: var(--farm-panel,#f8f8f1);
+  box-shadow: 0 12px 28px rgba(0,0,0,.07);
+}
+#farmDialog .profit-heading { align-items: center; }
+#farmDialog .profit-heading h3 { font-size: 21px; letter-spacing: -.03em; }
+#farmDialog .profit-heading .section-hint {
+  max-width: 540px;
+  margin: 7px 0 0;
+  font-size: 12px;
+  line-height: 1.65;
+}
+#farmDialog .profit-kicker { font-weight: 800; letter-spacing: .15em; }
+#farmDialog .profit-live-label {
+  border: 1px solid var(--farm-line,#cddbc8);
+  border-radius: 999px;
+  padding: 8px 11px;
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+#farmDialog .profit-table-wrap {
+  padding: 9px;
+  border-radius: 13px;
+  border: 1px solid var(--farm-line,#dce3d8);
+  background: var(--farm-table,#fff);
+}
+#farmDialog .profit-table-head {
+  padding: 8px 9px 11px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+#farmDialog .profit-row {
+  margin-top: 5px;
+  padding: 9px;
+  border: 1px solid var(--farm-line,#e2e6dc);
+  border-radius: 10px;
+  background: var(--farm-row,#f8faf6);
+}
+#farmDialog .profit-row input,
+#farmDialog .profit-row select {
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--farm-input-line,#d8dfd5);
+  background: var(--farm-input,#fff);
+  color: var(--farm-text,#183a2b);
+  font-size: 12px;
+}
+#farmDialog .profit-row input:focus-visible,
+#farmDialog .profit-row select:focus-visible {
+  outline: 3px solid var(--farm-focus,rgba(123,97,209,.25));
+  outline-offset: 1px;
+}
+#farmDialog .profit-line-total {
+  font-size: 13px;
+  font-weight: 900;
+}
+#farmDialog .profit-remove {
+  width: 31px;
+  height: 31px;
+  font-weight: 900;
+}
+#farmDialog .profit-add-button {
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .07em;
+}
+#farmDialog .profit-results {
+  gap: 11px;
+  margin-top: 16px;
+}
+#farmDialog .profit-result-card {
+  padding: 17px;
+  border-radius: 14px;
+  border: 1px solid var(--farm-line,#e0e5dc);
+  background: var(--farm-result,#fff);
+}
+#farmDialog .profit-result-card small {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+#farmDialog .profit-result-card strong {
+  font-size: clamp(19px,2vw,26px);
+  font-weight: 900;
+  letter-spacing: -.035em;
+}
+#farmDialog .profit-result-card span {
+  font-size: 11px;
+  line-height: 1.5;
+}
+#farmDialog .profit-net-card {
+  border-width: 1px;
+  border-left-width: 4px;
+}
+#farmDialog .profit-footnote {
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+/* Overworld palette */
+html[data-theme="default"] #farmDialog {
+  --farm-accent:#39834b;
+  --farm-line:#cbdcc6;
+  --farm-panel:#f2f7ee;
+  --farm-table:#fbfdf9;
+  --farm-row:#f2f7ef;
+  --farm-input:#ffffff;
+  --farm-input-line:#cbdcc6;
+  --farm-result:#ffffff;
+  --farm-tile:#eaf2e5;
+  --farm-text:#204b31;
+  --farm-focus:rgba(57,131,75,.25);
+  background:linear-gradient(145deg,#fbfff8,#edf5e9);
+  color:#204b31;
+  border:1px solid #b7d0ad;
+}
+html[data-theme="default"] #farmDialog .farm-dialog-image {
+  background:radial-gradient(circle at 50% 45%,#f9fff3 0,#dcebd5 72%);
+  border-right:1px solid #cbdcc6;
+}
+html[data-theme="default"] #farmDialog .farm-stat {
+  background:linear-gradient(145deg,#ffffff,#eaf3e5);
+  border-color:#d1e1ca;
+}
+html[data-theme="default"] #farmDialog .farm-stat small,
+html[data-theme="default"] #farmDialog .scenario-grid small { color:#58735c; }
+html[data-theme="default"] #farmDialog .farm-stat strong,
+html[data-theme="default"] #farmDialog .scenario-grid b { color:#1d4930; }
+html[data-theme="default"] #farmDialog .scenario-grid > div,
+html[data-theme="default"] #farmDialog .schematic-row {
+  background:#eaf2e5;
+  border-color:#d1e1ca;
+}
+html[data-theme="default"] #farmDialog .farm-faq-list details {
+  background:#eaf2e5;
+  border-color:#d1e1ca;
+}
+html[data-theme="default"] #farmDialog .farm-faq-list summary { color:#214b31; }
+html[data-theme="default"] #farmDialog .farm-faq-list details p { color:#526b59; }
+html[data-theme="default"] #farmDialog .farm-profit-section {
+  background:linear-gradient(145deg,#f4f9f0,#e9f2e5);
+  border-color:#cbdcc6;
+}
+html[data-theme="default"] #farmDialog .profit-live-label {
+  background:#e1efdb;
+  color:#245b36;
+  border-color:#c3d9bb;
+}
+html[data-theme="default"] #farmDialog .profit-table-wrap { border-color:#d3e1cd; }
+html[data-theme="default"] #farmDialog .profit-row { border-color:#dce8d7; }
+html[data-theme="default"] #farmDialog .profit-add-button {
+  background:#e1efdb;
+  color:#245b36;
+  border-color:#75a77a;
+}
+html[data-theme="default"] #farmDialog .profit-result-card small { color:#657a67; }
+html[data-theme="default"] #farmDialog .profit-result-card strong { color:#214b31; }
+
+/* Christmas palette */
+html[data-theme="christmas"] #farmDialog {
+  --farm-accent:#c64a4a;
+  --farm-line:#634b49;
+  --farm-panel:#202b32;
+  --farm-table:#19252b;
+  --farm-row:#25343a;
+  --farm-input:#172329;
+  --farm-input-line:#52636a;
+  --farm-result:#25343a;
+  --farm-tile:#25343a;
+  --farm-text:#fff4e8;
+  --farm-focus:rgba(232,174,105,.25);
+  background:linear-gradient(145deg,#172b29,#1c252d);
+  color:#fff4e8;
+  border:1px solid #76514d;
+}
+html[data-theme="christmas"] #farmDialog .farm-dialog-image {
+  background:radial-gradient(circle at 50% 45%,#31534a 0,#18332f 72%);
+  border-right:1px solid #634b49;
+}
+html[data-theme="christmas"] #farmDialog .farm-dialog-content h2,
+html[data-theme="christmas"] #farmDialog .farm-detail-section h3 { color:#fff4e8; }
+html[data-theme="christmas"] #farmDialog .farm-lede,
+html[data-theme="christmas"] #farmDialog .section-hint { color:#d8c9bd; }
+html[data-theme="christmas"] #farmDialog .farm-stat,
+html[data-theme="christmas"] #farmDialog .scenario-grid > div,
+html[data-theme="christmas"] #farmDialog .schematic-row {
+  background:linear-gradient(145deg,#293b3b,#253039);
+  border-color:#465b56;
+}
+html[data-theme="christmas"] #farmDialog .farm-stat small,
+html[data-theme="christmas"] #farmDialog .scenario-grid small,
+html[data-theme="christmas"] #farmDialog .schematic-copy small { color:#d0c1b4; }
+html[data-theme="christmas"] #farmDialog .farm-stat strong,
+html[data-theme="christmas"] #farmDialog .scenario-grid b,
+html[data-theme="christmas"] #farmDialog .schematic-copy b { color:#fff5e9; }
+html[data-theme="christmas"] #farmDialog .farm-faq-list details {
+  background:#263a38;
+  border-color:#465b56;
+}
+html[data-theme="christmas"] #farmDialog .farm-faq-list summary { color:#fff4e8; }
+html[data-theme="christmas"] #farmDialog .farm-faq-list details p { color:#e0d2c6; }
+html[data-theme="christmas"] #farmDialog .farm-profit-section {
+  background:linear-gradient(145deg,#1b302f,#202a31);
+  border-color:#53635a;
+}
+html[data-theme="christmas"] #farmDialog .profit-live-label {
+  background:#29463b;
+  color:#b9e1b4;
+  border-color:#56765c;
+}
+html[data-theme="christmas"] #farmDialog .profit-table-wrap { border-color:#465b56; }
+html[data-theme="christmas"] #farmDialog .profit-table-head { color:#d2c5b8; }
+html[data-theme="christmas"] #farmDialog .profit-row { border-color:#465b56; }
+html[data-theme="christmas"] #farmDialog .profit-row input,
+html[data-theme="christmas"] #farmDialog .profit-row select { color:#fff4e8; }
+html[data-theme="christmas"] #farmDialog .profit-result-card small { color:#d2c5b8; }
+html[data-theme="christmas"] #farmDialog .profit-result-card strong { color:#fff4e8; }
+html[data-theme="christmas"] #farmDialog .profit-result-card span { color:#d2c5b8; }
+
+/* Night palette */
+html[data-theme="night"] #farmDialog {
+  --farm-accent:#a77bff;
+  --farm-line:#394664;
+  --farm-panel:#121a2c;
+  --farm-table:#10182a;
+  --farm-row:#1a2540;
+  --farm-input:#111a2d;
+  --farm-input-line:#465575;
+  --farm-result:#1b2943;
+  --farm-tile:#1b2943;
+  --farm-text:#f1edff;
+  --farm-focus:rgba(167,123,255,.28);
+  background:linear-gradient(145deg,#11182a,#171c34);
+  color:#f1edff;
+  border:1px solid #465779;
+}
+html[data-theme="night"] #farmDialog .farm-dialog-image {
+  background:radial-gradient(circle at 50% 45%,#293553 0,#151d33 72%);
+  border-right:1px solid #394664;
+}
+html[data-theme="night"] #farmDialog .farm-stat {
+  background:linear-gradient(145deg,#202d49,#19243b);
+  border-color:#3b4b6d;
+}
+html[data-theme="night"] #farmDialog .farm-stat small,
+html[data-theme="night"] #farmDialog .scenario-grid small,
+html[data-theme="night"] #farmDialog .schematic-copy small { color:#b8c4dc; }
+html[data-theme="night"] #farmDialog .farm-stat strong,
+html[data-theme="night"] #farmDialog .scenario-grid b,
+html[data-theme="night"] #farmDialog .schematic-copy b { color:#f5f1ff; }
+html[data-theme="night"] #farmDialog .scenario-grid > div,
+html[data-theme="night"] #farmDialog .schematic-row {
+  background:linear-gradient(145deg,#202d49,#19243b);
+  border-color:#3b4b6d;
+}
+html[data-theme="night"] #farmDialog .farm-faq-list details {
+  background:#1b2943;
+  border-color:#3b4b6d;
+}
+html[data-theme="night"] #farmDialog .farm-faq-list summary { color:#f5f1ff; }
+html[data-theme="night"] #farmDialog .farm-faq-list details p { color:#c4cce0; }
+html[data-theme="night"] #farmDialog .farm-profit-section {
+  background:linear-gradient(145deg,#121a2c,#171f36);
+  border-color:#394664;
+}
+html[data-theme="night"] #farmDialog .profit-live-label {
+  background:#2a2145;
+  color:#d8c2ff;
+  border-color:#6845a5;
+}
+html[data-theme="night"] #farmDialog .profit-table-wrap { border-color:#394664; }
+html[data-theme="night"] #farmDialog .profit-table-head { color:#b8c4dc; }
+html[data-theme="night"] #farmDialog .profit-row { border-color:#394664; }
+html[data-theme="night"] #farmDialog .profit-row input,
+html[data-theme="night"] #farmDialog .profit-row select { color:#f5f1ff; }
+html[data-theme="night"] #farmDialog .profit-result-card small { color:#b8c4dc; }
+html[data-theme="night"] #farmDialog .profit-result-card strong { color:#f5f1ff; }
+html[data-theme="night"] #farmDialog .profit-result-card span { color:#b8c4dc; }
+
+/* Keep profit/loss states legible regardless of selected theme. */
+#farmDialog .profit-net-card.is-profit {
+  background:linear-gradient(145deg,#e4f5e7,#d8efdf);
+  border-color:#78b98a;
+}
+#farmDialog .profit-net-card.is-profit strong { color:#176b38 !important; }
+#farmDialog .profit-net-card.is-loss {
+  background:linear-gradient(145deg,#fff0ed,#f9dfdc);
+  border-color:#d88c83;
+}
+#farmDialog .profit-net-card.is-loss strong { color:#a52b2b !important; }
+
+@media (max-width: 820px) {
+  #farmDialog .farm-dialog-layout { grid-template-columns:1fr; }
+  #farmDialog .farm-dialog-image {
+    position:relative;
+    min-height:240px;
+    height:auto;
+    padding:28px;
+    border-right:0 !important;
+    border-bottom:1px solid var(--farm-line,#394664);
+  }
+  #farmDialog .farm-dialog-image img { max-height:300px; }
+  #farmDialog .farm-dialog-content { padding:30px 22px; }
+}
+@media (max-width: 650px) {
+  #farmDialog {
+    width:calc(100vw - 16px);
+    max-height:94dvh;
+    border-radius:18px;
+  }
+  #farmDialog .farm-dialog-image { min-height:190px; padding:22px; }
+  #farmDialog .farm-dialog-image img { max-height:220px; }
+  #farmDialog .farm-dialog-content { padding:25px 16px 24px; }
+  #farmDialog .farm-stats,
+  #farmDialog .scenario-grid { grid-template-columns:1fr; }
+  #farmDialog .farm-stat { min-height:unset; }
+  #farmDialog .farm-profit-section { padding:14px; }
+  #farmDialog .schematic-row { align-items:stretch; flex-direction:column; }
+  #farmDialog .schematic-actions { width:100%; }
+  #farmDialog .schematic-actions > * { flex:1; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #farmDialog .schematic-row,
+  #farmDialog .view-schematic-btn,
+  #farmDialog .download-link { transition:none; }
+}
