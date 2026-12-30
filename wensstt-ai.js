@@ -203,11 +203,7 @@
   }
 
   function discordFallback() {
-    return `I couldn't find a reliable answer to that in the information published on the Wensstt website.
-
-I don't want to guess and give you incorrect information.
-
-Please join our Discord and open a support ticket. The Wensstt staff can help you with this question.
+    return `Sorry i dont know about this one. Please join our discord server and make a ticket to get a help.
 
 <a href="${DISCORD}" target="_blank" rel="noopener noreferrer">JOIN WENSSTT DISCORD ↗</a>`;
   }
