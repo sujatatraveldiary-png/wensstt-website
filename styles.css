@@ -6547,3 +6547,52 @@ html[data-theme="default"] .header .theme-picker select option {
 @media (prefers-reduced-motion: reduce) {
   .header .theme-picker select { transition: none; }
 }
+
+
+/* THEME PICKER LAYOUT FIX — keep it inside the mobile navigation
+   flow so it never floats over or covers the About link. */
+@media (min-width: 621px) {
+  .header nav > .theme-picker {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    margin: 0 0 0 4px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    flex: 0 0 auto;
+  }
+  .header nav > .theme-picker > span {
+    display: none;
+  }
+  .header nav > .theme-picker select {
+    width: auto;
+    min-height: 38px;
+    max-width: 145px;
+    padding: 0 34px 0 10px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 620px) {
+  .header nav.open > .theme-picker {
+    position: relative;
+    inset: auto;
+    display: flex;
+    width: 100%;
+    max-width: none;
+    flex: 0 0 auto;
+    margin: 10px 0 4px;
+    padding: 13px 14px 15px;
+    box-sizing: border-box;
+    z-index: 1;
+  }
+  .header nav.open > .theme-picker select {
+    display: block;
+    width: 100%;
+    max-width: none;
+    min-height: 48px;
+  }
+}
