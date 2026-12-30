@@ -3866,3 +3866,13 @@ html[data-theme="night"] .ticket-center-panel .ticket-selected-main p {
   .ticket-center-panel .ticket-category p { margin-left: 40px; font-size: 12px; }
   .ticket-center-panel .ticket-category-action { min-width: 90px; padding: 10px 11px; font-size: 11px; }
 }
+
+
+/* App-like sidebar navigation: hidden sections must never leak through
+   component display rules in any theme. */
+main#home > [hidden] {
+  display: none !important;
+}
+main#home > section:not([hidden]) {
+  display: block;
+}
