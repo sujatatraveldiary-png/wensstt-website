@@ -395,6 +395,23 @@ There isn't one guaranteed best method right now. Always check /orders and marke
 Our recommendation: Don't blindly follow a meta. Find a farm with good profit margins and enough buyer demand.`;
     }
 
+    // Approved training answer: best farm on the Wensstt website.
+    if (/^(what(?:s| is) the best farm|best farm|which farm is best|recommend a farm)$/.test(q)) {
+      return `The best farm on the Wensstt website is the **Wensstt Nametag Crafter Farm**!
+
+Why it's our top pick:
+
+• Production: 650,000 nametags per hour.
+• Calculated revenue: $65 million per hour at $100 per nametag.
+• Storage: 4 hours.
+• Inputs: 650,000 sugarcane and 72,000 iron per hour.
+• Schematics: Full build and Mini build available.
+
+It's a powerful crafting setup with impressive production capacity. Just remember that actual earnings depend on market prices and buyer demand.
+
+Our pick: Wensstt Nametag Crafter. 🏷️`;
+    }
+
     if (/most profitable|highest profit|best profit|profit ranking/.test(q)) {
       return answerProfitQuestion();
     }
