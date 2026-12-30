@@ -981,8 +981,21 @@ html[data-theme="christmas"] .review-card {
   <p>Take a quick brain challenge or test your timing with a redstone-inspired memory game.</p>
  </div>
 
- <div class="games-grid">
-  <article class="game-card iq-game-card">
+ <div class="games-picker" id="gamesPicker" aria-label="Choose a game">
+  <button class="games-choice" type="button" data-open-game="iq">
+   <span class="games-choice-icon" aria-hidden="true">🧠</span>
+   <span class="games-choice-copy"><strong>IQ Test</strong><small>Logic, patterns and number puzzles · 5 questions</small></span>
+   <span class="games-choice-arrow" aria-hidden="true">↗</span>
+  </button>
+  <button class="games-choice" type="button" data-open-game="rhythm">
+   <span class="games-choice-icon" aria-hidden="true">⚡</span>
+   <span class="games-choice-copy"><strong>Redstone Rhythm</strong><small>Remember the signal and repeat the sequence</small></span>
+   <span class="games-choice-arrow" aria-hidden="true">↗</span>
+  </button>
+ </div>
+ <div class="games-grid" id="gamesGrid" hidden>
+  <article class="game-card iq-game-card" data-game-panel="iq" hidden>
+   <button class="game-back" type="button" data-games-back>← ALL GAMES</button>
    <div class="game-card-top"><span class="game-icon" aria-hidden="true">🧠</span><span class="game-tag">BRAIN CHALLENGE</span></div>
    <h3>IQ Test</h3>
    <p>Five quick questions covering patterns, logic and number sequences. See how many you can solve.</p>
@@ -996,7 +1009,8 @@ html[data-theme="christmas"] .review-card {
    </div>
   </article>
 
-  <article class="game-card rhythm-game-card">
+  <article class="game-card rhythm-game-card" data-game-panel="rhythm" hidden>
+   <button class="game-back" type="button" data-games-back>← ALL GAMES</button>
    <div class="game-card-top"><span class="game-icon" aria-hidden="true">⚡</span><span class="game-tag">MEMORY · TIMING</span></div>
    <h3>Redstone Rhythm</h3>
    <p>Watch the lamps light up, remember the sequence, then repeat it. Each round adds one more pulse.</p>
