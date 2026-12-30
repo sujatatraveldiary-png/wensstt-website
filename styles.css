@@ -5643,3 +5643,53 @@ html[data-theme="christmas"] .iq-answer.is-incorrect { background:#572b31 !impor
 html[data-theme="night"] .iq-timer{background:#25213b;border-color:#594b82;color:#e9ddff}
 html[data-theme="christmas"] .iq-timer{background:#29463b;border-color:#53635a;color:#fff4e8}
 @media(prefers-reduced-motion:reduce){.iq-timer{transition:none}}
+
+
+/* ARCADE VIEWPORT BALANCE — use the available height instead of leaving a large empty area below */
+.games-section {
+  min-height: calc(100vh - 78px);
+  min-height: calc(100svh - 78px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: clamp(28px, 5vh, 58px);
+  padding: clamp(42px, 6vh, 72px) 2.5%;
+}
+.games-heading {
+  width: min(100%, 980px);
+  margin: 0 auto;
+}
+.games-picker {
+  width: 100%;
+  max-width: none;
+  flex: 1 1 auto;
+  align-items: stretch;
+  gap: clamp(16px, 2vw, 28px);
+}
+.games-choice {
+  min-height: clamp(150px, 22vh, 220px);
+  padding: clamp(22px, 3vw, 42px);
+}
+.games-footnote {
+  margin: 0;
+}
+.games-grid.game-open {
+  flex: 1 1 auto;
+  width: min(100%, 980px);
+  align-content: center;
+}
+@media(max-width:760px) {
+  .games-section {
+    min-height: calc(100svh - 68px);
+    justify-content: center;
+    gap: 30px;
+    padding: 48px 20px;
+  }
+  .games-picker {
+    flex: 0 0 auto;
+    grid-template-columns: 1fr;
+  }
+  .games-choice {
+    min-height: 112px;
+  }
+}
