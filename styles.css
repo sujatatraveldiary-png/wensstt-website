@@ -3812,3 +3812,57 @@ html[data-theme="night"] .ticket-center-panel .ticket-selected-main p {
   .ticket-selected-icon { width: 54px; height: 54px; flex-basis: 54px; font-size: 29px; }
   .ticket-selected-open { width: 100%; }
 }
+
+
+/* Restore the original full Ticket Center category list. */
+.ticket-center-panel .ticket-category-list { display: grid; gap: 0; }
+.ticket-center-panel .ticket-category {
+  display: block;
+  padding: 19px 0 17px;
+  border-bottom: 1px solid rgba(255,255,255,.14);
+}
+.ticket-center-panel .ticket-category:last-child { border-bottom: 0; }
+.ticket-center-panel .ticket-category-name h3 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  font-weight: 820;
+  letter-spacing: -.025em;
+}
+.ticket-center-panel .ticket-category p {
+  margin: 8px 0 0 54px;
+  color: #c5cad5 !important;
+  -webkit-text-fill-color: #c5cad5 !important;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.ticket-center-panel .ticket-category-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 112px;
+  min-height: 46px;
+  padding: 11px 16px;
+  border-radius: 11px;
+  background: #3b3a43 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1px solid rgba(255,255,255,.13);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.ticket-center-panel .ticket-category-action span {
+  color: #ffd19a !important;
+  -webkit-text-fill-color: #ffd19a !important;
+}
+.ticket-center-panel .ticket-category-action:hover {
+  background: #514e5a !important;
+}
+.ticket-center-panel .ticket-category-action.ticket-join {
+  border-color: rgba(225,174,120,.28);
+}
+@media (max-width: 520px) {
+  .ticket-center-panel .ticket-category p { margin-left: 40px; font-size: 12px; }
+  .ticket-center-panel .ticket-category-action { min-width: 90px; padding: 10px 11px; font-size: 11px; }
+}
