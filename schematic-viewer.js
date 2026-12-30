@@ -833,7 +833,7 @@ function addPolygonToBucket(buckets, textureLayer, yLayer, polygon, normal) {
 function addQuadToLayerBuckets(buckets, q, textureLayer, data) {
   // Exported quad order is converted to perimeter order, preserving the
   // winding used by the viewer's original two-triangle quad.
-  const order = [0, 2, 1, 3];
+  const order = [0, 1, 2, 3];
   const polygon = order.map(index => ({
     x: q.p[index * 3],
     y: q.p[index * 3 + 1],
@@ -845,7 +845,7 @@ function addQuadToLayerBuckets(buckets, q, textureLayer, data) {
     b: q.rgb[index * 3 + 2] / 255
   }));
 
-  const p0 = polygon[0], p1 = polygon[1], p2 = polygon[2];
+  const p0 = polygon[0], p1 = polygon[2], p2 = polygon[1];
   const ax = p1.x - p0.x, ay = p1.y - p0.y, az = p1.z - p0.z;
   const bx = p2.x - p0.x, by = p2.y - p0.y, bz = p2.z - p0.z;
   let nx = ay * bz - az * by;
