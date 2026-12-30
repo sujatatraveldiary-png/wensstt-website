@@ -565,6 +565,14 @@ html[data-theme="christmas"] .review-card {
  </a>
 </header>
 
+<div class="replay-bumper" id="wensstt-replay-bumper" aria-hidden="true">
+ <div class="replay-bumper-mark">
+  <img src="assets/wensstt-mascot-logo.jpg" alt="">
+  <span>WENSSTT</span>
+  <small>THE BUILDER WORKSHOP</small>
+ </div>
+</div>
+
 <main id="home">
 
 <section class="hero">
@@ -1279,19 +1287,29 @@ html[data-theme="christmas"] .review-card {
     closeMobileMenu();
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const bumper = document.getElementById('wensstt-replay-bumper');
+    if (!reducedMotion && bumper) {
+      bumper.classList.remove('is-playing');
+      void bumper.offsetWidth;
+      bumper.classList.add('is-playing');
+    }
     window.setTimeout(() => {
       if (token !== transitionToken) return;
       applyView(id, updateHash);
       main.classList.remove('category-view-leaving');
       if (reducedMotion) return;
       main.classList.remove('category-view-entering');
-      // Restart the entrance animation cleanly after the outgoing fade.
       void main.offsetWidth;
       main.classList.add('category-view-entering');
       window.setTimeout(() => {
         if (token === transitionToken) main.classList.remove('category-view-entering');
       }, 360);
     }, reducedMotion ? 0 : 110);
+    if (!reducedMotion && bumper) {
+      window.setTimeout(() => {
+        if (token === transitionToken) bumper.classList.remove('is-playing');
+      }, 520);
+    }
   }
 
   function showView(id, updateHash = true) {
