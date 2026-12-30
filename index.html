@@ -773,44 +773,49 @@ html[data-theme="christmas"] .review-card {
     <div class="eyebrow">03 — SPAWNER CALCULATOR</div>
     <h2>Spawner<br><em>calculator.</em></h2>
    </div>
-   <p>Estimate your spawner output and revenue. Adjust the numbers to match your server, then use the graph to see how output scales as you add spawners.</p>
+   <p>Calculate skeleton bone production using Wensstt's exact per-pile production curve. Set the spawners in each pile and how many identical piles you run.</p>
   </div>
 
   <div class="tool-grid spawner-tool-grid">
    <article class="tool">
-    <div class="tool-head"><span>TOOL 01 / SPAWNER MATH</span><span>✳</span></div>
-    <h3>What could it make?</h3>
-    <p>Estimate your daily revenue from spawners.</p>
+    <div class="tool-head"><span>TOOL 01 / SKELETON PILE MATH</span><span>✳</span></div>
+    <h3>How much can your piles produce?</h3>
+    <p>Production is calculated per pile first, then multiplied by your pile count.</p>
     <div class="fields">
-     <label>SPAWNERS<input id="spawnerCount" type="number" value="8" min="0"></label>
-     <label>DROPS / HOUR EACH<input id="dropsPerHour" type="number" value="320" min="0"></label>
-     <label>PRICE PER DROP<input id="itemPrice" type="number" value="12" min="0" step=".01"></label>
-     <label>ACTIVE HOURS<input id="activeHours" type="number" value="8" min="0" max="24"></label>
+     <label>SPAWNERS PER PILE<input id="spawnerCount" type="number" value="10000" min="0" step="1"></label>
+     <label>NUMBER OF PILES<input id="pileCount" type="number" value="1" min="0" step="1"></label>
+     <label>PRICE PER BONE ($)<input id="itemPrice" type="number" value="0" min="0" step="any"></label>
     </div>
     <div class="result">
-     <small>ESTIMATED DAILY REVENUE</small>
-     <strong id="dailyRevenue">$245,760</strong>
-     <span id="hourlyRevenue">$30,720 / hour</span>
+     <small>BONES PER MINUTE · ONE PILE</small>
+     <strong id="perPileOutput">1,505 bones / min</strong>
+     <span id="totalPileOutput">1,505 bones / min total</span>
     </div>
-    <small class="disclaimer">Revenue estimate only — actual output depends on server mechanics.</small>
+    <div class="result">
+     <small>ESTIMATED DAILY REVENUE · 24H OPERATION</small>
+     <strong id="dailyRevenue">$0</strong>
+     <span id="hourlyRevenue">$0 / hour</span>
+    </div>
+    <small class="disclaimer">Uses Wensstt's supplied skeleton-spawner curve. Revenue is estimated from the price per bone entered above.</small>
    </article>
     <div class="spawner-graph-card">
      <div class="spawner-graph-heading">
-      <div><span class="graph-kicker">SPAWNER OUTPUT GRAPH</span><h3>Bones a minute from one pile</h3><p>A pile approaches 1,500 bones per minute as more spawners are added.</p></div>
-      <span class="graph-limit">LIMIT · 1,500 / MIN</span>
+      <div><span class="graph-kicker">SPAWNER OUTPUT GRAPH</span><h3>Bones per minute from one pile</h3><p>Wensstt's exact production curve. Your pile count is applied separately.</p></div>
+      <span class="graph-limit">LIMIT · 1,505.35 / MIN</span>
      </div>
      <div class="spawner-graph-wrap">
-      <svg class="spawner-graph" viewBox="0 0 900 390" role="img" aria-label="Graph of bones per minute rising toward a limit of 1,500 as spawners increase">
+      <svg class="spawner-graph" viewBox="0 0 900 390" role="img" aria-label="Wensstt skeleton spawner production curve for one pile">
        <defs><linearGradient id="spawnerArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#8965ed" stop-opacity=".24"/><stop offset="100%" stop-color="#8965ed" stop-opacity="0"/></linearGradient></defs>
        <g class="graph-grid"><path d="M75 45H850 M75 135H850 M75 225H850 M75 315H850"/><path d="M75 45V315 M333 45V315 M592 45V315 M850 45V315"/></g>
-       <g class="graph-axis-labels"><text x="60" y="320" text-anchor="end">0</text><text x="60" y="230" text-anchor="end">500</text><text x="60" y="140" text-anchor="end">1,000</text><text x="60" y="50" text-anchor="end">1,500</text><text x="75" y="345" text-anchor="middle">0</text><text x="333" y="345" text-anchor="middle">1,000</text><text x="592" y="345" text-anchor="middle">2,000</text><text x="850" y="345" text-anchor="middle">3,000</text></g>
-       <path class="graph-area" d="M75 315 C145 185 220 110 333 100 S600 55 850 49 L850 315Z"/>
-       <path class="graph-line" d="M75 315 C145 185 220 110 333 100 S600 55 850 49"/>
-       <circle class="graph-point current" id="spawnerGraphPoint" cx="139.5" cy="238.5" r="9"/>
-       <text class="graph-annotation" id="spawnerGraphAnnotation" x="155" y="235">250 spawners · 425 bones/min</text>
+       <g class="graph-axis-labels"><text x="60" y="320" text-anchor="end">0</text><text x="60" y="230" text-anchor="end">500</text><text x="60" y="140" text-anchor="end">1,000</text><text x="60" y="50" text-anchor="end">1,505</text><text x="75" y="345" text-anchor="middle">0</text><text x="333" y="345" text-anchor="middle">3,333</text><text x="592" y="345" text-anchor="middle">6,667</text><text x="850" y="345" text-anchor="middle">10,000</text></g>
+       <path class="graph-area" id="spawnerGraphArea" d="M75 315 L850 45 L75 315Z"/>
+       <path class="graph-line" id="spawnerGraphLine" d="M75 315 L850 45"/>
+       <circle class="graph-point current" id="spawnerGraphPoint" cx="850" cy="45" r="9"/>
+       <text class="graph-annotation" id="spawnerGraphAnnotation" x="670" y="65">10,000 spawners / pile · 1,505 bones/min</text>
       </svg>
      </div>
-     <div class="graph-foot"><span>SPAWNERS IN ONE PILE</span><span>REFERENCE CURVE · MAXIMUM 1,500 BONES / MIN</span></div>
+     <div class="graph-foot"><span>SPAWNERS IN ONE PILE</span><span>WENSSTT EXACT CURVE · MAXIMUM 1,505.35 BONES / MIN</span></div>
+     <p class="spawner-pile-summary" id="spawnerPileSummary">1 pile · 1,505 bones/min total</p>
     </div>
 
   </div>
