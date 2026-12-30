@@ -4198,3 +4198,172 @@ html[data-theme="default"] .creator-heading p {
   object-fit: cover !important;
   object-position: center !important;
 }
+
+
+/* FARM CARD CONTRAST + VISUAL HIERARCHY */
+.farm-card {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #c8d5e5;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #172238;
+  box-shadow: 0 12px 30px rgba(5, 14, 30, .16);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.farm-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 38px rgba(5, 14, 30, .24);
+  border-color: #8b9fc1;
+}
+.farm-card .farm-art {
+  min-height: 255px;
+  height: 255px;
+  padding: 24px;
+  background: linear-gradient(145deg, #dcecff 0%, #b8d0e8 100%);
+  border-bottom: 1px solid #b4c7dc;
+}
+.farm-card:nth-child(3n+2) .farm-art {
+  background: linear-gradient(145deg, #f8e4cb 0%, #eac6a2 100%);
+  border-color: #dfb994;
+}
+.farm-card:nth-child(3n) .farm-art {
+  background: linear-gradient(145deg, #d8f1e8 0%, #a9d9cc 100%);
+  border-color: #a2cdbf;
+}
+.farm-card .farm-art img {
+  height: 220px;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 12px rgba(18, 32, 48, .2));
+}
+.farm-card .farm-index,
+.farm-card .farm-version-count {
+  z-index: 2;
+  color: #15243a;
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(35,55,80,.12);
+  border-radius: 7px;
+  padding: 8px 11px;
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(20,35,55,.08);
+}
+.farm-card .build-info {
+  min-height: 220px;
+  padding: 23px 24px 22px;
+  background: #172238;
+  color: #f5f7ff;
+}
+.farm-card .build-meta {
+  color: #aebbd2;
+  font-size: 9px;
+  font-weight: 600;
+}
+.farm-card .build-info h3 {
+  color: #fff;
+  font-size: clamp(19px, 1.7vw, 23px);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  margin: 15px 0 10px;
+}
+.farm-card .build-info p {
+  color: #c4cee0;
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 44px;
+}
+.farm-card .build-bottom {
+  border-color: #35445e;
+  color: #aebbd2;
+  font-size: 10px;
+  padding-top: 15px;
+  margin-top: 18px;
+}
+.farm-card .build-bottom b {
+  color: #b9a2ff;
+  font-weight: 800;
+}
+.farm-card:nth-child(3n+2) .build-info {
+  background: #282039;
+}
+.farm-card:nth-child(3n+2) .build-bottom b {
+  color: #f2bd82;
+}
+.farm-card:nth-child(3n) .build-info {
+  background: #14312f;
+}
+.farm-card:nth-child(3n) .build-bottom b {
+  color: #75dfc0;
+}
+
+/* Keep each theme readable while preserving its own identity. */
+html[data-theme="default"] .farm-card {
+  border-color: #a9c9a7;
+  box-shadow: 0 10px 26px rgba(31, 83, 49, .12);
+}
+html[data-theme="default"] .farm-card .build-info {
+  background: #173b2b;
+}
+html[data-theme="default"] .farm-card:nth-child(3n+2) .build-info {
+  background: #3b2b25;
+}
+html[data-theme="default"] .farm-card:nth-child(3n) .build-info {
+  background: #173b3a;
+}
+html[data-theme="default"] .farm-card .build-info h3 {
+  color: #fffdf4;
+}
+html[data-theme="default"] .farm-card .build-info p {
+  color: #d0dfd0;
+}
+html[data-theme="christmas"] .farm-card {
+  border-color: #bd9d83;
+  box-shadow: 0 10px 26px rgba(58, 29, 24, .16);
+}
+html[data-theme="christmas"] .farm-card .build-info {
+  background: #173b2b;
+}
+html[data-theme="christmas"] .farm-card:nth-child(3n+2) .build-info {
+  background: #512b2c;
+}
+html[data-theme="christmas"] .farm-card:nth-child(3n) .build-info {
+  background: #203d43;
+}
+html[data-theme="christmas"] .farm-card .build-info h3 {
+  color: #fff8ec;
+}
+html[data-theme="christmas"] .farm-card .build-info p {
+  color: #e4d9ce;
+}
+html[data-theme="night"] .farm-card {
+  border-color: #465779;
+  background: #121a2c;
+  box-shadow: 0 12px 30px rgba(0,0,0,.25);
+}
+html[data-theme="night"] .farm-card .build-info {
+  background: #121a2c;
+}
+html[data-theme="night"] .farm-card:nth-child(3n+2) .build-info {
+  background: #211a31;
+}
+html[data-theme="night"] .farm-card:nth-child(3n) .build-info {
+  background: #102a30;
+}
+html[data-theme="night"] .farm-card .build-info h3 {
+  color: #f4f1ff;
+}
+html[data-theme="night"] .farm-card .build-info p {
+  color: #c2cbe0;
+}
+html[data-theme="night"] .farm-card .build-bottom {
+  border-color: #3a4865;
+  color: #b5c0d7;
+}
+html[data-theme="night"] .farm-card .build-bottom b {
+  color: #c4a8ff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .farm-card, .farm-card .farm-art img { transition: none; }
+  .farm-card:hover { transform: none; }
+}
