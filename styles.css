@@ -5408,3 +5408,77 @@ html[data-theme="night"] .rust-viewer-controls button.active {
     max-height: 300px;
   }
 }
+
+
+/* WINDOWS-STYLE TITLE BAR CLOSE CONTROL */
+/* Compact Windows-style caption close button: neutral until hover, then red. */
+#farmDialog .close,
+#schematicViewer .close {
+  position: sticky;
+  top: 0;
+  float: right;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 46px;
+  height: 36px;
+  min-height: 36px;
+  margin: 0 -1px -36px 0;
+  padding: 0 0 3px;
+  border: 1px solid transparent;
+  border-radius: 0 0 0 7px;
+  background: transparent;
+  color: inherit;
+  font-family: "Segoe UI",Arial,sans-serif;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1;
+  box-shadow: none;
+  cursor: pointer;
+  opacity: .88;
+  transition: background-color .14s ease,color .14s ease,opacity .14s ease;
+}
+#farmDialog .close:hover,
+#schematicViewer .close:hover {
+  transform: none;
+  filter: none;
+  opacity: 1;
+  background: #c42b1c;
+  border-color: #c42b1c;
+  color: #fff;
+  box-shadow: none;
+}
+#farmDialog .close:active,
+#schematicViewer .close:active {
+  transform: none;
+  background: #a91f14;
+  border-color: #a91f14;
+}
+#farmDialog .close:focus-visible,
+#schematicViewer .close:focus-visible {
+  outline: 2px solid #e8c66e;
+  outline-offset: -3px;
+}
+html[data-theme="default"] #farmDialog .close,
+html[data-theme="default"] #schematicViewer .close,
+html[data-theme="christmas"] #farmDialog .close,
+html[data-theme="christmas"] #schematicViewer .close,
+html[data-theme="night"] #farmDialog .close,
+html[data-theme="night"] #schematicViewer .close {
+  background: transparent;
+  color: inherit;
+}
+html[data-theme="default"] #farmDialog .close:hover,
+html[data-theme="default"] #schematicViewer .close:hover,
+html[data-theme="christmas"] #farmDialog .close:hover,
+html[data-theme="christmas"] #schematicViewer .close:hover,
+html[data-theme="night"] #farmDialog .close:hover,
+html[data-theme="night"] #schematicViewer .close:hover {
+  background: #c42b1c;
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  #farmDialog .close,
+  #schematicViewer .close { transition: none; }
+}
