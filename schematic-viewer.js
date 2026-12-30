@@ -36,6 +36,8 @@ let visibleLayer = Infinity;
 let textureMaps = [];
 let currentData = null;
 let previousFrameTime = 0;
+// Shared world-space plane for exact cumulative layer reveal.
+const layerClipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
 
 // --------------------------------------------------
 // STATUS OVERLAY
@@ -433,6 +435,8 @@ function createScene() {
     powerPreference: 'high-performance'
   });
 
+  renderer.localClippingEnabled = true;
+
   renderer.setPixelRatio(
     Math.min(window.devicePixelRatio || 1, 1.5)
   );
@@ -761,142 +765,73 @@ function makeTextures(layers) {
 // --------------------------------------------------
 
 
-function clipPolygonAtY(polygon, boundary, keepAbove) {
-  if (!polygon.length) return [];
-  const output = [];
-  const inside = vertex => keepAbove
-    ? vertex.y >= boundary - 1e-7
-    : vertex.y <= boundary + 1e-7;
-
-  for (let i = 0; i < polygon.length; i++) {
-    const current = polygon[i];
-    const next = polygon[(i + 1) % polygon.length];
-    const currentInside = inside(current);
-    const nextInside = inside(next);
-
-    if (currentInside && nextInside) {
-      output.push(next);
-    } else if (currentInside && !nextInside) {
-      const t = (boundary - current.y) / (next.y - current.y);
-      output.push(interpolateVertex(current, next, t));
-    } else if (!currentInside && nextInside) {
-      const t = (boundary - current.y) / (next.y - current.y);
-      output.push(interpolateVertex(current, next, t));
-      output.push(next);
-    }
-  }
-  return output;
-}
-
-function interpolateVertex(a, b, t) {
-  return {
-    x: a.x + (b.x - a.x) * t,
-    y: a.y + (b.y - a.y) * t,
-    z: a.z + (b.z - a.z) * t,
-    u: a.u + (b.u - a.u) * t,
-    v: a.v + (b.v - a.v) * t,
-    r: a.r + (b.r - a.r) * t,
-    g: a.g + (b.g - a.g) * t,
-    b: a.b + (b.b - a.b) * t
-  };
-}
-
-function addPolygonToBucket(buckets, textureLayer, yLayer, polygon, normal) {
-  if (polygon.length < 3) return;
-  const key = textureLayer + ':' + yLayer;
-  let bucket = buckets.get(key);
-  if (!bucket) {
-    bucket = {
-      layer: textureLayer,
-      yLayer,
-      positions: [],
-      uvs: [],
-      colors: [],
-      normals: [],
-      indices: []
-    };
-    buckets.set(key, bucket);
-  }
-
-  const base = bucket.positions.length / 3;
-  for (const vertex of polygon) {
-    bucket.positions.push(vertex.x, vertex.y, vertex.z);
-    bucket.uvs.push(vertex.u, vertex.v);
-    bucket.colors.push(vertex.r, vertex.g, vertex.b);
-    bucket.normals.push(normal.x, normal.y, normal.z);
-  }
-  for (let i = 1; i < polygon.length - 1; i++) {
-    bucket.indices.push(base, base + i + 1, base + i);
-  }
-}
-
-function addQuadToLayerBuckets(buckets, q, textureLayer, data) {
-  // Exported quad order is converted to perimeter order, preserving the
-  // winding used by the viewer's original two-triangle quad.
-  const order = [0, 1, 2, 3];
-  const polygon = order.map(index => ({
-    x: q.p[index * 3],
-    y: q.p[index * 3 + 1],
-    z: q.p[index * 3 + 2],
-    u: q.uv[index * 2],
-    v: q.uv[index * 2 + 1],
-    r: q.rgb[index * 3] / 255,
-    g: q.rgb[index * 3 + 1] / 255,
-    b: q.rgb[index * 3 + 2] / 255
-  }));
-
-  const p0 = polygon[0], p1 = polygon[2], p2 = polygon[1];
-  const ax = p1.x - p0.x, ay = p1.y - p0.y, az = p1.z - p0.z;
-  const bx = p2.x - p0.x, by = p2.y - p0.y, bz = p2.z - p0.z;
-  let nx = ay * bz - az * by;
-  let ny = az * bx - ax * bz;
-  let nz = ax * by - ay * bx;
-  const length = Math.hypot(nx, ny, nz) || 1;
-  const normal = { x: nx / length, y: ny / length, z: nz / length };
-
-  const minY = Math.min(...polygon.map(v => v.y));
-  const maxY = Math.max(...polygon.map(v => v.y));
-  const halfHeight = data.height / 2;
-
-  // Horizontal faces sit exactly on a layer boundary. Assign each once
-  // to the block side indicated by its normal; never duplicate geometry.
-  if (maxY - minY < 1e-6) {
-    const boundaryIndex = Math.round(minY + halfHeight);
-    const yLayer = normal.y >= 0 ? boundaryIndex - 1 : boundaryIndex;
-    if (yLayer >= 0 && yLayer < data.height) {
-      addPolygonToBucket(buckets, textureLayer, yLayer, polygon, normal);
-    }
-    return;
-  }
-
-  // Clip each face into every horizontal one-block-high slab it crosses.
-  const firstLayer = Math.max(0, Math.floor(minY + halfHeight));
-  const lastLayer = Math.min(data.height - 1, Math.floor(maxY + halfHeight));
-
-  for (let yLayer = firstLayer; yLayer <= lastLayer; yLayer++) {
-    const lower = yLayer - halfHeight;
-    const upper = lower + 1;
-    let clipped = clipPolygonAtY(polygon, lower, true);
-    clipped = clipPolygonAtY(clipped, upper, false);
-    if (clipped.length < 3) continue;
-
-    // Skip zero-area fragments that only touch a slab boundary.
-    let area = 0;
-    for (let i = 0; i < clipped.length; i++) {
-      const p = clipped[i], n = clipped[(i + 1) % clipped.length];
-      area += p.x * n.z - n.x * p.z;
-    }
-    if (Math.abs(area) < 1e-8 && Math.abs(normal.y) > 0.999) continue;
-    addPolygonToBucket(buckets, textureLayer, yLayer, clipped, normal);
-  }
-}
 
 async function addQuadBucket(quads, kind, data, requestId) {
   if (!quads.length) return;
+
+  // Keep the original baked faces intact. Layer reveal is performed by a
+  // GPU clipping plane, not by assigning or splitting whole faces in JS.
+  // This is important for tall/angled block-model faces and irregular
+  // redstone components that cross a block-height boundary.
   const buckets = new Map();
 
   for (const q of quads) {
-    addQuadToLayerBuckets(buckets, q, Number(q.layer), data);
+    const textureLayer = Number(q.layer);
+    const centerY = (q.p[1] + q.p[4] + q.p[7] + q.p[10]) / 4;
+    const yLayer = Math.max(
+      0,
+      Math.min(data.height - 1, Math.floor(centerY + data.height / 2))
+    );
+    const key = textureLayer + ':' + yLayer;
+
+    let bucket = buckets.get(key);
+    if (!bucket) {
+      bucket = {
+        layer: textureLayer,
+        yLayer,
+        positions: [],
+        uvs: [],
+        colors: [],
+        normals: [],
+        indices: []
+      };
+      buckets.set(key, bucket);
+    }
+
+    const base = bucket.positions.length / 3;
+    for (let i = 0; i < 4; i++) {
+      bucket.positions.push(q.p[i * 3], q.p[i * 3 + 1], q.p[i * 3 + 2]);
+      bucket.uvs.push(q.uv[i * 2], q.uv[i * 2 + 1]);
+      bucket.colors.push(
+        q.rgb[i * 3] / 255,
+        q.rgb[i * 3 + 1] / 255,
+        q.rgb[i * 3 + 2] / 255
+      );
+    }
+
+    // Match the exact triangle winding used by the original viewer.
+    const ax = q.p[6] - q.p[0];
+    const ay = q.p[7] - q.p[1];
+    const az = q.p[8] - q.p[2];
+    const bx = q.p[3] - q.p[0];
+    const by = q.p[4] - q.p[1];
+    const bz = q.p[5] - q.p[2];
+    let nx = ay * bz - az * by;
+    let ny = az * bx - ax * bz;
+    let nz = ax * by - ay * bx;
+    const normalLength = Math.hypot(nx, ny, nz) || 1;
+    nx /= normalLength;
+    ny /= normalLength;
+    nz /= normalLength;
+
+    for (let vertex = 0; vertex < 4; vertex++) {
+      bucket.normals.push(nx, ny, nz);
+    }
+
+    bucket.indices.push(
+      base, base + 2, base + 1,
+      base, base + 3, base + 2
+    );
   }
 
   let bucketIndex = 0;
@@ -1004,10 +939,27 @@ camera.position.set(
 function updateLayerVisibility() {
   if (!model) return;
 
+  const useExactClip = visibleLayer !== Infinity && !exploded;
+  if (useExactClip) {
+    // The model is translated upward by height/2. Keep everything from
+    // world Y=0 through the top of the selected block layer. A tiny epsilon
+    // keeps coplanar top faces from being lost to floating-point precision.
+    layerClipPlane.constant = visibleLayer + 1 + 0.001;
+  }
+
   for (const mesh of model.children) {
-    mesh.visible =
-      visibleLayer === Infinity ||
-      mesh.userData.yLayer <= visibleLayer;
+    if (useExactClip) {
+      mesh.visible = true;
+      if (mesh.material.clippingPlanes !== [layerClipPlane]) {
+        mesh.material.clippingPlanes = [layerClipPlane];
+        mesh.material.needsUpdate = true;
+      }
+    } else {
+      mesh.material.clippingPlanes = null;
+      mesh.visible =
+        visibleLayer === Infinity ||
+        mesh.userData.yLayer <= visibleLayer;
+    }
   }
 }
 
@@ -1023,6 +975,8 @@ function updateModelPositions() {
       ? mesh.userData.yLayer * 0.12
       : 0;
   }
+
+  updateLayerVisibility();
 }
 
 // --------------------------------------------------
