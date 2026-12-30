@@ -4367,3 +4367,54 @@ html[data-theme="night"] .farm-card .build-bottom b {
   .farm-card, .farm-card .farm-art img { transition: none; }
   .farm-card:hover { transform: none; }
 }
+
+
+/* FINAL FARM CARD TEXT-CONTRAST OVERRIDE — all themes */
+html[data-theme] .farm-card .build-info {
+  color: #f5f7ff !important;
+}
+html[data-theme] .farm-card .build-info .build-meta,
+html[data-theme] .farm-card .build-info .build-meta span {
+  color: #c5d0df !important;
+}
+html[data-theme] .farm-card .build-info h3 {
+  color: #ffffff !important;
+  text-shadow: 0 1px 1px rgba(0,0,0,.18);
+}
+html[data-theme] .farm-card .build-info p {
+  color: #e0e7f0 !important;
+}
+html[data-theme] .farm-card .build-info .build-bottom {
+  color: #c5d0df !important;
+  border-top-color: rgba(220,232,245,.24) !important;
+}
+html[data-theme] .farm-card .build-info .build-bottom span {
+  color: #c5d0df !important;
+}
+html[data-theme] .farm-card .build-info .build-bottom b {
+  color: #a9d9ff !important;
+}
+
+/* Overworld: warm, bright text on forest / earth / teal panels. */
+html[data-theme="default"] .farm-card .build-info h3 { color: #fffdf5 !important; }
+html[data-theme="default"] .farm-card .build-info p,
+html[data-theme="default"] .farm-card .build-info .build-meta,
+html[data-theme="default"] .farm-card .build-info .build-bottom,
+html[data-theme="default"] .farm-card .build-info .build-bottom span { color: #e0eee5 !important; }
+html[data-theme="default"] .farm-card .build-info .build-bottom b { color: #8fe7f2 !important; }
+
+/* Christmas: crisp ivory text on evergreen, cranberry and deep teal. */
+html[data-theme="christmas"] .farm-card .build-info h3 { color: #fffaf0 !important; }
+html[data-theme="christmas"] .farm-card .build-info p,
+html[data-theme="christmas"] .farm-card .build-info .build-meta,
+html[data-theme="christmas"] .farm-card .build-info .build-bottom,
+html[data-theme="christmas"] .farm-card .build-info .build-bottom span { color: #f1e8df !important; }
+html[data-theme="christmas"] .farm-card .build-info .build-bottom b { color: #ffd58a !important; }
+
+/* Night: cool white text on midnight, plum and blue-teal panels. */
+html[data-theme="night"] .farm-card .build-info h3 { color: #f7f5ff !important; }
+html[data-theme="night"] .farm-card .build-info p,
+html[data-theme="night"] .farm-card .build-info .build-meta,
+html[data-theme="night"] .farm-card .build-info .build-bottom,
+html[data-theme="night"] .farm-card .build-info .build-bottom span { color: #d5deef !important; }
+html[data-theme="night"] .farm-card .build-info .build-bottom b { color: #c7b2ff !important; }
