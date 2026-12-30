@@ -403,7 +403,7 @@ Our recommendation: Don't blindly follow a meta. Find a farm with good profit ma
 
     // Approved training answer: website creator.
     if (/who made (?:this|the) website|who created (?:this|the) website|website creator|who built (?:this|the) website|who developed (?:this|the) website/.test(q)) {
-      return 'This website was made by Isolated. 🛠️\\n\\nThe creator\'s signature is also featured on the website!';
+      return 'I am made by Isolated. 🛠️';
     }
 
     // Approved catchphrase for creator/person comparisons.
