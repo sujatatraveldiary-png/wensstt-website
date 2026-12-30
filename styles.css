@@ -5867,6 +5867,25 @@ html[data-theme="christmas"] .review-card blockquote {
   color: #51483f !important;
 }
 
+/* The Christmas farm-detail dialog uses dark evergreen panels, not
+   the parchment card surface: keep its body copy and stat labels light. */
+html[data-theme="christmas"] #farmDialog .farm-lede,
+html[data-theme="christmas"] #farmDialog .farm-dialog-content p,
+html[data-theme="christmas"] #farmDialog .farm-faq-list details p,
+html[data-theme="christmas"] #farmDialog .section-hint {
+  color: #e0d2c6 !important;
+  opacity: 1 !important;
+}
+html[data-theme="christmas"] #farmDialog .farm-stat small,
+html[data-theme="christmas"] #farmDialog .scenario-grid small,
+html[data-theme="christmas"] #farmDialog .schematic-copy small,
+html[data-theme="christmas"] #farmDialog .profit-table-head,
+html[data-theme="christmas"] #farmDialog .profit-result-card small,
+html[data-theme="christmas"] #farmDialog .profit-result-card span {
+  color: #d2c5b8 !important;
+  opacity: 1 !important;
+}
+
 /* NIGHT — preserve the dark canvas and lift subdued metadata to a
    readable cool grey-lavender. */
 html[data-theme="night"] .eyebrow,
