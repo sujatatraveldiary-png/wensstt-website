@@ -3154,3 +3154,43 @@ html[data-theme="night"] .farm-planner .planner-reference-rate small {
     margin-bottom: 28px !important;
   }
 }
+
+
+/* Spawner calculator: keep the live calculator and graph side by side. */
+.spawner-tool-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: 24px;
+  width: 100%;
+  max-width: 1440px;
+}
+.spawner-tool-grid > .tool {
+  width: auto;
+  min-width: 0;
+}
+.spawner-tool-grid > .spawner-graph-card {
+  min-width: 0;
+  margin-top: 0;
+  position: sticky;
+  top: 24px;
+}
+.spawner-tool-grid .spawner-graph-heading {
+  flex-wrap: wrap;
+}
+.spawner-tool-grid .graph-limit {
+  white-space: normal;
+}
+@media (max-width: 900px) {
+  .spawner-tool-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spawner-tool-grid > .spawner-graph-card {
+    position: static;
+  }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .spawner-tool-grid .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
