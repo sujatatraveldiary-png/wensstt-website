@@ -5693,3 +5693,9 @@ html[data-theme="christmas"] .iq-timer{background:#29463b;border-color:#53635a;c
     min-height: 112px;
   }
 }
+
+
+/* Ensure the external site footer stays out of dedicated app-like views. */
+body > footer[hidden] {
+  display: none !important;
+}
