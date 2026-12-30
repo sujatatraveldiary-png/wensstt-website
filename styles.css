@@ -5052,3 +5052,310 @@ html[data-theme="night"] #farmDialog .profit-result-card span { color:#b8c4dc; }
   #farmDialog .view-schematic-btn,
   #farmDialog .download-link { transition:none; }
 }
+
+
+/* WENSSTT GLOBAL BUTTON DESIGN SYSTEM — site-wide interactive polish */
+/* One coherent shape, spacing and motion language for every control. */
+:root {
+  --w-btn-radius: 12px;
+  --w-btn-shadow: 0 4px 0 var(--w-btn-shadow-color),0 9px 20px rgba(0,0,0,.12);
+  --w-btn-shadow-color: #245b36;
+  --w-btn-accent: #347c49;
+  --w-btn-accent-hover: #28683c;
+  --w-btn-text: #ffffff;
+  --w-btn-soft: #e8f1e4;
+  --w-btn-soft-text: #214b31;
+  --w-btn-border: #b8d0b1;
+}
+button,
+a.btn,
+a.download-link,
+button.view-schematic-btn,
+button.viewer-tool-btn,
+button.profit-add-button,
+button.profit-remove,
+button.reviews-arrow,
+button.reviews-more-button,
+a.ticket-category-action,
+button.custom-upload-button,
+.planner-setup > button,
+.planner-goal-setup > button {
+  -webkit-tap-highlight-color: transparent;
+  font-family: Manrope,Nunito,Arial,sans-serif;
+  font-weight: 800;
+  letter-spacing: .035em;
+  border-radius: var(--w-btn-radius);
+  transition:
+    transform .18s cubic-bezier(.2,.75,.25,1),
+    box-shadow .18s ease,
+    background-color .18s ease,
+    border-color .18s ease,
+    color .18s ease,
+    filter .18s ease;
+}
+button,
+a.btn,
+a.download-link,
+button.view-schematic-btn,
+button.viewer-tool-btn,
+button.profit-add-button,
+button.reviews-more-button,
+a.ticket-category-action,
+button.custom-upload-button,
+.planner-setup > button,
+.planner-goal-setup > button {
+  min-height: 43px;
+  padding: 11px 17px;
+  border: 1px solid var(--w-btn-border);
+  background: var(--w-btn-accent);
+  color: var(--w-btn-text);
+  box-shadow: var(--w-btn-shadow);
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1.25;
+}
+button:hover,
+a.btn:hover,
+a.download-link:hover,
+button.view-schematic-btn:hover,
+button.viewer-tool-btn:hover,
+button.profit-add-button:hover,
+button.reviews-more-button:hover,
+a.ticket-category-action:hover,
+button.custom-upload-button:hover,
+.planner-setup > button:hover,
+.planner-goal-setup > button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07) saturate(1.04);
+  box-shadow: 0 6px 0 var(--w-btn-shadow-color),0 13px 24px rgba(0,0,0,.16);
+}
+button:active,
+a.btn:active,
+a.download-link:active,
+button.view-schematic-btn:active,
+button.viewer-tool-btn:active,
+button.profit-add-button:active,
+button.reviews-more-button:active,
+a.ticket-category-action:active,
+button.custom-upload-button:active,
+.planner-setup > button:active,
+.planner-goal-setup > button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--w-btn-shadow-color),0 3px 8px rgba(0,0,0,.12);
+}
+button:focus-visible,
+a.btn:focus-visible,
+a.download-link:focus-visible,
+.view-schematic-btn:focus-visible,
+.viewer-tool-btn:focus-visible,
+.profit-add-button:focus-visible,
+.profit-remove:focus-visible,
+.reviews-arrow:focus-visible,
+.reviews-more-button:focus-visible,
+.ticket-category-action:focus-visible,
+.custom-upload-button:focus-visible,
+.planner-setup > button:focus-visible,
+.planner-goal-setup > button:focus-visible {
+  outline: 3px solid #e8c66e;
+  outline-offset: 3px;
+}
+button:disabled,
+button[disabled],
+a[aria-disabled="true"] {
+  opacity: .48 !important;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Small utility controls and filters should look deliberate, not oversized. */
+.filters button,
+.viewer-actions button,
+.rust-viewer-controls button,
+.theme-picker select {
+  min-height: 38px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.filters button {
+  background: var(--w-btn-soft);
+  color: var(--w-btn-soft-text);
+  border: 1px solid var(--w-btn-border);
+  box-shadow: none;
+}
+.filters button:hover,
+.filters button.active,
+.rust-viewer-controls button:hover,
+.rust-viewer-controls button.active,
+.viewer-tool-btn.active {
+  background: var(--w-btn-accent);
+  color: var(--w-btn-text);
+  border-color: var(--w-btn-accent);
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+.view-schematic-btn {
+  background: var(--w-btn-soft) !important;
+  color: var(--w-btn-soft-text) !important;
+  border: 1px solid var(--w-btn-border) !important;
+  box-shadow: none !important;
+}
+.view-schematic-btn:hover {
+  background: var(--w-btn-accent) !important;
+  color: #fff !important;
+  border-color: var(--w-btn-accent) !important;
+  box-shadow: 0 5px 13px rgba(0,0,0,.14) !important;
+}
+.download-link {
+  background: linear-gradient(135deg,#7652d5,#6240c4) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  box-shadow: 0 4px 0 #432b8e,0 8px 16px rgba(75,48,155,.2) !important;
+}
+.download-link:hover {
+  background: linear-gradient(135deg,#8968e8,#704cdb) !important;
+}
+.profit-add-button {
+  background: var(--w-btn-soft) !important;
+  color: var(--w-btn-soft-text) !important;
+  border: 1px dashed var(--w-btn-accent) !important;
+  box-shadow: none !important;
+}
+.profit-add-button:hover {
+  background: var(--w-btn-accent) !important;
+  color: #fff !important;
+  border-style: solid !important;
+}
+.profit-remove {
+  display: inline-grid;
+  place-items: center;
+  min-height: 32px;
+  padding: 0;
+  border: 1px solid #e4aaa0;
+  border-radius: 10px;
+  background: #fae8e4;
+  color: #a52b2b;
+  box-shadow: none;
+}
+.profit-remove:hover { background:#b52e2d; color:#fff; }
+.reviews-arrow {
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #9a7be8;
+  border-radius: 50%;
+  background: linear-gradient(145deg,#7652d5,#5b3caf);
+  color: #fff;
+  box-shadow: 0 5px 0 #39266f,0 9px 18px rgba(65,42,130,.25);
+}
+.reviews-arrow:hover { transform:translateY(-2px) scale(1.04); }
+.reviews-more-button { border-radius:999px; }
+.ticket-category-action {
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 4px 0 rgba(0,0,0,.22),0 8px 18px rgba(0,0,0,.12);
+}
+.custom-upload-button { border-radius:14px; }
+.theme-picker select {
+  border: 1px solid var(--w-btn-border);
+  background: var(--w-btn-soft);
+  color: var(--w-btn-soft-text);
+  box-shadow: 0 3px 0 var(--w-btn-shadow-color);
+  cursor: pointer;
+}
+.theme-picker select:hover { transform:translateY(-1px); }
+
+/* Preserve intentional brand treatments and make the menu/close controls tactile. */
+.menu,
+.close,
+#farmDialog .close,
+#schematicViewer .close {
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 13px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0,0,0,.22),0 8px 16px rgba(0,0,0,.14);
+  transition: transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.menu:hover,
+.close:hover,
+#farmDialog .close:hover,
+#schematicViewer .close:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+.creator-action,
+.about-actions .creator-action {
+  border-radius: 16px;
+  box-shadow: 0 5px 0 rgba(0,0,0,.2),0 10px 20px rgba(0,0,0,.14);
+}
+.creator-action:hover,
+.about-actions .creator-action:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+/* Theme tokens */
+html[data-theme="default"] {
+  --w-btn-accent:#347c49;
+  --w-btn-accent-hover:#28683c;
+  --w-btn-shadow-color:#1d512f;
+  --w-btn-border:#a9c9a5;
+  --w-btn-soft:#e8f1e4;
+  --w-btn-soft-text:#214b31;
+}
+html[data-theme="christmas"] {
+  --w-btn-accent:#b9363e;
+  --w-btn-accent-hover:#992b34;
+  --w-btn-shadow-color:#74232c;
+  --w-btn-border:#9d6964;
+  --w-btn-soft:#29463b;
+  --w-btn-soft-text:#fff3e5;
+}
+html[data-theme="night"] {
+  --w-btn-accent:#7652d5;
+  --w-btn-accent-hover:#6240bd;
+  --w-btn-shadow-color:#39266f;
+  --w-btn-border:#594b82;
+  --w-btn-soft:#25213b;
+  --w-btn-soft-text:#e9ddff;
+}
+html[data-theme="default"] .filters button.active,
+html[data-theme="default"] .rust-viewer-controls button.active {
+  background:#347c49 !important;color:#fff !important;border-color:#347c49 !important;
+}
+html[data-theme="christmas"] .filters button.active,
+html[data-theme="christmas"] .rust-viewer-controls button.active {
+  background:#b9363e !important;color:#fff !important;border-color:#b9363e !important;
+}
+html[data-theme="night"] .filters button.active,
+html[data-theme="night"] .rust-viewer-controls button.active {
+  background:#7652d5 !important;color:#fff !important;border-color:#7652d5 !important;
+}
+
+/* Keep controls comfortable on narrow screens and respect reduced motion. */
+@media (max-width:650px) {
+  button,a.btn,a.download-link,button.view-schematic-btn,
+  button.viewer-tool-btn,button.profit-add-button,
+  button.reviews-more-button,a.ticket-category-action,
+  button.custom-upload-button {
+    min-height:42px;
+    padding:10px 13px;
+  }
+  .reviews-arrow { width:42px;height:42px;min-height:42px; }
+  .schematic-actions { width:100%; }
+  .schematic-actions > a,.schematic-actions > button { flex:1; }
+}
+@media (prefers-reduced-motion:reduce) {
+  button,a.btn,a.download-link,button.view-schematic-btn,
+  button.viewer-tool-btn,button.profit-add-button,
+  button.profit-remove,button.reviews-arrow,
+  button.reviews-more-button,a.ticket-category-action,
+  button.custom-upload-button,.creator-action,.menu,.close {
+    transition:none !important;
+  }
+}
