@@ -722,13 +722,13 @@ window.WENSSTT_FARMS = farms;
         {q:'Which is the odd number?',a:['12','18','21','26'],c:2,w:'21 is odd because it is not divisible by 2.'}
       ]},
       { level:5, name:'A little hard', pass:'You proved that you have a brain', iq:105, questions:[
-        {q:'What comes next? 3, 6, 12, 24, …',a:[' treinta','36','48','54'],c:2,w:'Each term doubles: 24 × 2 = 48.'},
+        {q:'What comes next? 3, 6, 12, 24, …',a:['30','36','48','54'],c:2,w:'Each term doubles: 24 × 2 = 48.'},
         {q:'A book and a pen cost ₹110 together. The book costs ₹100 more than the pen. What does the pen cost?',a:['₹5','₹10','₹15','₹20'],c:0,w:'If the pen costs ₹5, the book costs ₹105. Together they cost ₹110.'},
         {q:'Which word is the best opposite of “scarce”?',a:['Rare','Limited','Abundant','Tiny'],c:2,w:'Scarce means in short supply; abundant means plentiful.'},
         {q:'If all bloops are razzies and all razzies are lazzies, are all bloops lazzies?',a:['Yes','No','Only sometimes','Cannot be determined'],c:0,w:'The categories are nested: bloops are inside razzies, which are inside lazzies.'},
         {q:'A clock gains 5 minutes every hour. How many minutes does it gain in 6 hours?',a:['11','25','30','35'],c:2,w:'5 minutes × 6 hours = 30 minutes.'}
       ]},
-      { level:20, name:'Smart brain', pass:'You proved that you have a brain', iq:120, questions:[
+      { level:20, name:'Smart brain', pass:'You are smarter than the developer', iq:120, questions:[
         {q:'A sequence follows n² + n. What is its value when n = 7?',a:['49','54','56','63'],c:2,w:'7² + 7 = 49 + 7 = 56.'},
         {q:'A number is increased by 20%, then decreased by 20%. Compared with the original, the result is…',a:['The same','4% lower','4% higher','20% lower'],c:1,w:'1.2 × 0.8 = 0.96, so the final value is 4% lower.'},
         {q:'If five workers finish a task in 12 days at the same rate, how long would ten workers take?',a:['3 days','6 days','12 days','24 days'],c:1,w:'Doubling the workers halves the time: 12 ÷ 2 = 6 days.'},
@@ -745,14 +745,14 @@ window.WENSSTT_FARMS = farms;
       { level:100, name:'Super hard', pass:'You are smarter than Wensstt. Wensstt, Lock in 😭', iq:150, questions:[
         {q:'A sequence starts 1, 2, 6, 24, 120. What is the next term?',a:['240','360','600','720'],c:3,w:'These are factorials: 1!, 2!, 3!, 4!, 5!. The next is 6! = 720.'},
         {q:'If 2ˣ = 32 and 3ʸ = 81, what is x + y?',a:['7','8','9','10'],c:2,w:'2⁵ = 32, so x = 5. 3⁴ = 81, so y = 4. Sum = 9.'},
-        {q:'A 3-digit number has digits that sum to 12. Reversing its digits makes it 198 smaller. What is the difference between its first and last digits?',a:['1','2','3','4'],c:2,w:'The reversal difference is 99 times the difference between the first and last digits. 198 ÷ 99 = 2. Correction: the digit difference is 2.'},
+        {q:'A 3-digit number has digits that sum to 12. Reversing its digits makes it 198 smaller. What is the difference between its first and last digits?',a:['1','2','3','4'],c:1,w:'The reversal difference is 99 times the difference between the first and last digits. 198 ÷ 99 = 2.'},
         {q:'A and B can complete a job in 6 days; A alone takes 10 days. How long does B alone take?',a:['12 days','15 days','18 days','20 days'],c:1,w:'B’s rate is 1/6 − 1/10 = 1/15 of the job per day, so B takes 15 days.'},
         {q:'How many diagonals does a 10-sided polygon have?',a:['25','30','35','40'],c:2,w:'A polygon has n(n−3)/2 diagonals. For n=10: 10×7÷2 = 35.'}
       ]}
     ];
     let stageIndex=0, questionIndex=0, timerSeconds=120, timerHandle=null, answered=false, stageScore=0, failed=false;
     const stopTimer=()=>{if(timerHandle!==null){clearInterval(timerHandle);timerHandle=null;}};
-    const updateTimer=()=>{const m=String(Math.floor(timerSeconds/60)).padStart(2,'0');const s=String(timerSeconds%60).padStart(2,'0');iqTimerValue.textContent=m+':'+s;};
+    const updateTimer=()=>{const m=String(Math.floor(timerSeconds/60)).padStart(2,'0');const s=String(timerSeconds%60).padStart(2,'0');iqTimerValue.textContent=m+':'+s;iqTimer.classList.toggle('timer-low',timerSeconds<=20);};
     function resetView(){iqFeedback.hidden=true;iqResult.hidden=true;iqQuestion.hidden=false;iqAnswers.hidden=false;iqTimer.hidden=false;iqStart.hidden=true;}
     function showQuestion(){
       stopTimer(); answered=false;timerSeconds=120;updateTimer();resetView();
