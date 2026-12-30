@@ -5523,3 +5523,67 @@ html[data-theme="night"] #schematicViewer .close:hover {
   border-radius:50% !important;
   transform:none;
 }
+
+
+/* WENSSTT ARCADE — IQ TEST + REDSTONE RHYTHM */
+.games-section { padding:96px 0; }
+.games-heading { max-width:720px; margin:0 auto 42px; text-align:center; }
+.games-heading h2 { margin:14px 0; font-size:clamp(2.5rem,5vw,4.5rem); line-height:1.02; letter-spacing:-.06em; }
+.games-heading h2 em { color:#438b43; font-style:normal; }
+.games-heading p { color:#788173; line-height:1.75; font-size:15px; }
+.games-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+.game-card { min-width:0; padding:28px; border:1px solid #cadcc5; border-radius:22px; background:#fafff7; color:#285d39; box-shadow:0 7px 0 #d4e1ce,0 16px 35px rgba(24,58,43,.06); }
+.game-card-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.game-icon { display:grid; place-items:center; width:52px; height:52px; border-radius:16px; background:#e8f1e4; font-size:27px; }
+.game-tag,.game-meta,.rhythm-footer { font:700 10px 'DM Mono',monospace; letter-spacing:.1em; }
+.game-tag { padding:8px 11px; border-radius:999px; color:#347c49; background:#e8f1e4; }
+.game-card h3 { margin:22px 0 9px; font-size:clamp(24px,3vw,32px); letter-spacing:-.04em; }
+.game-card > p { min-height:54px; margin:0; color:#647a69; font-size:13px; line-height:1.7; }
+.game-meta { display:flex; flex-wrap:wrap; gap:16px; margin:20px 0; color:#6b806e; font-size:9px; }
+.game-play-area { padding:19px; border:1px solid #d5e2d0; border-radius:16px; background:#f0f6ec; }
+.game-status { min-height:22px; margin-bottom:14px; color:#315b3c; font-size:12px; font-weight:800; }
+.game-primary { display:flex; align-items:center; justify-content:center; gap:20px; width:100%; margin-top:16px; padding:13px 17px; border:0; border-radius:11px; background:linear-gradient(135deg,#347c49,#28683c); color:#fff; font:800 11px 'DM Mono',monospace; letter-spacing:.07em; cursor:pointer; box-shadow:0 4px 0 #1d512f,0 8px 16px rgba(30,90,50,.16); transition:transform .18s ease,filter .18s ease; }
+.game-primary:hover { transform:translateY(-2px); filter:brightness(1.08); }
+.game-primary:active { transform:translateY(2px); }
+.iq-question { margin:4px 0 14px; font-size:16px; line-height:1.5; font-weight:800; color:#204b31; }
+.iq-answers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+.iq-answer { min-height:44px; padding:10px 12px; border:1px solid #cbdcc6; border-radius:10px; background:#fff; color:#285d39; font-size:12px; font-weight:800; text-align:left; cursor:pointer; }
+.iq-answer:hover { border-color:#438b43; background:#e5f1e1; }
+.iq-answer:disabled { cursor:default; opacity:.75; }
+.game-result { padding:15px; border-radius:12px; background:#e1efdb; color:#245b36; font-size:13px; line-height:1.6; font-weight:800; }
+.rhythm-board { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:11px; max-width:290px; margin:4px auto 16px; }
+.rhythm-pad { aspect-ratio:1.35; min-height:65px; border:3px solid rgba(255,255,255,.55); border-radius:15px; opacity:.78; box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 5px 0 rgba(0,0,0,.12); cursor:pointer; transition:filter .12s ease,transform .12s ease,opacity .12s ease,box-shadow .12s ease; }
+.rhythm-pad:disabled { cursor:default; }
+.rhythm-pad.pad-red { background:#bd3945; }
+.rhythm-pad.pad-blue { background:#3477bd; }
+.rhythm-pad.pad-green { background:#368a51; }
+.rhythm-pad.pad-gold { background:#d49a2f; }
+.rhythm-pad.lit { opacity:1; filter:brightness(1.65) saturate(1.25); transform:scale(.96); box-shadow:0 0 24px currentColor,inset 0 -3px 0 rgba(0,0,0,.12); }
+.rhythm-footer { display:flex; justify-content:space-between; color:#58735c; }
+.games-footnote { margin:24px 0 0; text-align:center; color:#788173; font-size:11px; line-height:1.6; }
+html[data-theme="default"] .games-heading h2 { color:#285d39; }
+html[data-theme="night"] .games-heading h2 { color:#f1f2ff; }
+html[data-theme="night"] .games-heading h2 em { color:#b98aff; }
+html[data-theme="night"] .games-heading p,html[data-theme="night"] .games-footnote { color:#a5b1c8; }
+html[data-theme="night"] .game-card { background:linear-gradient(145deg,#171d32,#11182a); border-color:#394664; color:#f1edff; box-shadow:0 7px 0 #0c1120,0 16px 35px rgba(0,0,0,.18); }
+html[data-theme="night"] .game-icon,html[data-theme="night"] .game-play-area { background:#202b46; border-color:#394664; }
+html[data-theme="night"] .game-tag { color:#d5baff; background:#30234c; }
+html[data-theme="night"] .game-card > p { color:#b8c4dc; }
+html[data-theme="night"] .game-meta,html[data-theme="night"] .rhythm-footer { color:#b8c4dc; }
+html[data-theme="night"] .game-status,html[data-theme="night"] .iq-question { color:#f1edff; }
+html[data-theme="night"] .iq-answer { background:#111a2d; border-color:#465575; color:#f1edff; }
+html[data-theme="night"] .iq-answer:hover { background:#2a2145; border-color:#a77bff; }
+html[data-theme="night"] .game-result { background:#243b32; color:#c5f0d0; }
+html[data-theme="christmas"] .games-heading h2 { color:#fff4e8; }
+html[data-theme="christmas"] .games-heading h2 em { color:#e2a36f; }
+html[data-theme="christmas"] .games-heading p,html[data-theme="christmas"] .games-footnote { color:#d8c9bd; }
+html[data-theme="christmas"] .game-card { background:linear-gradient(145deg,#1b302f,#202a31); border-color:#53635a; color:#fff4e8; box-shadow:0 7px 0 #111e1d,0 16px 35px rgba(0,0,0,.16); }
+html[data-theme="christmas"] .game-icon,html[data-theme="christmas"] .game-play-area { background:#293b3b; border-color:#53635a; }
+html[data-theme="christmas"] .game-tag { color:#f1c49b; background:#49302e; }
+html[data-theme="christmas"] .game-card > p,html[data-theme="christmas"] .game-meta,html[data-theme="christmas"] .rhythm-footer { color:#d8c9bd; }
+html[data-theme="christmas"] .game-status,html[data-theme="christmas"] .iq-question { color:#fff4e8; }
+html[data-theme="christmas"] .iq-answer { background:#172329; border-color:#52636a; color:#fff4e8; }
+html[data-theme="christmas"] .iq-answer:hover { background:#29463b; border-color:#d99a70; }
+html[data-theme="christmas"] .game-result { background:#29463b; color:#d5f0d2; }
+@media(max-width:760px) { .games-section{padding:70px 0}.games-grid{grid-template-columns:1fr}.game-card{padding:22px}.game-card>p{min-height:0} }
+@media(prefers-reduced-motion:reduce) { .game-primary,.rhythm-pad{transition:none} }
