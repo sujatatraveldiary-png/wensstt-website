@@ -6649,3 +6649,57 @@ html[data-theme="night"] .header .theme-picker select {
   color: #f4f1ff !important;
   border-color: #51447d !important;
 }
+
+
+/* OVERWORLD FARM DIALOG — restore dark, readable text on its pale surfaces.
+   Scoped to the default theme so Christmas and Night keep their own palettes. */
+html[data-theme="default"] #farmDialog .farm-dialog-content,
+html[data-theme="default"] #farmDialog .farm-dialog-content * {
+  opacity: 1;
+}
+html[data-theme="default"] #farmDialog .farm-dialog-content > .eyebrow,
+html[data-theme="default"] #farmDialog .farm-dialog-content h2,
+html[data-theme="default"] #farmDialog .farm-detail-section > h3,
+html[data-theme="default"] #farmDialog .profit-heading h3,
+html[data-theme="default"] #farmDialog .profit-heading .profit-title,
+html[data-theme="default"] #farmDialog .profit-heading .section-title {
+  color: #204b31 !important;
+  -webkit-text-fill-color: #204b31 !important;
+  text-shadow: none !important;
+}
+html[data-theme="default"] #farmDialog .farm-lede,
+html[data-theme="default"] #farmDialog .farm-dialog-content p,
+html[data-theme="default"] #farmDialog .section-hint,
+html[data-theme="default"] #farmDialog .farm-faq-list details p {
+  color: #405b49 !important;
+  -webkit-text-fill-color: #405b49 !important;
+}
+html[data-theme="default"] #farmDialog .farm-stat,
+html[data-theme="default"] #farmDialog .scenario-grid > div,
+html[data-theme="default"] #farmDialog .schematic-row {
+  color: #204b31 !important;
+}
+html[data-theme="default"] #farmDialog .farm-stat small,
+html[data-theme="default"] #farmDialog .scenario-grid small,
+html[data-theme="default"] #farmDialog .schematic-copy small,
+html[data-theme="default"] #farmDialog .profit-result-card small,
+html[data-theme="default"] #farmDialog .profit-result-card span {
+  color: #526b5a !important;
+  -webkit-text-fill-color: #526b5a !important;
+}
+html[data-theme="default"] #farmDialog .farm-stat strong,
+html[data-theme="default"] #farmDialog .scenario-grid b,
+html[data-theme="default"] #farmDialog .schematic-copy b,
+html[data-theme="default"] #farmDialog .farm-faq-list summary,
+html[data-theme="default"] #farmDialog .profit-result-card strong {
+  color: #204b31 !important;
+  -webkit-text-fill-color: #204b31 !important;
+  text-shadow: none !important;
+}
+html[data-theme="default"] #farmDialog .farm-stat strong *,
+html[data-theme="default"] #farmDialog .scenario-grid b *,
+html[data-theme="default"] #farmDialog .schematic-copy b *,
+html[data-theme="default"] #farmDialog .farm-faq-list summary * {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
