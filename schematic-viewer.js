@@ -768,39 +768,45 @@ async function addQuadBucket(quads, kind, data, requestId) {
   for (const q of quads) {
     const layer = Number(q.layer);
 
-    // Assign faces to the block layers they touch. Horizontal faces sit
-    // exactly on the boundary between two Y layers, and face winding can
-    // vary between block models. Include boundary faces in both adjacent
-    // layers so the layer slider never clips the top surface.
-    const ys = [q.p[1], q.p[4], q.p[7], q.p[10]];
-    const minY = Math.min(...ys);
-    const maxY = Math.max(...ys);
-    const ySpan = maxY - minY;
-    const centerY = (ys[0] + ys[1] + ys[2] + ys[3]) / 4;
-    const baseLayer = Math.floor(centerY + data.height / 2);
+    // Give each face exactly one owner layer. Horizontal faces sit on
+    // block boundaries: use their vertical normal to nudge the face into
+    // the block it belongs to. Never duplicate geometry across buckets,
+    // which causes z-fighting when the complete model is visible.
+    const p0 = [q.p[0], q.p[1], q.p[2]];
+    const p1 = [q.p[3], q.p[4], q.p[5]];
+    const p2 = [q.p[6], q.p[7], q.p[8]];
+    const ax = p2[0] - p0[0];
+    const az = p2[2] - p0[2];
+    const bx = p1[0] - p0[0];
+    const bz = p1[2] - p0[2];
+    const normalY = az * bx - ax * bz;
+    const centerY = (q.p[1] + q.p[4] + q.p[7] + q.p[10]) / 4;
 
-    const yLayers = ySpan < 0.0001
-      ? [
-          Math.max(0, Math.min(data.height - 1, baseLayer - 1)),
-          Math.max(0, Math.min(data.height - 1, baseLayer))
-        ]
-      : [
-          Math.max(0, Math.min(data.height - 1, baseLayer))
-        ];
+    // Top faces belong to the block immediately below their boundary;
+    // bottom faces belong to the block immediately above it.
+    const inwardY = centerY + (
+      normalY > 0.000001 ? -0.001 :
+      normalY < -0.000001 ? 0.001 : 0
+    );
+    const yLayer = Math.max(
+      0,
+      Math.min(
+        data.height - 1,
+        Math.floor(inwardY + data.height / 2)
+      )
+    );
 
-    for (const yLayer of new Set(yLayers)) {
-      const key = `${layer}:${yLayer}`;
+    const key = `${layer}:${yLayer}`;
 
-      if (!buckets.has(key)) {
-        buckets.set(key, {
-          layer,
-          yLayer,
-          quads: []
-        });
-      }
-
-      buckets.get(key).quads.push(q);
+    if (!buckets.has(key)) {
+      buckets.set(key, {
+        layer,
+        yLayer,
+        quads: []
+      });
     }
+
+    buckets.get(key).quads.push(q);
   }
 
   let bucketIndex = 0;
