@@ -5587,3 +5587,30 @@ html[data-theme="christmas"] .iq-answer:hover { background:#29463b; border-color
 html[data-theme="christmas"] .game-result { background:#29463b; color:#d5f0d2; }
 @media(max-width:760px) { .games-section{padding:70px 0}.games-grid{grid-template-columns:1fr}.game-card{padding:22px}.game-card>p{min-height:0} }
 @media(prefers-reduced-motion:reduce) { .game-primary,.rhythm-pad{transition:none} }
+
+
+/* ARCADE GAME PICKER + DEDICATED GAME SCREENS */
+.games-picker { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; max-width:920px; margin:0 auto; }
+.games-choice { display:flex; align-items:center; gap:17px; min-height:112px; padding:22px; border:1px solid #cadcc5; border-radius:18px; background:#fafff7; color:#285d39; text-align:left; cursor:pointer; box-shadow:0 5px 0 #d4e1ce,0 12px 28px rgba(24,58,43,.07); transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease; }
+.games-choice:hover { transform:translateY(-3px); border-color:#438b43; box-shadow:0 8px 0 #d4e1ce,0 18px 32px rgba(24,58,43,.12); }
+.games-choice-icon { flex:0 0 54px; width:54px; height:54px; display:grid; place-items:center; border-radius:16px; background:#e8f1e4; font-size:27px; }
+.games-choice-copy { display:grid; gap:7px; flex:1; min-width:0; }
+.games-choice-copy strong { font-size:19px; letter-spacing:-.03em; }
+.games-choice-copy small { color:#687b6a; font-size:11px; line-height:1.5; }
+.games-choice-arrow { font-size:22px; font-weight:800; }
+.games-grid.game-open { display:grid; grid-template-columns:minmax(0,1fr); max-width:760px; margin:0 auto; }
+.games-grid.game-open .game-card { width:100%; }
+.game-back { display:inline-flex; align-items:center; gap:8px; min-height:36px; margin:0 0 18px; padding:8px 12px; border:1px solid #cadcc5; border-radius:9px; background:#e8f1e4; color:#285d39; font:800 10px 'DM Mono',monospace; letter-spacing:.06em; cursor:pointer; }
+.game-back:hover { background:#dcebd6; transform:translateY(-1px); }
+html[data-theme="night"] .games-choice { background:linear-gradient(145deg,#171d32,#11182a); border-color:#394664; color:#f1edff; box-shadow:0 5px 0 #0c1120,0 12px 28px rgba(0,0,0,.2); }
+html[data-theme="night"] .games-choice:hover { border-color:#a77bff; }
+html[data-theme="night"] .games-choice-icon { background:#202b46; }
+html[data-theme="night"] .games-choice-copy small { color:#b8c4dc; }
+html[data-theme="night"] .game-back { background:#25213b; border-color:#594b82; color:#e9ddff; }
+html[data-theme="christmas"] .games-choice { background:linear-gradient(145deg,#1b302f,#202a31); border-color:#53635a; color:#fff4e8; box-shadow:0 5px 0 #111e1d,0 12px 28px rgba(0,0,0,.2); }
+html[data-theme="christmas"] .games-choice:hover { border-color:#d99a70; }
+html[data-theme="christmas"] .games-choice-icon { background:#293b3b; }
+html[data-theme="christmas"] .games-choice-copy small { color:#d8c9bd; }
+html[data-theme="christmas"] .game-back { background:#293b3b; border-color:#53635a; color:#fff4e8; }
+@media(max-width:760px) { .games-picker { grid-template-columns:1fr; gap:13px; }.games-choice{min-height:92px;padding:17px}.games-grid.game-open{max-width:100%} }
+@media(prefers-reduced-motion:reduce) { .games-choice{transition:none} }
