@@ -768,14 +768,29 @@ async function addQuadBucket(quads, kind, data, requestId) {
   for (const q of quads) {
     const layer = Number(q.layer);
 
-    // Use the lowest vertex of the face. Its centre can sit on the
-    // next layer for top faces, which hid those faces in the layer slider.
-    const bottomY = Math.min(q.p[1], q.p[4], q.p[7], q.p[10]);
+    // Assign each face to the Y layer of the block that owns it.
+    // A face centroid lies on a block boundary for horizontal top/bottom
+    // faces, so bias it slightly inward according to its vertical normal.
+    // Using the lowest vertex incorrectly assigns top faces to the next
+    // layer and can make whole sections disappear in layer-by-layer mode.
+    const p0 = [q.p[0], q.p[1], q.p[2]];
+    const p1 = [q.p[3], q.p[4], q.p[5]];
+    const p2 = [q.p[6], q.p[7], q.p[8]];
+    const ax = p2[0] - p0[0];
+    const ay = p2[1] - p0[1];
+    const az = p2[2] - p0[2];
+    const bx = p1[0] - p0[0];
+    const by = p1[1] - p0[1];
+    const bz = p1[2] - p0[2];
+    const normalY = az * bx - ax * bz;
+    const centerY = (q.p[1] + q.p[4] + q.p[7] + q.p[10]) / 4;
+    const inwardY = centerY + (normalY > 0.000001 ? -0.0001 :
+      normalY < -0.000001 ? 0.0001 : 0);
     const yLayer = Math.max(
       0,
       Math.min(
         data.height - 1,
-        Math.floor(bottomY + data.height / 2 + 0.0001)
+        Math.floor(inwardY + data.height / 2)
       )
     );
 
