@@ -6293,3 +6293,86 @@ main#home.category-view-entering {
     transform: none !important;
   }
 }
+
+
+/* WENSSTT BRANDED REPLAY BUMPER — quick broadcast-style logo reveal. */
+.replay-bumper {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: rgba(5, 8, 18, .94);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.replay-bumper::before {
+  content: "";
+  position: absolute;
+  width: min(75vw, 620px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(174, 119, 255, .28), rgba(80, 93, 180, .1) 48%, transparent 72%);
+  transform: scale(.35);
+  opacity: 0;
+}
+.replay-bumper-mark {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: #f5efff;
+  opacity: 0;
+  transform: scale(.72) translateY(12px);
+  text-align: center;
+}
+.replay-bumper-mark img {
+  width: clamp(76px, 11vw, 112px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid rgba(207, 172, 255, .85);
+  border-radius: 24px;
+  box-shadow: 0 0 38px rgba(173, 119, 255, .35);
+}
+.replay-bumper-mark span {
+  font-size: clamp(23px, 4vw, 36px);
+  font-weight: 950;
+  letter-spacing: .18em;
+}
+.replay-bumper-mark small {
+  color: #c7b9e8;
+  font: 600 10px 'DM Mono', monospace;
+  letter-spacing: .22em;
+}
+.replay-bumper.is-playing {
+  animation: wenssttBumperFlash 520ms ease both;
+}
+.replay-bumper.is-playing::before {
+  animation: wenssttBumperGlow 520ms cubic-bezier(.16,.8,.2,1) both;
+}
+.replay-bumper.is-playing .replay-bumper-mark {
+  animation: wenssttBumperLogo 520ms cubic-bezier(.16,.8,.2,1) both;
+}
+@keyframes wenssttBumperFlash {
+  0% { opacity: 0; visibility: visible; }
+  12% { opacity: 1; }
+  78% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@keyframes wenssttBumperGlow {
+  0% { opacity: 0; transform: scale(.35); }
+  35% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+@keyframes wenssttBumperLogo {
+  0% { opacity: 0; transform: scale(.72) translateY(12px); }
+  25% { opacity: 1; transform: scale(1.06) translateY(0); }
+  42% { opacity: 1; transform: scale(1) translateY(0); }
+  82% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(1.08) translateY(-5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .replay-bumper, .replay-bumper::before, .replay-bumper-mark { animation: none !important; }
+}
