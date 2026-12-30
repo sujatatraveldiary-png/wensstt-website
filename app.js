@@ -624,43 +624,60 @@ document.getElementById('farmDialog').addEventListener('click', event => {
 });
 
 // --------------------------------------------------
-// SPAWNER CALCULATOR
+// SPAWNER CALCULATOR — WENSSTT SKELETON PILE FORMULA
 // --------------------------------------------------
 
-function spawner() {
-  const n = Math.max(0, +document.getElementById('spawnerCount').value || 0);
-  const d = Math.max(0, +document.getElementById('dropsPerHour').value || 0);
-  const p = Math.max(0, +document.getElementById('itemPrice').value || 0);
-  const h = Math.min(24, Math.max(0, +document.getElementById('activeHours').value || 0));
-
-  const hourly = n * d * p;
-
-  document.getElementById('hourlyRevenue').textContent =
-    money(hourly) + ' / hour';
-
-  document.getElementById('dailyRevenue').textContent =
-    money(hourly * h);
-
-  // Reference curve: one pile approaches 1,500 bones per minute.
-  const graphX = Math.min(3000, n);
-  const graphY = 1500 * (1 - Math.exp(-0.00134 * graphX));
-  const graphPoint = document.getElementById('spawnerGraphPoint');
-  const graphLabel = document.getElementById('spawnerGraphAnnotation');
-  if (graphPoint) {
-    graphPoint.setAttribute('cx', (75 + graphX / 3000 * 775).toFixed(1));
-    graphPoint.setAttribute('cy', (315 - graphY / 1500 * 270).toFixed(1));
-  }
-  if (graphLabel) {
-    graphLabel.setAttribute('x', Math.min(670, 90 + graphX / 3000 * 775).toFixed(1));
-    graphLabel.setAttribute('y', Math.max(65, 300 - graphY / 1500 * 270).toFixed(1));
-    graphLabel.textContent = n.toLocaleString() + ' spawners · ' + Math.round(graphY).toLocaleString() + ' bones/min';
-  }
+const SKELETON_PILE_LIMIT = 1505.35;
+function bonesPerMinuteForPile(spawners) {
+  const n = Math.max(0, Number(spawners) || 0);
+  // Exact production curve supplied by Wensstt. Keep these coefficients unchanged.
+  return Math.max(0, 1505.35 - 0.39567 * Math.exp(8.24358 - 0.00134606 * n));
 }
 
-['spawnerCount', 'dropsPerHour', 'itemPrice', 'activeHours'].forEach(id => {
+function spawner() {
+  const spawnersPerPile = Math.max(0, Math.floor(Number(document.getElementById('spawnerCount').value) || 0));
+  const pileCount = Math.max(0, Math.floor(Number(document.getElementById('pileCount').value) || 0));
+  const pricePerBone = Math.max(0, Number(document.getElementById('itemPrice').value) || 0);
+  const perPile = bonesPerMinuteForPile(spawnersPerPile);
+  const totalBonesPerMinute = perPile * pileCount;
+  const hourlyRevenue = totalBonesPerMinute * 60 * pricePerBone;
+
+  document.getElementById('perPileOutput').textContent = Math.round(perPile).toLocaleString() + ' bones / min';
+  document.getElementById('totalPileOutput').textContent = Math.round(totalBonesPerMinute).toLocaleString() + ' bones / min total';
+  document.getElementById('hourlyRevenue').textContent = money(hourlyRevenue) + ' / hour';
+  document.getElementById('dailyRevenue').textContent = money(hourlyRevenue * 24);
+
+  const graphMax = 10000;
+  const curve = [];
+  for (let i = 0; i <= 100; i++) {
+    const count = graphMax * i / 100;
+    const output = bonesPerMinuteForPile(count);
+    const x = 75 + count / graphMax * 775;
+    const y = 315 - output / SKELETON_PILE_LIMIT * 270;
+    curve.push((i ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2));
+  }
+  const path = curve.join(' ');
+  document.getElementById('spawnerGraphLine').setAttribute('d', path);
+  document.getElementById('spawnerGraphArea').setAttribute('d', path + ' L850 315 L75 315Z');
+
+  const graphX = Math.min(graphMax, spawnersPerPile);
+  const graphY = perPile;
+  const graphPoint = document.getElementById('spawnerGraphPoint');
+  const graphLabel = document.getElementById('spawnerGraphAnnotation');
+  graphPoint.setAttribute('cx', (75 + graphX / graphMax * 775).toFixed(1));
+  graphPoint.setAttribute('cy', (315 - graphY / SKELETON_PILE_LIMIT * 270).toFixed(1));
+  graphLabel.setAttribute('x', Math.min(670, 90 + graphX / graphMax * 775).toFixed(1));
+  graphLabel.setAttribute('y', Math.max(65, 300 - graphY / SKELETON_PILE_LIMIT * 270).toFixed(1));
+  graphLabel.textContent = spawnersPerPile.toLocaleString() + ' spawners / pile · ' + Math.round(perPile).toLocaleString() + ' bones/min';
+
+  document.getElementById('spawnerPileSummary').textContent =
+    pileCount.toLocaleString() + ' pile' + (pileCount === 1 ? '' : 's') +
+    ' · ' + Math.round(totalBonesPerMinute).toLocaleString() + ' bones/min total';
+}
+
+['spawnerCount', 'pileCount', 'itemPrice'].forEach(id => {
   document.getElementById(id).addEventListener('input', spawner);
 });
-
 spawner();
 
 // --------------------------------------------------
