@@ -858,3 +858,39 @@ window.WENSSTT_FARMS = farms;
     });
   }
 })();
+
+
+// WENSSTT ARCADE NAVIGATION: game picker and individual game screens
+(() => {
+  const picker = document.getElementById('gamesPicker');
+  const grid = document.getElementById('gamesGrid');
+  if (!picker || !grid) return;
+  const panels = [...grid.querySelectorAll('[data-game-panel]')];
+
+  function showGame(name) {
+    const selected = panels.find(panel => panel.dataset.gamePanel === name);
+    if (!selected) return;
+    picker.hidden = true;
+    grid.hidden = false;
+    grid.classList.add('game-open');
+    panels.forEach(panel => { panel.hidden = panel !== selected; });
+    selected.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function showPicker() {
+    panels.forEach(panel => { panel.hidden = true; });
+    grid.classList.remove('game-open');
+    grid.hidden = true;
+    picker.hidden = false;
+    picker.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  picker.addEventListener('click', event => {
+    const choice = event.target.closest('[data-open-game]');
+    if (choice) showGame(choice.dataset.openGame);
+  });
+
+  grid.addEventListener('click', event => {
+    if (event.target.closest('[data-games-back]')) showPicker();
+  });
+})();
