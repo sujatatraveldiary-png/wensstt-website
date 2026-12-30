@@ -5756,3 +5756,205 @@ html[data-theme="christmas"] .about-signature { color: #f1c49b; }
     font-size: 31px;
   }
 }
+
+
+/* ==========================================================
+   FINAL SITE-WIDE TEXT CONTRAST PASS
+   Scope: shared labels, helper copy, metadata, links, controls,
+   dynamic cards, and the Creator / Reviews inline-style sections.
+   Theme surfaces remain intact; this only strengthens foregrounds.
+========================================================== */
+
+/* OVERWORLD — deepen the small muted text that was too pale on
+   the light green / parchment surfaces. */
+html[data-theme="default"] .eyebrow,
+html[data-theme="default"] .eyebrow.green,
+html[data-theme="default"] .creator-kicker,
+html[data-theme="default"] .notes-kicker,
+html[data-theme="default"] .tool-head,
+html[data-theme="default"] .tool label,
+html[data-theme="default"] .dialog-body small,
+html[data-theme="default"] .farm-stat small,
+html[data-theme="default"] .scenario-grid small,
+html[data-theme="default"] .schematic-copy small,
+html[data-theme="default"] .section-hint,
+html[data-theme="default"] .farm-lede,
+html[data-theme="default"] .farm-dialog-content p,
+html[data-theme="default"] .faq-card details p,
+html[data-theme="default"] .farm-faq-list details p,
+html[data-theme="default"] .notes-card .disclaimer,
+html[data-theme="default"] .disclaimer,
+html[data-theme="default"] .hero-signoff,
+html[data-theme="default"] .build-meta,
+html[data-theme="default"] .build-bottom,
+html[data-theme="default"] .shelf-foot,
+html[data-theme="default"] .rate-table span,
+html[data-theme="default"] .rate-highlight span,
+html[data-theme="default"] .creator-heading p,
+html[data-theme="default"] .creator-card p,
+html[data-theme="default"] .reviews-heading p,
+html[data-theme="default"] .review-card blockquote,
+html[data-theme="default"] .reviews-more-info p,
+html[data-theme="default"] .viewer-header p,
+html[data-theme="default"] .viewer-controls p {
+  color: #405b49 !important;
+  opacity: 1 !important;
+}
+html[data-theme="default"] .topline a,
+html[data-theme="default"] .topline > span:first-child,
+html[data-theme="default"] .notes-kicker,
+html[data-theme="default"] .rate-highlight strong,
+html[data-theme="default"] .review-build,
+html[data-theme="default"] .creator-watch {
+  color: #245b39 !important;
+}
+html[data-theme="default"] .build-info p,
+html[data-theme="default"] .build-info .build-meta,
+html[data-theme="default"] .build-info .build-bottom,
+html[data-theme="default"] .farm-card .build-info p,
+html[data-theme="default"] .farm-card .build-info .build-meta,
+html[data-theme="default"] .farm-card .build-info .build-bottom {
+  color: #e0eee5 !important;
+}
+
+/* CHRISTMAS — dark ink on the light parchment cards; warm ivory
+   on the evergreen / cranberry / deep-teal panels. */
+html[data-theme="christmas"] .eyebrow,
+html[data-theme="christmas"] .eyebrow.green,
+html[data-theme="christmas"] .creator-kicker,
+html[data-theme="christmas"] .notes-kicker,
+html[data-theme="christmas"] .tool-head,
+html[data-theme="christmas"] .tool label,
+html[data-theme="christmas"] .dialog-body small,
+html[data-theme="christmas"] .farm-stat small,
+html[data-theme="christmas"] .scenario-grid small,
+html[data-theme="christmas"] .schematic-copy small,
+html[data-theme="christmas"] .section-hint,
+html[data-theme="christmas"] .farm-lede,
+html[data-theme="christmas"] .farm-dialog-content p,
+html[data-theme="christmas"] .faq-card details p,
+html[data-theme="christmas"] .farm-faq-list details p,
+html[data-theme="christmas"] .notes-card .disclaimer,
+html[data-theme="christmas"] .disclaimer,
+html[data-theme="christmas"] .rate-table span,
+html[data-theme="christmas"] .rate-highlight span,
+html[data-theme="christmas"] .creator-heading p,
+html[data-theme="christmas"] .creator-card p,
+html[data-theme="christmas"] .reviews-heading p,
+html[data-theme="christmas"] .reviews-more-info p,
+html[data-theme="christmas"] .viewer-header p,
+html[data-theme="christmas"] .viewer-controls p {
+  color: #55463c !important;
+  opacity: 1 !important;
+}
+html[data-theme="christmas"] .hero-signoff,
+html[data-theme="christmas"] .underlink {
+  color: #4d5c50 !important;
+}
+html[data-theme="christmas"] .build-info p,
+html[data-theme="christmas"] .build-info .build-meta,
+html[data-theme="christmas"] .build-info .build-bottom,
+html[data-theme="christmas"] .farm-card .build-info p,
+html[data-theme="christmas"] .farm-card .build-info .build-meta,
+html[data-theme="christmas"] .farm-card .build-info .build-bottom,
+html[data-theme="christmas"] .creator-card,
+html[data-theme="christmas"] .creator-video,
+html[data-theme="christmas"] .review-card {
+  color: #f7eee5 !important;
+}
+html[data-theme="christmas"] .creator-card p,
+html[data-theme="christmas"] .review-card blockquote {
+  color: #51483f !important;
+}
+
+/* NIGHT — preserve the dark canvas and lift subdued metadata to a
+   readable cool grey-lavender. */
+html[data-theme="night"] .eyebrow,
+html[data-theme="night"] .eyebrow.green,
+html[data-theme="night"] .creator-kicker,
+html[data-theme="night"] .notes-kicker,
+html[data-theme="night"] .tool-head,
+html[data-theme="night"] .tool label,
+html[data-theme="night"] .dialog-body small,
+html[data-theme="night"] .farm-stat small,
+html[data-theme="night"] .scenario-grid small,
+html[data-theme="night"] .schematic-copy small,
+html[data-theme="night"] .section-hint,
+html[data-theme="night"] .farm-lede,
+html[data-theme="night"] .farm-dialog-content p,
+html[data-theme="night"] .faq-card details p,
+html[data-theme="night"] .farm-faq-list details p,
+html[data-theme="night"] .notes-card .disclaimer,
+html[data-theme="night"] .disclaimer,
+html[data-theme="night"] .hero-signoff,
+html[data-theme="night"] .build-meta,
+html[data-theme="night"] .build-bottom,
+html[data-theme="night"] .shelf-foot,
+html[data-theme="night"] .rate-table span,
+html[data-theme="night"] .rate-highlight span,
+html[data-theme="night"] .creator-heading p,
+html[data-theme="night"] .creator-card p,
+html[data-theme="night"] .reviews-heading p,
+html[data-theme="night"] .reviews-more-info p,
+html[data-theme="night"] .viewer-header p,
+html[data-theme="night"] .viewer-controls p {
+  color: #c4cce0 !important;
+  opacity: 1 !important;
+}
+html[data-theme="night"] .build-info p,
+html[data-theme="night"] .build-info .build-meta,
+html[data-theme="night"] .build-info .build-bottom,
+html[data-theme="night"] .farm-card .build-info p,
+html[data-theme="night"] .farm-card .build-info .build-meta,
+html[data-theme="night"] .farm-card .build-info .build-bottom {
+  color: #d5deef !important;
+}
+
+/* Input placeholders, disabled states and keyboard focus must remain
+   distinguishable in all three palettes. */
+html[data-theme="default"] input::placeholder,
+html[data-theme="default"] textarea::placeholder {
+  color: #526b59 !important;
+  opacity: 1 !important;
+}
+html[data-theme="christmas"] input::placeholder,
+html[data-theme="christmas"] textarea::placeholder {
+  color: #65564a !important;
+  opacity: 1 !important;
+}
+html[data-theme="night"] input::placeholder,
+html[data-theme="night"] textarea::placeholder {
+  color: #b8c3da !important;
+  opacity: 1 !important;
+}
+html[data-theme] :focus-visible {
+  outline: 3px solid var(--focus-ring, #e0a94b);
+  outline-offset: 3px;
+}
+html[data-theme="default"] :focus-visible { --focus-ring: #176b38; }
+html[data-theme="christmas"] :focus-visible { --focus-ring: #a72f31; }
+html[data-theme="night"] :focus-visible { --focus-ring: #c5a5ff; }
+
+/* Keep the game, creator and review copy readable on their own dark cards
+   after the general muted-text rules above. */
+html[data-theme="night"] .game-card > p,
+html[data-theme="night"] .games-heading p,
+html[data-theme="night"] .games-footnote,
+html[data-theme="night"] .game-meta,
+html[data-theme="night"] .rhythm-footer {
+  color: #c4cce0 !important;
+}
+html[data-theme="christmas"] .game-card > p,
+html[data-theme="christmas"] .games-heading p,
+html[data-theme="christmas"] .games-footnote,
+html[data-theme="christmas"] .game-meta,
+html[data-theme="christmas"] .rhythm-footer {
+  color: #e8d7c6 !important;
+}
+html[data-theme="default"] .game-card > p,
+html[data-theme="default"] .games-heading p,
+html[data-theme="default"] .games-footnote,
+html[data-theme="default"] .game-meta,
+html[data-theme="default"] .rhythm-footer {
+  color: #405b49 !important;
+}
