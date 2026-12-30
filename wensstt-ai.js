@@ -415,6 +415,18 @@ Our recommendation: Don't blindly follow a meta. Find a farm with good profit ma
       return 'East or west, Wensstt is the best. 😎';
     }
 
+    // Approved training answer: 100 Mod Moss Farm revenue.
+    if (/how much does the (?:100 mod )?moss farm make|how much (?:money|does).*100 mod moss|100 mod moss farm (?:profit|revenue|earnings)|moss farm (?:profit|revenue) 100 mod/.test(q)) {
+      return `The 100 Mod Wensstt Moss Farm makes:
+
+• Hourly revenue: $48 million
+• Daily revenue: $1.152 billion (24 hours)
+• Production: 3.2 million moss per hour
+• Selling price used: $15 per moss
+
+That's $48M/hour in revenue, not guaranteed net profit. Actual earnings depend on market prices.`;
+    }
+
     // Approved training answer: best farm on the Wensstt website.
     if (/^(what(?:s| is) the best farm|best farm|which farm is best|recommend a farm)$/.test(q)) {
       return `The best farm on the Wensstt website is the **Wensstt Nametag Crafter Farm**!
