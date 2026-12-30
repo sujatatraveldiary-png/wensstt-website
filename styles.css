@@ -6400,21 +6400,20 @@ html[data-theme="default"] .games-choice-copy strong * {
   -webkit-text-fill-color: currentColor !important;
 }
 
-/* WENSSTT CURSOR — Minecraft-style crosshair across the site,
-   with familiar pointer and text cursors for interactive controls. */
-html, body {
-  cursor: crosshair;
-}
+/* WENSSTT MASCOT CURSOR — use the site's actual mascot logo.
+   The logo is the cursor in normal and clickable areas; text fields
+   retain the standard text-selection cursor. */
+html, body,
 a, button, [role="button"], .build-card, .games-choice, .game-card,
 .explore-choice, .view-schematic-btn, .viewer-tool-btn,
 .download-link, summary, label[for] {
-  cursor: pointer;
+  cursor: url("assets/wensstt-mascot-logo.png") 16 16, auto;
 }
 input, textarea, select, [contenteditable="true"] {
   cursor: text;
 }
 input[type="checkbox"], input[type="radio"], input[type="range"] {
-  cursor: pointer;
+  cursor: url("assets/wensstt-mascot-logo.png") 16 16, pointer;
 }
 button:disabled, [aria-disabled="true"] {
   cursor: not-allowed;
