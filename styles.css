@@ -6103,3 +6103,42 @@ html[data-theme] .games-choice-copy strong * {
   color: inherit !important;
   -webkit-text-fill-color: currentColor !important;
 }
+
+
+/* FARM DETAIL — final fixes for the note panel and live profit cards.
+   The note is a pale parchment surface; profit cards are dark tiles.
+   Give each surface its own explicit, high-contrast text palette. */
+html[data-theme] #farmDialog .farm-note,
+html[data-theme] #farmDialog .farm-note b {
+  background-color: #fff1d8 !important;
+  color: #49351f !important;
+  -webkit-text-fill-color: #49351f !important;
+  opacity: 1 !important;
+}
+html[data-theme] #farmDialog .profit-result-card {
+  color: #f7f3ec !important;
+}
+html[data-theme] #farmDialog .profit-result-card strong {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+}
+html[data-theme] #farmDialog .profit-result-card small,
+html[data-theme] #farmDialog .profit-result-card span,
+html[data-theme] #farmDialog .profit-result-card p {
+  color: #e1e7e5 !important;
+  -webkit-text-fill-color: #e1e7e5 !important;
+  opacity: 1 !important;
+}
+html[data-theme] #farmDialog .profit-result-card.is-profit strong,
+html[data-theme] #farmDialog .profit-result-card.is-loss strong {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html[data-theme] #farmDialog .profit-result-card.is-profit small,
+html[data-theme] #farmDialog .profit-result-card.is-profit span,
+html[data-theme] #farmDialog .profit-result-card.is-loss small,
+html[data-theme] #farmDialog .profit-result-card.is-loss span {
+  color: #eaf0eb !important;
+  -webkit-text-fill-color: #eaf0eb !important;
+}
