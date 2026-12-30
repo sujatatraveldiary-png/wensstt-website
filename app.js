@@ -699,3 +699,162 @@ nav.querySelectorAll('a').forEach(link => {
 
 render();
 window.WENSSTT_FARMS = farms;
+
+
+// WENSSTT ARCADE: IQ TEST + REDSTONE RHYTHM
+(() => {
+  // IQ test: a short, just-for-fun logic quiz (not a standardized IQ score).
+  const iqStart = document.getElementById('iqStart');
+  const iqStatus = document.getElementById('iqStatus');
+  const iqQuestion = document.getElementById('iqQuestion');
+  const iqAnswers = document.getElementById('iqAnswers');
+  const iqResult = document.getElementById('iqResult');
+  if (iqStart && iqStatus && iqQuestion && iqAnswers && iqResult) {
+    const questions = [
+      { q:'What number comes next? 2, 4, 8, 16, …', a:['18','24','32','36'], correct:2, why:'Each number doubles. 16 × 2 = 32.' },
+      { q:'Which one does not belong?', a:['Copper','Iron','Gold','Oak'], correct:3, why:'Oak is wood; the others are metals.' },
+      { q:'If 3 machines make 3 items in 3 minutes, how long do 6 machines take to make 6 items?', a:['3 minutes','6 minutes','9 minutes','18 minutes'], correct:0, why:'Each machine makes one item in 3 minutes, so six machines make six items in 3 minutes.' },
+      { q:'Find the missing number: 1, 1, 2, 3, 5, 8, …', a:['10','11','13','16'], correct:2, why:'This is the Fibonacci sequence: add the previous two numbers. 5 + 8 = 13.' },
+      { q:'A redstone torch is on. A block next to it is powered. What happens when the torch turns off?', a:['The block stays powered forever','The block loses that power','The block becomes water','Nothing can change'], correct:1, why:'The block loses the power supplied by that torch.' }
+    ];
+    let iqIndex = 0, iqScore = 0, iqLocked = false;
+    function showIqQuestion() {
+      const item = questions[iqIndex];
+      iqLocked = false;
+      iqStatus.textContent = 'QUESTION ' + (iqIndex + 1) + ' / ' + questions.length + ' · SCORE ' + iqScore;
+      iqQuestion.hidden = false;
+      iqQuestion.textContent = item.q;
+      iqAnswers.hidden = false;
+      iqAnswers.replaceChildren();
+      item.a.forEach((answer,index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'iq-answer';
+        button.textContent = answer;
+        button.addEventListener('click', () => {
+          if (iqLocked) return;
+          iqLocked = true;
+          const correct = index === item.correct;
+          if (correct) iqScore++;
+          [...iqAnswers.children].forEach((choice,i) => {
+            choice.disabled = true;
+            if (i === item.correct) choice.style.borderColor = '#438b43';
+            if (i === index && !correct) choice.style.borderColor = '#c64a4a';
+          });
+          iqStatus.textContent = correct ? 'NICE — THAT’S RIGHT!' : 'NOT QUITE — KEEP GOING!';
+          iqQuestion.textContent = item.q + ' ' + item.why;
+          iqStart.textContent = iqIndex === questions.length - 1 ? 'SEE MY RESULT ↗' : 'NEXT QUESTION ↗';
+          iqStart.hidden = false;
+          iqStart.onclick = () => {
+            iqIndex++;
+            if (iqIndex < questions.length) {
+              showIqQuestion();
+              iqStart.hidden = true;
+              iqStart.onclick = null;
+            } else {
+              iqQuestion.hidden = true;
+              iqAnswers.hidden = true;
+              iqResult.hidden = false;
+              const rating = iqScore === 5 ? 'Redstone mastermind!' : iqScore >= 3 ? 'Sharp thinking!' : 'Keep practising — you’ve got this.';
+              iqResult.textContent = 'You scored ' + iqScore + ' / 5. ' + rating;
+              iqStatus.textContent = 'CHALLENGE COMPLETE';
+              iqStart.textContent = 'TRY AGAIN ↗';
+              iqStart.onclick = resetIq;
+            }
+          };
+        });
+        iqAnswers.appendChild(button);
+      });
+    }
+    function resetIq() {
+      iqIndex = 0; iqScore = 0; iqResult.hidden = true;
+      showIqQuestion();
+      iqStart.hidden = true;
+      iqStart.onclick = null;
+    }
+    iqStart.addEventListener('click', () => {
+      resetIq();
+      iqStart.hidden = true;
+    });
+  }
+
+  // Redstone Rhythm: watch a growing four-lamp signal and repeat it.
+  const rhythmStart = document.getElementById('rhythmStart');
+  const rhythmStatus = document.getElementById('rhythmStatus');
+  const rhythmLevel = document.getElementById('rhythmLevel');
+  const rhythmBest = document.getElementById('rhythmBest');
+  const pads = [...document.querySelectorAll('.rhythm-pad')];
+  if (rhythmStart && rhythmStatus && pads.length === 4) {
+    let sequence = [], playerStep = 0, accepting = false, round = 0, best = 0, playbackToken = 0;
+    try { best = Number(localStorage.getItem('wenssttRhythmBest')) || 0; } catch (_) {}
+    if (rhythmBest) rhythmBest.textContent = 'BEST ' + best;
+    const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+    async function flashPad(index, duration=330) {
+      const pad = pads[index];
+      pad.classList.add('lit');
+      await sleep(duration);
+      pad.classList.remove('lit');
+      await sleep(130);
+    }
+    async function playSequence() {
+      accepting = false;
+      const token = ++playbackToken;
+      rhythmStatus.textContent = 'WATCH THE SIGNAL…';
+      pads.forEach(pad => pad.disabled = true);
+      for (const index of sequence) {
+        if (token !== playbackToken) return;
+        await flashPad(index, Math.max(190,340 - round * 8));
+      }
+      if (token !== playbackToken) return;
+      accepting = true;
+      playerStep = 0;
+      pads.forEach(pad => pad.disabled = false);
+      rhythmStatus.textContent = 'YOUR TURN — REPEAT THE PATTERN';
+    }
+    function nextRound() {
+      round++;
+      sequence.push(Math.floor(Math.random() * 4));
+      if (rhythmLevel) rhythmLevel.textContent = 'LEVEL ' + round;
+      playSequence();
+    }
+    function endGame() {
+      accepting = false;
+      playbackToken++;
+      pads.forEach(pad => { pad.disabled = true; pad.classList.remove('lit'); });
+      if (round > best) {
+        best = round;
+        try { localStorage.setItem('wenssttRhythmBest', String(best)); } catch (_) {}
+      }
+      if (rhythmBest) rhythmBest.textContent = 'BEST ' + best;
+      rhythmStatus.textContent = 'SIGNAL LOST — YOU REACHED LEVEL ' + round + '.';
+      rhythmStart.textContent = 'TRY AGAIN ↗';
+      rhythmStart.hidden = false;
+    }
+    pads.forEach((pad,index) => {
+      pad.disabled = true;
+      pad.addEventListener('click', async () => {
+        if (!accepting) return;
+        accepting = false;
+        await flashPad(index,180);
+        if (index !== sequence[playerStep]) {
+          endGame();
+          return;
+        }
+        playerStep++;
+        if (playerStep === sequence.length) {
+          rhythmStatus.textContent = 'CLEAN SIGNAL! NEXT LEVEL…';
+          setTimeout(nextRound,550);
+        } else {
+          accepting = true;
+        }
+      });
+    });
+    rhythmStart.addEventListener('click', () => {
+      playbackToken++;
+      sequence = []; round = 0; playerStep = 0; accepting = false;
+      pads.forEach(pad => { pad.disabled = true; pad.classList.remove('lit'); });
+      rhythmStart.hidden = true;
+      nextRound();
+    });
+  }
+})();
