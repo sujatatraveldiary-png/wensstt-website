@@ -6221,7 +6221,7 @@ html[data-theme] #farmDialog .farm-note b {
 
 /* EXPLORE VIEW — five service destinations, with theme-safe contrast. */
 .explore-section { min-height: 100%; padding: 76px clamp(22px, 5vw, 72px) 90px; }
-.explore-heading { max-width: 700px; margin: 0 auto 34px; }
+.explore-heading { width: 100%; max-width: 900px; margin: 0 auto 34px; }
 .explore-heading h2 { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.05; margin: 15px 0; }
 .explore-heading h2 em { font-style: normal; }
 .explore-heading p { line-height: 1.7; font-size: 14px; }
