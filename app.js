@@ -703,100 +703,78 @@ window.WENSSTT_FARMS = farms;
 
 // WENSSTT ARCADE: IQ TEST + REDSTONE RHYTHM
 (() => {
-  // IQ test: single, predictable state machine for answer -> feedback -> next.
+  // IQ Test: five timed stages. Every question has a 2-minute countdown.
   const iqStart = document.getElementById('iqStart');
   const iqStatus = document.getElementById('iqStatus');
   const iqQuestion = document.getElementById('iqQuestion');
   const iqAnswers = document.getElementById('iqAnswers');
   const iqFeedback = document.getElementById('iqFeedback');
   const iqResult = document.getElementById('iqResult');
-  if (iqStart && iqStatus && iqQuestion && iqAnswers && iqFeedback && iqResult) {
-    const questions = [
-      { q:'What number comes next? 2, 4, 8, 16, …', a:['18','24','32','36'], correct:2, why:'The sequence doubles each time: 2 × 2 = 4, 4 × 2 = 8, and 8 × 2 = 16. So the next number is 16 × 2 = 32.' },
-      { q:'Which one does not belong?', a:['Copper','Iron','Gold','Oak'], correct:3, why:'Copper, iron and gold are metals. Oak is a type of wood, so it belongs to a different category.' },
-      { q:'If 3 machines make 3 items in 3 minutes, how long do 6 machines take to make 6 items at the same rate?', a:['3 minutes','6 minutes','9 minutes','18 minutes'], correct:0, why:'Each machine makes one item in 3 minutes. With 6 machines working at the same time, they make 6 items in those same 3 minutes.' },
-      { q:'Find the missing number: 1, 1, 2, 3, 5, 8, …', a:['10','11','13','16'], correct:2, why:'Each number is the sum of the two numbers before it. The last two are 5 and 8, and 5 + 8 = 13.' },
-      { q:'A redstone torch is powering a block. What happens to that power when the torch turns off, assuming no other source powers the block?', a:['The block stays powered forever','The block loses that power','The block becomes water','Nothing can change'], correct:1, why:'The torch was the only power source. When it turns off, it stops powering the block, so the block loses that power.' }
+  const iqTimer = document.getElementById('iqTimer');
+  const iqTimerValue = document.getElementById('iqTimerValue');
+  if (iqStart && iqStatus && iqQuestion && iqAnswers && iqFeedback && iqResult && iqTimer && iqTimerValue) {
+    const stages = [
+      { level:1, name:'Beginner', pass:'You are smarter than a kindergarden', iq:85, questions:[
+        {q:'What number comes next? 2, 4, 8, 16, …',a:['18','24','32','36'],c:2,w:'The sequence doubles each time. 16 × 2 = 32.'},
+        {q:'Which one does not belong?',a:['Copper','Iron','Gold','Oak'],c:3,w:'Copper, iron and gold are metals. Oak is wood.'},
+        {q:'How many sides does a triangle have?',a:['2','3','4','5'],c:1,w:'A triangle has three sides.'},
+        {q:'What is half of 18?',a:['6','8','9','12'],c:2,w:'18 divided by 2 equals 9.'},
+        {q:'Which is the odd number?',a:['12','18','21','26'],c:2,w:'21 is odd because it is not divisible by 2.'}
+      ]},
+      { level:5, name:'A little hard', pass:'You proved that you have a brain', iq:105, questions:[
+        {q:'What comes next? 3, 6, 12, 24, …',a:[' treinta','36','48','54'],c:2,w:'Each term doubles: 24 × 2 = 48.'},
+        {q:'A book and a pen cost ₹110 together. The book costs ₹100 more than the pen. What does the pen cost?',a:['₹5','₹10','₹15','₹20'],c:0,w:'If the pen costs ₹5, the book costs ₹105. Together they cost ₹110.'},
+        {q:'Which word is the best opposite of “scarce”?',a:['Rare','Limited','Abundant','Tiny'],c:2,w:'Scarce means in short supply; abundant means plentiful.'},
+        {q:'If all bloops are razzies and all razzies are lazzies, are all bloops lazzies?',a:['Yes','No','Only sometimes','Cannot be determined'],c:0,w:'The categories are nested: bloops are inside razzies, which are inside lazzies.'},
+        {q:'A clock gains 5 minutes every hour. How many minutes does it gain in 6 hours?',a:['11','25','30','35'],c:2,w:'5 minutes × 6 hours = 30 minutes.'}
+      ]},
+      { level:20, name:'Smart brain', pass:'You proved that you have a brain', iq:120, questions:[
+        {q:'A sequence follows n² + n. What is its value when n = 7?',a:['49','54','56','63'],c:2,w:'7² + 7 = 49 + 7 = 56.'},
+        {q:'A number is increased by 20%, then decreased by 20%. Compared with the original, the result is…',a:['The same','4% lower','4% higher','20% lower'],c:1,w:'1.2 × 0.8 = 0.96, so the final value is 4% lower.'},
+        {q:'If five workers finish a task in 12 days at the same rate, how long would ten workers take?',a:['3 days','6 days','12 days','24 days'],c:1,w:'Doubling the workers halves the time: 12 ÷ 2 = 6 days.'},
+        {q:'Which number is prime?',a:['51','57','61','69'],c:2,w:'61 has no positive divisors other than 1 and 61.'},
+        {q:'A bag has 3 red and 2 blue balls. What is the chance of picking blue?',a:['1/5','2/5','3/5','1/2'],c:1,w:'There are 2 blue balls out of 5 total, so the probability is 2/5.'}
+      ]},
+      { level:50, name:'Very hard', pass:'You are smarter than the whole Wensstt’s Team', iq:135, questions:[
+        {q:'If x + 1/x = 3, what is x² + 1/x²?',a:['5','7','9','11'],c:1,w:'Square the expression: x² + 2 + 1/x² = 9, so the answer is 7.'},
+        {q:'A fair coin is tossed 3 times. What is the probability of exactly 2 heads?',a:['1/8','1/4','3/8','1/2'],c:2,w:'There are 3 outcomes with exactly two heads among 8 equally likely outcomes: 3/8.'},
+        {q:'Two numbers have a sum of 20 and a product of 96. What is the larger number?',a:['10','12','14','16'],c:1,w:'The numbers are 8 and 12: their sum is 20 and product is 96.'},
+        {q:'A rectangle has perimeter 34 and length 10. What is its area?',a:['60','65','70','75'],c:2,w:'2(L + W) = 34, so W = 7. Area = 10 × 7 = 70.'},
+        {q:'What is the smallest positive number divisible by both 12 and 18?',a:['24','30','36','72'],c:2,w:'The least common multiple of 12 and 18 is 36.'}
+      ]},
+      { level:100, name:'Super hard', pass:'You are smarter than Wensstt. Wensstt, Lock in 😭', iq:150, questions:[
+        {q:'A sequence starts 1, 2, 6, 24, 120. What is the next term?',a:['240','360','600','720'],c:3,w:'These are factorials: 1!, 2!, 3!, 4!, 5!. The next is 6! = 720.'},
+        {q:'If 2ˣ = 32 and 3ʸ = 81, what is x + y?',a:['7','8','9','10'],c:2,w:'2⁵ = 32, so x = 5. 3⁴ = 81, so y = 4. Sum = 9.'},
+        {q:'A 3-digit number has digits that sum to 12. Reversing its digits makes it 198 smaller. What is the difference between its first and last digits?',a:['1','2','3','4'],c:2,w:'The reversal difference is 99 times the difference between the first and last digits. 198 ÷ 99 = 2. Correction: the digit difference is 2.'},
+        {q:'A and B can complete a job in 6 days; A alone takes 10 days. How long does B alone take?',a:['12 days','15 days','18 days','20 days'],c:1,w:'B’s rate is 1/6 − 1/10 = 1/15 of the job per day, so B takes 15 days.'},
+        {q:'How many diagonals does a 10-sided polygon have?',a:['25','30','35','40'],c:2,w:'A polygon has n(n−3)/2 diagonals. For n=10: 10×7÷2 = 35.'}
+      ]}
     ];
-    let iqIndex = 0, iqScore = 0, iqAnswered = false, iqRunning = false;
-
-    function renderIqQuestion() {
-      const item = questions[iqIndex];
-      iqAnswered = false;
-      iqStatus.textContent = 'QUESTION ' + (iqIndex + 1) + ' / ' + questions.length + ' · SCORE ' + iqScore;
-      iqQuestion.hidden = false;
-      iqQuestion.textContent = item.q;
-      iqAnswers.hidden = false;
-      iqAnswers.replaceChildren();
-      iqFeedback.hidden = true;
-      iqFeedback.className = 'iq-feedback';
-      iqFeedback.textContent = '';
-      iqResult.hidden = true;
-      item.a.forEach((answer,index) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'iq-answer';
-        button.textContent = answer;
-        button.addEventListener('click', () => {
-          if (iqAnswered) return;
-          iqAnswered = true;
-          const correct = index === item.correct;
-          if (correct) iqScore++;
-          [...iqAnswers.children].forEach((choice,i) => {
-            choice.disabled = true;
-            if (i === item.correct) choice.classList.add('is-correct');
-            if (i === index && !correct) choice.classList.add('is-incorrect');
-          });
-          iqStatus.textContent = correct ? '✓ CORRECT · SCORE ' + iqScore : '✕ NOT QUITE · SCORE ' + iqScore;
-          iqFeedback.hidden = false;
-          iqFeedback.className = 'iq-feedback ' + (correct ? 'feedback-correct' : 'feedback-incorrect');
-          const heading = document.createElement('strong');
-          heading.textContent = correct ? 'Correct answer!' : 'Not quite — here’s why:';
-          const explanation = document.createElement('p');
-          explanation.textContent = item.why;
-          iqFeedback.replaceChildren(heading, explanation);
-          iqStart.textContent = iqIndex === questions.length - 1 ? 'VIEW FINAL SCORE ↗' : 'NEXT QUESTION ↗';
-          iqStart.hidden = false;
-        });
-        iqAnswers.appendChild(button);
-      });
-      iqStart.textContent = 'CHOOSE AN ANSWER';
-      iqStart.hidden = true;
+    let stageIndex=0, questionIndex=0, timerSeconds=120, timerHandle=null, answered=false, stageScore=0, failed=false;
+    const stopTimer=()=>{if(timerHandle!==null){clearInterval(timerHandle);timerHandle=null;}};
+    const updateTimer=()=>{const m=String(Math.floor(timerSeconds/60)).padStart(2,'0');const s=String(timerSeconds%60).padStart(2,'0');iqTimerValue.textContent=m+':'+s;};
+    function resetView(){iqFeedback.hidden=true;iqResult.hidden=true;iqQuestion.hidden=false;iqAnswers.hidden=false;iqTimer.hidden=false;iqStart.hidden=true;}
+    function showQuestion(){
+      stopTimer(); answered=false;timerSeconds=120;updateTimer();resetView();
+      const stage=stages[stageIndex], item=stage.questions[questionIndex];
+      iqStatus.textContent='LEVEL '+stage.level+' · '+stage.name.toUpperCase()+' · QUESTION '+(questionIndex+1)+' / '+stage.questions.length+' · SCORE '+stageScore;
+      iqQuestion.textContent=item.q;iqAnswers.replaceChildren();
+      item.a.forEach((answer,index)=>{const b=document.createElement('button');b.type='button';b.className='iq-answer';b.textContent=answer;
+        b.addEventListener('click',()=>{if(answered)return;answered=true;stopTimer();const correct=index===item.c;if(correct)stageScore++;
+          [...iqAnswers.children].forEach((choice,i)=>{choice.disabled=true;if(i===item.c)choice.classList.add('is-correct');if(i===index&&!correct)choice.classList.add('is-incorrect');});
+          iqStatus.textContent=correct?'✓ CORRECT · SCORE '+stageScore:'✕ INCORRECT · LEVEL FAILED';
+          iqFeedback.hidden=false;iqFeedback.className='iq-feedback '+(correct?'feedback-correct':'feedback-incorrect');
+          const title=document.createElement('strong');title.textContent=correct?'Correct answer!':'Incorrect answer';
+          const explanation=document.createElement('p');explanation.textContent=item.w;iqFeedback.replaceChildren(title,explanation);
+          iqStart.textContent=correct?(questionIndex===stage.questions.length-1?'COMPLETE LEVEL ↗':'NEXT QUESTION ↗'):'START AGAIN ↻';
+          iqStart.hidden=false;
+          if(!correct){failed=true;iqQuestion.textContent='You are dumber than the Wensstt 😭';iqAnswers.hidden=true;iqTimer.hidden=true;iqFeedback.hidden=true;iqResult.hidden=false;iqResult.textContent='You are dumber than the Wensstt 😭';iqStart.textContent='START AGAIN ↻';}
+        });iqAnswers.appendChild(b);});
+      timerHandle=setInterval(()=>{if(answered)return;timerSeconds--;updateTimer();if(timerSeconds<=0){stopTimer();answered=true;failed=true;iqStatus.textContent='TIME’S UP · LEVEL FAILED';iqQuestion.hidden=true;iqAnswers.hidden=true;iqTimer.hidden=true;iqFeedback.hidden=true;iqResult.hidden=false;iqResult.textContent='You are dumber than the Wensstt 😭';iqStart.textContent='START AGAIN ↻';iqStart.hidden=false;}},1000);
     }
-
-    function finishIq() {
-      iqRunning = false;
-      iqQuestion.hidden = true;
-      iqAnswers.hidden = true;
-      iqFeedback.hidden = true;
-      iqResult.hidden = false;
-      const rating = iqScore === 5 ? 'Perfect run — redstone mastermind!' : iqScore >= 3 ? 'Nice work — sharp thinking!' : 'Keep practising — you’ll get even sharper.';
-      iqResult.textContent = 'You scored ' + iqScore + ' / ' + questions.length + '. ' + rating;
-      iqStatus.textContent = 'CHALLENGE COMPLETE';
-      iqStart.textContent = 'PLAY AGAIN ↗';
-      iqStart.hidden = false;
-    }
-
-    function startIq() {
-      iqIndex = 0;
-      iqScore = 0;
-      iqRunning = true;
-      renderIqQuestion();
-    }
-
-    iqStart.addEventListener('click', () => {
-      if (!iqRunning) {
-        startIq();
-        return;
-      }
-      if (!iqAnswered) return;
-      if (iqIndex < questions.length - 1) {
-        iqIndex++;
-        renderIqQuestion();
-      } else {
-        finishIq();
-      }
-    });
+    function startStage(index){stageIndex=index;questionIndex=0;stageScore=0;failed=false;iqResult.hidden=true;iqStart.hidden=true;showQuestion();}
+    function completeStage(){stopTimer();const stage=stages[stageIndex];iqQuestion.hidden=true;iqAnswers.hidden=true;iqFeedback.hidden=true;iqTimer.hidden=true;iqResult.hidden=false;iqStatus.textContent='LEVEL '+stage.level+' COMPLETE';iqResult.textContent=stage.pass+'\nYour estimated IQ: '+stage.iq+' (for fun only — not a clinical score).';iqStart.hidden=false;iqStart.textContent=stageIndex===stages.length-1?'DO IT AGAIN ↻':'NEXT LEVEL ↗';}
+    iqStart.addEventListener('click',()=>{if(failed){startStage(0);return;}if(!iqResult.hidden&&stageScore===stages[stageIndex].questions.length){if(stageIndex<stages.length-1)startStage(stageIndex+1);else startStage(0);return;}if(!iqResult.hidden&&iqStart.textContent.startsWith('DO IT AGAIN')){startStage(0);return;}if(answered){if(questionIndex<stages[stageIndex].questions.length-1){questionIndex++;showQuestion();}else{completeStage();}}else{startStage(0);}});
   }
 
   // Redstone Rhythm: watch a growing four-lamp signal and repeat it.
