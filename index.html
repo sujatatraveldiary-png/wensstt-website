@@ -1243,28 +1243,63 @@ html[data-theme="christmas"] .review-card {
     document.body.classList.remove('menu-open');
   }
 
-  function showView(id, updateHash = true) {
+  let transitionToken = 0;
+  let activeViewId = views.has(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+
+  function applyView(id, updateHash = true) {
     const target = views.get(id);
-    if (!target) return;
-    for (const child of [...main.children]) child.hidden = child !== target;
-    target.hidden = false;
-    // The site footer sits outside <main>, so hide it while an app-like
-    // sidebar view is open. This keeps the game viewport clean and prevents
-    // the footer bar from appearing beneath the game or picker.
-    if (siteFooter) siteFooter.hidden = true;
+    if (id === 'home') {
+      for (const child of [...main.children]) child.hidden = !homeElements.includes(child);
+      if (siteFooter) siteFooter.hidden = false;
+    } else {
+      if (!target) return;
+      for (const child of [...main.children]) child.hidden = child !== target;
+      target.hidden = false;
+      // Keep the footer out of app-like category views.
+      if (siteFooter) siteFooter.hidden = true;
+    }
+    activeViewId = id;
     updateActive(id);
     if (updateHash) history.replaceState(null, '', '#' + id);
     main.scrollTo({ top: 0, behavior: 'instant' });
     closeMobileMenu();
   }
 
-  function showHome(updateHash = true) {
-    for (const child of [...main.children]) child.hidden = !homeElements.includes(child);
-    if (siteFooter) siteFooter.hidden = false;
-    updateActive('home');
-    if (updateHash) history.replaceState(null, '', '#home');
-    main.scrollTo({ top: 0, behavior: 'instant' });
+  function transitionTo(id, updateHash = true) {
+    if (id !== 'home' && !views.has(id)) return;
+    if (id === activeViewId) {
+      updateActive(id);
+      closeMobileMenu();
+      return;
+    }
+
+    const token = ++transitionToken;
+    main.classList.remove('category-view-entering');
+    main.classList.add('category-view-leaving');
     closeMobileMenu();
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.setTimeout(() => {
+      if (token !== transitionToken) return;
+      applyView(id, updateHash);
+      main.classList.remove('category-view-leaving');
+      if (reducedMotion) return;
+      main.classList.remove('category-view-entering');
+      // Restart the entrance animation cleanly after the outgoing fade.
+      void main.offsetWidth;
+      main.classList.add('category-view-entering');
+      window.setTimeout(() => {
+        if (token === transitionToken) main.classList.remove('category-view-entering');
+      }, 360);
+    }, reducedMotion ? 0 : 110);
+  }
+
+  function showView(id, updateHash = true) {
+    transitionTo(id, updateHash);
+  }
+
+  function showHome(updateHash = true) {
+    transitionTo('home', updateHash);
   }
 
   nav.addEventListener('click', event => {
