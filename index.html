@@ -1343,9 +1343,12 @@ html[data-theme="christmas"] .review-card {
     showHome();
   });
 
+  // Apply the initial view synchronously on every page load.
+  // activeViewId is initialized from the URL above, so calling showView()
+  // here can short-circuit before hidden states are applied. applyView()
+  // must run directly to hide every non-active category immediately.
   const initialId = location.hash.slice(1);
-  if (views.has(initialId)) showView(initialId, false);
-  else showHome(false);
+  applyView(views.has(initialId) ? initialId : 'home', false);
 
   window.addEventListener('hashchange', () => {
     const id = location.hash.slice(1);
