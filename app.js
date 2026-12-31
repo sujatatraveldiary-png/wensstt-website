@@ -433,9 +433,11 @@ function openFarm(id) {
 
         <a
           class="download-link"
-href="Wensstt-Rust-WASM-Upload-Package/wensstt-website/assets/schematics/${encodeURIComponent(v.file)}"
-          download
-        >DOWNLOAD ↓</a>
+          href="https://discord.com/channels/1080243264680099840/1491642253863555132"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Get ${esc(v.name)} schematic in the Wensstt Discord schematics channel"
+        >GET SCHEMATIC ↗</a>
       </div>
     </article>
   `).join('');
